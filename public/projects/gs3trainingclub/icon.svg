@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="GS3 Training Club">
+  <!--
+    Marca real del club, no un icono genérico: los dos trazados salen tal cual
+    de `src/components/gs3-logo.svg` del repo de GS3 (el logotipo vectorizado
+    desde el hero original, 944x655), con las clases `gs3-tri` y `gs3-mark`.
+
+    Se cae el renglón "TRAINING CLUB" a propósito: la tarjeta pinta este tile a
+    40 px y ese texto mide 27 de 655 unidades, así que ahí abajo solo quedaría
+    una mancha. El chevron gris y el "GS3" azul son lo que sigue leyéndose.
+
+    Colores medidos sobre el logotipo oficial y declarados en `src/data/site.ts`
+    de GS3: azul #1139fb (108.887 de los 123.948 píxeles interiores del
+    wordmark) y gris #3d3d3d del triángulo. El tile es el negro de marca, con
+    una subida mínima arriba para que no se funda con el fondo del sitio
+    (ink-bg, #09090b).
+
+    Encaje: el lockup (944 x 654.6 unidades) escalado x0.04449 y centrado,
+    3 px de aire a cada lado.
+  -->
+  <defs>
+    <linearGradient id="gs3-tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16161a"/>
+      <stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="48" height="48" fill="url(#gs3-tile)"/>
+
+  <g transform="translate(3.000 9.420) scale(0.04449)">
+    <path fill="#3d3d3d" fill-rule="evenodd" d="M370.02 189L486.71 0.43L605.19 186.42L603.84 190.49L529.76 189.52L488.96 125.47L486.95 123.96L446.08 190ZM206.44 576L157.56 654.99L81.56 654L130.44 575.01ZM895.31 655.01L818.03 654L767.69 574.99L844.97 576Z"/>
+    <path fill="#1139fb" d="M354.5 230.5L298 287L150 287L72.23 364.77L125.52 419L252.48 419L307.52 475L89.7 475L0 383.72L-0 348.5L118 230.5ZM668 230.5L611.5 287L425 287L407 305L407 308.33L425.34 327L599.98 327L655 382.98L655 410.5L591 474.5L355 474.5L410.5 419L563.5 419L582.56 399.94L564.95 379.5L389.01 379.5L332.5 322L332.5 293L395 230.5ZM632.5 474.5L688 419L842.5 419L863.93 397.57L846.16 379.5L734 379.5L826 287.5L646.75 287.5L651.5 278L698.5 231L944 231L944 265L883.65 325.35L895.91 326.99L944 375.92L944 409.5L879 474.5ZM141 379L193 327L293.27 327L379.38 414.62L329.06 464.94L255.02 379Z"/>
+  </g>
+</svg>

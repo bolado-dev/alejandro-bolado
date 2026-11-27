@@ -79,9 +79,10 @@ export type Project = {
   stack: string[]
   image?: string
   /**
-   * Logo del proyecto: un tile cuadrado (SVG en `public/projects/<slug>/`) que
-   * sale junto al título. Es la marca real del proyecto, no un icono genérico;
-   * si no hay, la tarjeta simplemente no muestra badge.
+   * Logo del proyecto: un tile cuadrado en `public/projects/<slug>/`, SVG
+   * cuando la marca es vectorial y WebP cuando es una ilustración que no se
+   * puede vectorizar. Sale junto al título y es la marca real del proyecto, no
+   * un icono genérico; si no hay, la tarjeta simplemente no muestra badge.
    */
   icon?: string
   live?: string
@@ -110,6 +111,27 @@ export const PROJECTS: Project[] = [
     image: "/projects/island/screenshot.webp",
     icon: "/projects/island/icon.svg",
     repo: "https://github.com/bolado-dev/island",
+  },
+  {
+    title: "GS3 Training Club",
+    status: "Activo",
+    year: "2026",
+    description:
+      "Web del club, en sustitución de su landing de Harbiz. Astro estático: la portada no carga ni una línea de framework. El contenido no está inventado — titular, servicios, FAQ y cifras salen del WebSocket DDP con el que la landing original se servía a sí misma, y las tarifas buenas están transcritas de los dos tablones de recepción, que iban por delante de lo digital. Encima, una demo de panel de socio con reserva de clases y gráficas propias; es lo único que monta React, como isla.",
+    stack: ["Astro", "TypeScript", "React", "Tailwind CSS", "D3"],
+    image: "/projects/gs3trainingclub/screenshot.webp",
+    icon: "/projects/gs3trainingclub/icon.svg",
+  },
+  {
+    title: "Mandy Port",
+    status: "Activo",
+    year: "2026",
+    description:
+      "Fork de VIctory para correr un título de Xbox Series nativo en Windows: el x86-64 del juego se ejecuta dentro del proceso y la capa le pone los servicios de la consola, su Direct3D 12.X y su memoria unificada; los shaders RDNA 2 se recompilan a DXIL. El upstream se mide en tarjetas de 12 GB+, así que aquí el objetivo es el otro extremo — una 4060 de 8 GB con perfil Series S: memoria de texturas dimensionada al presupuesto real de la tarjeta, luz ambiental donde no corren rayos y trabajo del hilo de envío detrás de interruptores, para poder medirlo encendido y apagado. Van ~7 fps en mundo con 15 como meta. Sin archivos del juego, ni los habrá.",
+    stack: ["Rust", "Direct3D 12", "DXIL", "Windows"],
+    image: "/projects/mandy-port/artwork.webp",
+    icon: "/projects/mandy-port/icon.webp",
+    repo: "https://github.com/bolado-dev/mandy-port",
   },
   {
     title: "MEDION 14 S1 OLED — Linux fixes",
