@@ -16,7 +16,7 @@ export function VisualsHero() {
       <div className="mx-auto max-w-4xl text-center">
         <Reveal y={20}>
           <span className="inline-flex items-center rounded-sm bg-secondary px-3 py-1 text-xs font-medium text-muted-foreground">
-            Fotografía &amp; Filmmaking · Cantabria
+            Fotografía, filmmaking &amp; wallpapers · Cantabria
           </span>
         </Reveal>
 

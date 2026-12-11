@@ -2,24 +2,37 @@
 
 import * as React from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Menu, X, ArrowUpRight } from "@/components/icons/solar"
 import { cn } from "@/lib/utils"
 import { Magnetic } from "@/components/animated/magnetic"
 
 const NAV = [
-  { href: "#portfolio", label: "Portfolio" },
-  { href: "#servicios", label: "Servicios" },
-  { href: "#sobre", label: "Sobre" },
+  { href: "/visuals#disciplinas", label: "Portfolio" },
+  { href: "/visuals/wallpapers", label: "Wallpapers" },
+  { href: "/visuals#servicios", label: "Servicios" },
+  { href: "/visuals#sobre", label: "Sobre" },
 ]
 
-function scrollTo(href: string) {
-  const el = document.getElementById(href.replace("#", ""))
+function scrollTo(id: string) {
+  const el = document.getElementById(id)
   if (el) el.scrollIntoView({ behavior: "smooth" })
 }
 
 export function VisualsHeader() {
+  const pathname = usePathname()
   const [scrolled, setScrolled] = React.useState(false)
   const [open, setOpen] = React.useState(false)
+
+  function handleNavClick(
+    event: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) {
+    if (href.startsWith("/visuals#") && pathname === "/visuals") {
+      event.preventDefault()
+      scrollTo(href.split("#")[1])
+    }
+  }
 
   React.useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -38,7 +51,7 @@ export function VisualsHeader() {
       >
         <Magnetic>
           <button
-            onClick={() => scrollTo("#top")}
+            onClick={() => scrollTo("top")}
             className="flex items-center"
             aria-label="Bolado Visuals"
             data-cursor-label="Inicio"
@@ -54,13 +67,20 @@ export function VisualsHeader() {
 
         <div className="hidden items-center gap-6 md:flex">
           {NAV.map((item) => (
-            <button
+            <Link
               key={item.href}
-              onClick={() => scrollTo(item.href)}
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              href={item.href}
+              onClick={(event) => handleNavClick(event, item.href)}
+              aria-current={pathname === item.href ? "page" : undefined}
+              className={cn(
+                "text-sm transition-colors hover:text-foreground",
+                pathname === item.href
+                  ? "font-medium text-foreground"
+                  : "text-muted-foreground"
+              )}
             >
               {item.label}
-            </button>
+            </Link>
           ))}
           <Link
             href="/"
@@ -74,7 +94,7 @@ export function VisualsHeader() {
         <div className="flex items-center gap-2">
           <Magnetic className="hidden sm:inline-flex">
             <button
-              onClick={() => scrollTo("#contacto")}
+              onClick={() => scrollTo("contacto")}
               data-cursor-label="Hablemos"
               className="rounded-sm bg-brand px-5 py-2 text-sm font-medium text-brand-foreground transition-colors hover:opacity-90"
             >
@@ -95,20 +115,27 @@ export function VisualsHeader() {
         <div className="mx-auto mt-2 max-w-4xl rounded-3xl border border-border bg-background p-3 md:hidden">
           <div className="flex flex-col">
             {NAV.map((item) => (
-              <button
+              <Link
                 key={item.href}
-                onClick={() => {
-                  scrollTo(item.href)
+                href={item.href}
+                onClick={(event) => {
+                  handleNavClick(event, item.href)
                   setOpen(false)
                 }}
-                className="rounded-2xl px-4 py-3 text-left text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"
+                aria-current={pathname === item.href ? "page" : undefined}
+                className={cn(
+                  "rounded-2xl px-4 py-3 text-left text-sm hover:bg-secondary hover:text-foreground",
+                  pathname === item.href
+                    ? "font-medium text-foreground"
+                    : "text-muted-foreground"
+                )}
               >
                 {item.label}
-              </button>
+              </Link>
             ))}
             <button
               onClick={() => {
-                scrollTo("#contacto")
+                scrollTo("contacto")
                 setOpen(false)
               }}
               className="rounded-2xl px-4 py-3 text-left text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"

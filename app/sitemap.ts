@@ -15,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/visuals`, priority: 0.8 },
     { url: `${SITE}/visuals/fotografia`, priority: 0.7 },
     { url: `${SITE}/visuals/filmmaking`, priority: 0.7 },
+    { url: `${SITE}/visuals/wallpapers`, priority: 0.7 },
     { url: `${SITE}/cybersec`, priority: 0.8 },
     { url: `${SITE}/cybersec/maquinas`, priority: 0.8 },
     { url: `${SITE}/cybersec/writeups`, priority: 0.8 },

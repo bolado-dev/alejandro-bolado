@@ -19,7 +19,7 @@ export function VisualsTeaser() {
             duration={0.9}
             className="mb-4 text-[clamp(2.25rem,5.5vw,4.25rem)] font-medium leading-[0.98] tracking-tight"
           >
-            Fotografía y filmmaking, aparte
+            Fotografía, filmmaking y wallpapers, aparte
           </SplitText>
           <Reveal delay={0.2}>
             <p className="mb-16 max-w-xl text-[17px] leading-[1.7] text-muted-foreground">
@@ -31,7 +31,7 @@ export function VisualsTeaser() {
 
         <StaggerReveal
           selector="[data-visuals-card]"
-          className="grid gap-6 md:grid-cols-2"
+          className="grid gap-6 md:grid-cols-3"
           stagger={0.12}
           y={28}
         >
@@ -41,7 +41,7 @@ export function VisualsTeaser() {
               href={card.href}
               data-visuals-card
               data-cursor-label={`Ver ${card.title}`}
-              className="group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-3xl border p-8 sm:aspect-[16/10]"
+              className="group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-3xl border p-8"
             >
               {card.video ? (
                 <video

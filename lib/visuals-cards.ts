@@ -21,4 +21,10 @@ export const visualsCards: VisualsCard[] = [
     image: "/film/showreel-poster.webp",
     video: "/film/showreel.mp4",
   },
+  {
+    title: "Wallpapers",
+    description: "Fondos propios para tu escritorio: coches, macOS y piezas abstractas en alta resolución.",
+    href: "/visuals/wallpapers",
+    image: "/wallpapers/topographic.webp",
+  },
 ]

@@ -157,7 +157,7 @@ export const ABOUT: { text: string; strong?: string[] }[] = [
     strong: ["un manual de pentesting propio"],
   },
   {
-    text: "Y cuando cierro el portátil, fotografía y filmmaking — que es la otra mitad de Bolado Visuals.",
+    text: "Y cuando cierro el portátil, fotografía, filmmaking y wallpapers — que es la otra mitad de Bolado Visuals.",
     strong: ["Bolado Visuals"],
   },
 ]
@@ -197,7 +197,7 @@ export const ARCHIVE: { title: string; description: string; year: string; href: 
   },
   {
     title: "Bolado Visuals",
-    description: "La otra mitad: fotografía y filmmaking.",
+    description: "La otra mitad: fotografía, filmmaking y wallpapers.",
     year: "2025",
     href: "/visuals",
   },

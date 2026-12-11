@@ -4,15 +4,15 @@ import { VisualsProgress } from "@/components/visuals/visuals-progress"
 
 export const metadata: Metadata = {
   title: {
-    default: "Bolado Visuals · Fotografía & Filmmaking",
+    default: "Bolado Visuals · Fotografía, filmmaking & wallpapers",
     template: "%s · Bolado Visuals",
   },
   description:
-    "Bolado Visuals: fotografía y filmmaking. Retrato, eventos, comercial y vídeo. Creative · Strategy · Impact.",
+    "Bolado Visuals: fotografía, filmmaking y wallpapers. Retrato, eventos, comercial, vídeo y fondos propios. Creative · Strategy · Impact.",
   openGraph: {
-    title: "Bolado Visuals · Fotografía & Filmmaking",
+    title: "Bolado Visuals · Fotografía, filmmaking & wallpapers",
     description:
-      "Fotografía y filmmaking con una mirada limpia y cuidada. Creative · Strategy · Impact.",
+      "Fotografía, filmmaking y wallpapers con una mirada limpia y cuidada. Creative · Strategy · Impact.",
     type: "website",
     locale: "es_ES",
     url: "https://alejandrobolado.es/visuals",

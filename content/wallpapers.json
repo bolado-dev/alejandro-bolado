@@ -1,0 +1,229 @@
+{
+  "total": 28,
+  "wallpapers": [
+    {
+      "src": "/wallpapers/agujero.webp",
+      "source": "agujero.jpeg",
+      "title": "Agujero",
+      "category": "Personal",
+      "width": 2560,
+      "height": 1440
+    },
+    {
+      "src": "/wallpapers/batman.webp",
+      "source": "batman.png",
+      "title": "Batman",
+      "category": "Personal",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "src": "/wallpapers/bmw.webp",
+      "source": "bmw.jpg",
+      "title": "BMW",
+      "category": "Coches",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "src": "/wallpapers/caza.webp",
+      "source": "caza.png",
+      "title": "Caza",
+      "category": "Personal",
+      "width": 2560,
+      "height": 1440
+    },
+    {
+      "src": "/wallpapers/ferrari.webp",
+      "source": "ferrari.jpg",
+      "title": "Ferrari",
+      "category": "Coches",
+      "width": 1198,
+      "height": 672
+    },
+    {
+      "src": "/wallpapers/gtr.webp",
+      "source": "gtr.jpg",
+      "title": "GTR",
+      "category": "Coches",
+      "width": 2560,
+      "height": 1600
+    },
+    {
+      "src": "/wallpapers/hands.webp",
+      "source": "hands.png",
+      "title": "Hands",
+      "category": "Personal",
+      "width": 1591,
+      "height": 988
+    },
+    {
+      "src": "/wallpapers/human.webp",
+      "source": "human.png",
+      "title": "Human",
+      "category": "Personal",
+      "width": 2560,
+      "height": 1440
+    },
+    {
+      "src": "/wallpapers/maverick.webp",
+      "source": "maverick.jpeg",
+      "title": "Maverick",
+      "category": "Personal",
+      "width": 2560,
+      "height": 1440
+    },
+    {
+      "src": "/wallpapers/monterey-dark.webp",
+      "source": "Monterey-dark.jpg",
+      "title": "Monterey Dark",
+      "category": "macOS",
+      "width": 2560,
+      "height": 1440
+    },
+    {
+      "src": "/wallpapers/monterey-light.webp",
+      "source": "Monterey-light.jpg",
+      "title": "Monterey Light",
+      "category": "macOS",
+      "width": 2560,
+      "height": 1440
+    },
+    {
+      "src": "/wallpapers/monterey-morning.webp",
+      "source": "Monterey-morning.jpg",
+      "title": "Monterey Morning",
+      "category": "macOS",
+      "width": 2560,
+      "height": 1440
+    },
+    {
+      "src": "/wallpapers/monterey.webp",
+      "source": "Monterey.jpg",
+      "title": "Monterey",
+      "category": "macOS",
+      "width": 2560,
+      "height": 1440
+    },
+    {
+      "src": "/wallpapers/noporsche.webp",
+      "source": "noporsche.png",
+      "title": "No Porsche",
+      "category": "Coches",
+      "width": 1619,
+      "height": 971
+    },
+    {
+      "src": "/wallpapers/norisk.webp",
+      "source": "norisk.jpeg",
+      "title": "No Risk",
+      "category": "Coches",
+      "width": 2560,
+      "height": 1440
+    },
+    {
+      "src": "/wallpapers/openai-playground-16-23.webp",
+      "source": "OpenAI Playground 2026-10-27 at 16.23.42.png",
+      "title": "OpenAI Playground 16:23",
+      "category": "Abstracto",
+      "width": 2560,
+      "height": 1440
+    },
+    {
+      "src": "/wallpapers/openai-playground-16-30.webp",
+      "source": "OpenAI Playground 2026-10-27 at 16.30.29.png",
+      "title": "OpenAI Playground 16:30",
+      "category": "Abstracto",
+      "width": 2560,
+      "height": 1440
+    },
+    {
+      "src": "/wallpapers/openai-playground-16-30-2.webp",
+      "source": "OpenAI Playground 2026-10-27 at 16.30.40.png",
+      "title": "OpenAI Playground 16:30",
+      "category": "Abstracto",
+      "width": 2560,
+      "height": 1440
+    },
+    {
+      "src": "/wallpapers/openai-playground-16-30-3.webp",
+      "source": "OpenAI Playground 2026-10-27 at 16.30.48.png",
+      "title": "OpenAI Playground 16:30",
+      "category": "Abstracto",
+      "width": 2560,
+      "height": 1440
+    },
+    {
+      "src": "/wallpapers/openai-playground-16-31.webp",
+      "source": "OpenAI Playground 2026-10-27 at 16.31.14.png",
+      "title": "OpenAI Playground 16:31",
+      "category": "Abstracto",
+      "width": 2560,
+      "height": 1440
+    },
+    {
+      "src": "/wallpapers/plane.webp",
+      "source": "plane.png",
+      "title": "Plane",
+      "category": "Personal",
+      "width": 1683,
+      "height": 935
+    },
+    {
+      "src": "/wallpapers/porsche-gt3.webp",
+      "source": "porsche-gt3.png",
+      "title": "Porsche GT3",
+      "category": "Coches",
+      "width": 2560,
+      "height": 1440
+    },
+    {
+      "src": "/wallpapers/topographic.webp",
+      "source": "topographic.png",
+      "title": "Topographic",
+      "category": "Personal",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "src": "/wallpapers/whitesur-dark.webp",
+      "source": "WhiteSur-dark.jpg",
+      "title": "WhiteSur Dark",
+      "category": "macOS",
+      "width": 2560,
+      "height": 1440
+    },
+    {
+      "src": "/wallpapers/whitesur-light.webp",
+      "source": "WhiteSur-light.jpg",
+      "title": "WhiteSur Light",
+      "category": "macOS",
+      "width": 2560,
+      "height": 1440
+    },
+    {
+      "src": "/wallpapers/whitesur-morning.webp",
+      "source": "WhiteSur-morning.jpg",
+      "title": "WhiteSur Morning",
+      "category": "macOS",
+      "width": 2560,
+      "height": 1440
+    },
+    {
+      "src": "/wallpapers/whitesur.webp",
+      "source": "WhiteSur.jpg",
+      "title": "WhiteSur",
+      "category": "macOS",
+      "width": 2560,
+      "height": 1440
+    },
+    {
+      "src": "/wallpapers/whoami.webp",
+      "source": "whoami.png",
+      "title": "whoami",
+      "category": "Personal",
+      "width": 1536,
+      "height": 1024
+    }
+  ]
+}

@@ -12,6 +12,8 @@ export type LightboxItem = {
   poster?: string
   title?: string
   alt?: string
+  /** Si existe, se muestra un enlace de descarga bajo la imagen. */
+  download?: string
 }
 
 type LightboxProps = {
@@ -111,15 +113,30 @@ export function Lightbox({ items, index, onClose, onIndexChange }: LightboxProps
               />
             )}
 
-            {current.title && (
-              <p className="mt-3 text-center text-sm text-muted-foreground">
-                {current.title}
-                {items.length > 1 && (
-                  <span className="ml-2 tabular-nums">
-                    {(index ?? 0) + 1} / {items.length}
-                  </span>
+            {(current.title || current.download) && (
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+                {current.title && (
+                  <p>
+                    {current.title}
+                    {items.length > 1 && (
+                      <span className="ml-2 tabular-nums">
+                        {(index ?? 0) + 1} / {items.length}
+                      </span>
+                    )}
+                  </p>
                 )}
-              </p>
+                {current.download && (
+                  <a
+                    href={current.download}
+                    download
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center gap-1.5 rounded-sm border border-border px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-secondary"
+                  >
+                    Descargar
+                    <span aria-hidden>↓</span>
+                  </a>
+                )}
+              </div>
             )}
           </motion.div>
         </motion.div>

@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     "hacking ético",
     "fotografía",
     "filmmaking",
+    "wallpapers",
     "portfolio",
     "desarrollador",
     "Next.js",

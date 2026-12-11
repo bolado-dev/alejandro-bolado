@@ -14,14 +14,14 @@ export function VisualsCards() {
         <Reveal y={24}>
           <SectionHeading
             eyebrow="Portfolio"
-            title="Dos disciplinas, cada una con su espacio"
+            title="Tres disciplinas, cada una con su espacio"
             description="Elige por dónde quieres empezar. Cada una tiene su propio portfolio, servicios y contacto."
           />
         </Reveal>
 
         <StaggerReveal
           selector="[data-visuals-card]"
-          className="mt-14 grid gap-6 sm:grid-cols-2"
+          className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
           stagger={0.12}
           y={24}
         >
