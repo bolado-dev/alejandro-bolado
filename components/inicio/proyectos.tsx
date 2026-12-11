@@ -9,12 +9,7 @@ import { PROJECTS } from "@/lib/home-data"
  */
 export function Proyectos() {
   return (
-    <Seccion
-      titulo="Proyectos"
-      ordinal="01"
-      id="proyectos"
-      dato={`${PROJECTS.length} entradas`}
-    >
+    <Seccion titulo="Proyectos" id="proyectos">
       <ul className="divide-y divide-border">
         {PROJECTS.map((p) => {
           const enlace = p.live ?? p.repo

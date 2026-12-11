@@ -19,7 +19,7 @@ export function CyberHero({
 }) {
   return (
     <header>
-      <p className="rotulo">Ciberseguridad</p>
+      <p className="text-[0.9em] text-muted-foreground">Ciberseguridad</p>
       <h1 className="mt-3 text-[clamp(1.6rem,3.4vw,2.1rem)] leading-[1.15] font-medium tracking-[-0.02em]">
         Del recon a root
       </h1>

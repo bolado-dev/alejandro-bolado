@@ -1,12 +1,8 @@
 import type { MachineStats } from "@/lib/machines"
 
 /**
- * Ficha de datos: lo que hay publicado, en cifras y en monoespaciada.
- *
- * Es el bloque que más separa esta página de cualquier otra columna de texto:
- * se lee como la hoja de características de un plano, no como una sección de
- * portfolio. Los números salen del contenido real, así que la ficha es
- * verdadera por construcción.
+ * Lo que hay publicado, en tres cifras. Salen del contenido real en cada build,
+ * así que la página no puede prometer un número que la sección no cumple.
  */
 export function Ficha({
   writeups,
@@ -18,17 +14,20 @@ export function Ficha({
   manual: number
 }) {
   const datos = [
-    { rotulo: "Writeups", valor: String(writeups) },
-    { rotulo: "Máquinas", valor: `${machines.done}/${machines.total}` },
-    { rotulo: "Manual", valor: `${manual} pág.` },
+    { etiqueta: "writeups", valor: String(writeups) },
+    {
+      etiqueta: "máquinas resueltas",
+      valor: `${machines.done}/${machines.total}`,
+    },
+    { etiqueta: "páginas de manual", valor: String(manual) },
   ]
 
   return (
-    <dl className="mt-12 grid grid-cols-3 divide-x divide-border border-y border-border">
-      {datos.map((d, i) => (
-        <div key={d.rotulo} className={i === 0 ? "py-4 pr-4" : "px-4 py-4"}>
-          <dt className="rotulo">{d.rotulo}</dt>
-          <dd className="cifra mt-1.5 text-[1.5rem] leading-none">{d.valor}</dd>
+    <dl className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+      {datos.map((d) => (
+        <div key={d.etiqueta} className="flex items-baseline gap-2">
+          <dd className="cifra font-medium">{d.valor}</dd>
+          <dt className="text-muted-foreground">{d.etiqueta}</dt>
         </div>
       ))}
     </dl>

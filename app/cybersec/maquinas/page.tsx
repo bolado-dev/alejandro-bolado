@@ -15,7 +15,9 @@ export default async function MachinesPage() {
   return (
     <main className="pt-14 pb-24">
       <div className="mx-auto w-full max-w-[1200px] px-6 sm:px-10">
-        <p className="rotulo">Hack The Box · Roadmap</p>
+        <p className="text-[0.9em] text-muted-foreground">
+          Hack The Box · Roadmap
+        </p>
         <h1 className="mt-3 text-[clamp(1.6rem,3.4vw,2.1rem)] leading-[1.15] font-medium tracking-[-0.02em]">
           Máquinas
         </h1>
@@ -25,8 +27,6 @@ export default async function MachinesPage() {
           estado, sistema operativo, dificultad, certificación o busca por
           cualquier técnica.
         </p>
-
-        <div aria-hidden className="cota mt-8 mb-10" />
 
         <MachinesExplorer machines={machines} stats={stats} />
       </div>

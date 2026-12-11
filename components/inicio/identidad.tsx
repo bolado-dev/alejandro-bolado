@@ -30,12 +30,7 @@ export function Identidad() {
         </div>
       </div>
 
-      {/* La frase de la casa. Estaba en la portada que se quitó y es lo más
-          suyo que hay en la página, así que vuelve como firma, en el mismo
-          monoespaciado de los rótulos técnicos. */}
-      <p className="rotulo mt-6">{PROFILE.tagline.replace(/\.$/, "")}</p>
-
-      <nav className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+      <nav className="mt-7 flex flex-wrap gap-x-6 gap-y-2">
         {NAV.map((item) => (
           <Link
             key={item.href}

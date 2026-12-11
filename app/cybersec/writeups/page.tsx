@@ -18,7 +18,9 @@ export default async function WriteupsPage({
   return (
     <main className="pt-14 pb-24">
       <div className="mx-auto w-full max-w-[1200px] px-6 sm:px-10">
-        <p className="rotulo">Hack The Box · Apuntes</p>
+        <p className="text-[0.9em] text-muted-foreground">
+          Hack The Box · Apuntes
+        </p>
         <h1 className="mt-3 text-[clamp(1.6rem,3.4vw,2.1rem)] leading-[1.15] font-medium tracking-[-0.02em]">
           Writeups
         </h1>
@@ -26,8 +28,6 @@ export default async function WriteupsPage({
           Resoluciones documentadas paso a paso. Enumeración, explotación,
           post-explotación y escalada de privilegios.
         </p>
-
-        <div aria-hidden className="cota mt-8 mb-10" />
 
         <WriteupsExplorer writeups={writeups} initialQuery={q ?? ""} />
       </div>

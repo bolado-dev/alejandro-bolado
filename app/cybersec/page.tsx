@@ -29,7 +29,7 @@ export default async function CybersecLanding() {
         manualPages={manualPages}
       />
 
-      <Seccion titulo="Secciones" ordinal="01" dato="Tres entradas">
+      <Seccion titulo="Secciones">
         <ul className="divide-y divide-border">
           <li>
             <Fila
@@ -85,7 +85,7 @@ export default async function CybersecLanding() {
         </ul>
       </Seccion>
 
-      <Seccion titulo="Entorno" ordinal="02" dato="Escritorio">
+      <Seccion titulo="Entorno">
         <ul className="divide-y divide-border">
           <li>
             <Fila
