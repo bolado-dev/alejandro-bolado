@@ -194,67 +194,52 @@
   letter-spacing: -0.03em;
 }
 
-/* ─── Entrada del logo en la portada ─────────────────────────────────────────
-   El monograma se dibuja a trazo (dasharray normalizado con pathLength=1),
-   luego cambia el contorno por el relleno, y las quince letras del wordmark
-   suben escalonadas detrás. Es CSS puro a propósito: arranca en el primer
-   pintado, antes de que hidrate React, así que la marca nunca aparece de golpe
-   a mitad de carga. Solo la monta la portada (`components/inicio/hero.tsx`). */
-.logo-intro .logo-mark {
+/* ─── Entrada de la portada ──────────────────────────────────────────────────
+   El monograma se dibuja a trazo (dasharray normalizado con pathLength=1) y
+   luego cambia el contorno por el relleno. El grosor va en unidades del
+   viewBox, que mide 341 de alto: a 44px en pantalla, 10 unidades son ~1,3px.
+   Es CSS puro a propósito, así que arranca en el primer pintado y no espera a
+   que hidrate React. */
+.logo-dibujo {
   fill: currentColor;
   fill-opacity: 0;
   stroke: currentColor;
-  stroke-width: 2.5;
+  stroke-width: 10;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   animation:
-    logo-draw 1.2s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both,
-    logo-fill 0.6s ease-out 1.05s both;
+    logo-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both,
+    logo-fill 0.45s ease-out 0.8s both;
 }
 
 @keyframes logo-draw {
   to { stroke-dashoffset: 0; }
 }
 
-/* El contorno se apaga mientras entra el relleno: a mitad de transición la
-   silueta ya está cerrada, así que el relevo no se ve. */
+/* El contorno se apaga mientras entra el relleno: a esas alturas la silueta ya
+   está cerrada, así que el relevo no se ve. */
 @keyframes logo-fill {
   to { fill-opacity: 1; stroke-opacity: 0; }
 }
 
-.logo-intro .logo-word > * {
-  opacity: 0;
-  animation: logo-letter 0.55s cubic-bezier(0, 0, 0.2, 1) both;
-  animation-delay: calc(0.85s + var(--i, 0) * 45ms);
-}
-
-/* El desplazamiento va en unidades del viewBox (las letras miden 81 de alto),
-   no en píxeles de pantalla: así el recorrido es el mismo a cualquier tamaño. */
-@keyframes logo-letter {
-  from { opacity: 0; transform: translateY(26px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Lo que acompaña al logo (frase y oficio) entra después, con su propio
-   retardo por elemento. */
-.hero-late {
-  animation: hero-late 0.7s cubic-bezier(0, 0, 0.2, 1) both;
+/* Entrada escalonada del resto de la columna, con su retardo por bloque. */
+.entra {
+  animation: entra 0.6s cubic-bezier(0, 0, 0.2, 1) both;
   animation-delay: var(--d, 0ms);
 }
 
-@keyframes hero-late {
-  from { opacity: 0; transform: translateY(10px); }
+@keyframes entra {
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .logo-intro .logo-mark {
+  .logo-dibujo {
     animation: none;
     fill-opacity: 1;
     stroke-opacity: 0;
   }
-  .logo-intro .logo-word > *,
-  .hero-late {
+  .entra {
     animation: none;
     opacity: 1;
     transform: none;

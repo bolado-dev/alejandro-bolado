@@ -1,51 +1,42 @@
 import Link from "next/link"
 
-import { LogoMark } from "@/components/logo"
 import { PROFILE } from "@/lib/home-data"
 
 /**
- * Pie de la home: una hairline, el copyright y los cuatro enlaces que ya no
- * caben en la cabecera. El SiteFooter grande se queda para /cybersec, que sí
- * tiene secciones que listar.
+ * Pie de la home: una hairline, el año y poco más. Los enlaces que importan ya
+ * están en la navegación de arriba y en el párrafo de cierre, así que repetir
+ * aquí cuatro columnas sería relleno.
  */
 export function PieMinimo() {
   const year = new Date().getFullYear()
 
-  const links = [
-    { href: "/cybersec", label: "Cybersec", external: false },
-    { href: "/visuals", label: "Visuals", external: false },
-    { href: PROFILE.github, label: "GitHub", external: true },
-    { href: PROFILE.linkedin, label: "LinkedIn", external: true },
-  ]
-
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-4 px-6 py-8 text-[13px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-10">
-        <p className="flex items-center gap-2.5">
-          <LogoMark className="h-4 w-auto" />© {year} {PROFILE.name}
+      <div className="mx-auto flex w-full max-w-[640px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-7 text-[0.9em] text-muted-foreground">
+        <p>
+          © {year} {PROFILE.name}
         </p>
-        <nav className="flex flex-wrap gap-x-5 gap-y-2">
-          {links.map((l) =>
-            l.external ? (
-              <a
-                key={l.label}
-                href={l.href}
-                target="_blank"
-                rel="noreferrer"
-                className="transition-colors hover:text-foreground"
-              >
-                {l.label}
-              </a>
-            ) : (
-              <Link
-                key={l.label}
-                href={l.href}
-                className="transition-colors hover:text-foreground"
-              >
-                {l.label}
-              </Link>
-            )
-          )}
+        <nav className="flex gap-5">
+          <Link
+            href="/cybersec"
+            className="transition-colors hover:text-foreground"
+          >
+            Cybersec
+          </Link>
+          <Link
+            href="/visuals"
+            className="transition-colors hover:text-foreground"
+          >
+            Visuals
+          </Link>
+          <a
+            href={PROFILE.github}
+            target="_blank"
+            rel="noreferrer"
+            className="transition-colors hover:text-foreground"
+          >
+            GitHub
+          </a>
         </nav>
       </div>
     </footer>

@@ -12,6 +12,8 @@ export const PROFILE = {
   /** Frase en serif itálica sobre el banner. */
   tagline: "Entre el código y la cámara.",
   role: "Desarrollo full-stack · Ciberseguridad y pentesting",
+  /** Versión corta para el bloque de identidad de la portada. */
+  roleShort: "Desarrollo y pentesting",
   location: "Cantabria, España",
   email: "a.bolado.dev@gmail.com",
   github: "https://github.com/bolado-dev",
@@ -24,22 +26,20 @@ export const PROFILE = {
 } as const
 
 /**
- * Párrafos de entrada. `strong` marca los fragmentos que van resaltados en
- * blanco, igual que las métricas de la referencia.
+ * Párrafos de entrada.
+ *
+ * Lo que va entre llaves lo resuelve `components/inicio/prosa.tsx`:
+ * `{texto|icono|enlace}`, con icono y enlace opcionales. `%maquinas%` y
+ * `%writeups%` se sustituyen por las cifras reales en cada build, así que el
+ * texto no envejece: antes decía "42+ máquinas" con 51 resueltas.
  */
-export const INTRO: { text: string; strong?: string[] }[] = [
-  {
-    text: "Construyo cosas y luego intento romperlas. Desarrollo full-stack por un lado, pentesting por otro, y la cámara cuando me canso de la pantalla.",
-    strong: ["Construyo cosas y luego intento romperlas."],
-  },
-  {
-    text: "Llevo 42+ máquinas de Hack The Box resueltas y 51 writeups publicados explicando cómo, paso a paso, porque documentar el proceso es la mitad del aprendizaje.",
-    strong: ["42+ máquinas de Hack The Box", "51 writeups publicados"],
-  },
-  {
-    text: "Lo último: un driver de kernel y un parche de tabla ACPI para que un portátil que Linux no soportaba del todo funcione como debería.",
-    strong: ["un driver de kernel y un parche de tabla ACPI"],
-  },
+export const INTRO: string[] = [
+  "{Construyo cosas y luego intento romperlas.} Desarrollo full-stack con {TypeScript|typescript}, {React|react} y {Next.js|nextjs} por un lado, pentesting por otro, y la {cámara|camara|/visuals} cuando me canso de la pantalla.",
+  "Llevo {%maquinas% máquinas de Hack The Box|hackthebox|/cybersec/maquinas} resueltas y {%writeups% writeups|writeup|/cybersec/writeups} publicados explicando cómo, paso a paso, porque documentar el proceso es la mitad del aprendizaje.",
+  "Lo último: un {driver de kernel y un parche de tabla ACPI|c|https://github.com/bolado-dev/medion-14-s1-oled-linux} para que un portátil que {Linux|linux} no soportaba del todo funcione como debería.",
+  // REVISAR: este párrafo de cierre lo he redactado yo a partir de los enlaces
+  // que ya había en la sección de contacto. Cámbialo si no suena a ti.
+  "Si quieres hablar de algo, escríbeme al {correo|correo|mailto:a.bolado.dev@gmail.com}, mira el código en {GitHub|github|https://github.com/bolado-dev} o búscame en {LinkedIn|linkedin|https://linkedin.com/in/alejandrobolado}.",
 ]
 
 export type Experience = {
