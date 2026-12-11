@@ -57,78 +57,97 @@
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.75rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
-    /* Azul de marca, compartido con Bolado Visuals */
-    --brand: #1354f4;
-    --brand-foreground: #ffffff;
+    color-scheme: light;
+    --background: #ffffff;
+    --foreground: #000000;
+    --card: #ffffff;
+    --card-foreground: #000000;
+    --popover: #ffffff;
+    --popover-foreground: #000000;
+    --primary: #000000;
+    --primary-foreground: #ffffff;
+    --secondary: #f5f5f5;
+    --secondary-foreground: #000000;
+    --muted: #f5f5f5;
+    --muted-foreground: #6b6b6b;
+    --accent: #ececec;
+    --accent-foreground: #000000;
+    --destructive: #000000;
+    --border: rgb(0 0 0 / 12%);
+    --input: rgb(0 0 0 / 18%);
+    --ring: #000000;
+    --chart-1: #d4d4d4;
+    --chart-2: #a3a3a3;
+    --chart-3: #737373;
+    --chart-4: #404040;
+    --chart-5: #171717;
+    --radius: 0.625rem;
+    --sidebar: #fafafa;
+    --sidebar-foreground: #000000;
+    --sidebar-primary: #000000;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #f5f5f5;
+    --sidebar-accent-foreground: #000000;
+    --sidebar-border: rgb(0 0 0 / 12%);
+    --sidebar-ring: #000000;
+    /* Ya no hay azul de marca: la marca es el propio contraste. --brand apunta
+       al foreground para que todo lo que lo usaba (CTA de Visuals, barra de
+       progreso) siga funcionando sin tocar una clase. */
+    --brand: var(--foreground);
+    --brand-foreground: var(--background);
+
+    /* Capa de compatibilidad: los --ink-* que usan /cybersec, site-footer,
+       tooltip y la pila pasan a ser alias de los tokens neutros. Van en :root
+       para que resuelvan en cualquier página y sigan al tema sin duplicarlos
+       en .dark. */
+    --ink-bg: var(--background);
+    --ink-fg: var(--foreground);
+    --ink-fg-strong: var(--foreground);
+    --ink-fg-dim: var(--muted-foreground);
+    --ink-accent: var(--foreground);
+    --ink-accent-strong: var(--foreground);
+    --ink-ok: var(--foreground);
+    --ink-line: var(--border);
+    --ink-line-strong: var(--input);
+    --ink-surface: var(--secondary);
+    --ink-surface-hi: var(--accent);
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
-    /* Azul de marca, aclarado para que aguante sobre fondo oscuro */
-    --brand: #4d7cff;
-    --brand-foreground: #ffffff;
+    color-scheme: dark;
+    --background: #000000;
+    --foreground: #ffffff;
+    --card: #000000;
+    --card-foreground: #ffffff;
+    --popover: #000000;
+    --popover-foreground: #ffffff;
+    --primary: #ffffff;
+    --primary-foreground: #000000;
+    --secondary: #0a0a0a;
+    --secondary-foreground: #ffffff;
+    --muted: #0a0a0a;
+    --muted-foreground: #949494;
+    --accent: #131313;
+    --accent-foreground: #ffffff;
+    --destructive: #ffffff;
+    --border: rgb(255 255 255 / 14%);
+    --input: rgb(255 255 255 / 20%);
+    --ring: #ffffff;
+    --chart-1: #2b2b2b;
+    --chart-2: #5c5c5c;
+    --chart-3: #8c8c8c;
+    --chart-4: #bfbfbf;
+    --chart-5: #e8e8e8;
+    --sidebar: #050505;
+    --sidebar-foreground: #ffffff;
+    --sidebar-primary: #ffffff;
+    --sidebar-primary-foreground: #000000;
+    --sidebar-accent: #0a0a0a;
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: rgb(255 255 255 / 14%);
+    --sidebar-ring: #ffffff;
+    /* --brand y los --ink-* no se repiten aquí: son var() de tokens que esta
+       misma regla ya invierte. */
 }
 
 @layer base {
@@ -166,18 +185,81 @@
   }
 }
 
-/* --- View Transitions --- */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+/* ─── Titulares ──────────────────────────────────────────────────────────────
+   Una sola familia en todo el sitio (Instrument Sans). Lo que separa un titular
+   del cuerpo es el peso medio y el tracking cerrado, no otra fuente. */
+.font-display {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.03em;
 }
 
-.dark::view-transition-old(root) { z-index: 1; }
-.dark::view-transition-new(root) { z-index: 999; }
+/* ─── Entrada del logo en la portada ─────────────────────────────────────────
+   El monograma se dibuja a trazo (dasharray normalizado con pathLength=1),
+   luego cambia el contorno por el relleno, y las quince letras del wordmark
+   suben escalonadas detrás. Es CSS puro a propósito: arranca en el primer
+   pintado, antes de que hidrate React, así que la marca nunca aparece de golpe
+   a mitad de carga. Solo la monta la portada (`components/inicio/hero.tsx`). */
+.logo-intro .logo-mark {
+  fill: currentColor;
+  fill-opacity: 0;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation:
+    logo-draw 1.2s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both,
+    logo-fill 0.6s ease-out 1.05s both;
+}
 
-::view-transition-old(root) { z-index: 999; }
-::view-transition-new(root) { z-index: 1; }
+@keyframes logo-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* El contorno se apaga mientras entra el relleno: a mitad de transición la
+   silueta ya está cerrada, así que el relevo no se ve. */
+@keyframes logo-fill {
+  to { fill-opacity: 1; stroke-opacity: 0; }
+}
+
+.logo-intro .logo-word > * {
+  opacity: 0;
+  animation: logo-letter 0.55s cubic-bezier(0, 0, 0.2, 1) both;
+  animation-delay: calc(0.85s + var(--i, 0) * 45ms);
+}
+
+/* El desplazamiento va en unidades del viewBox (las letras miden 81 de alto),
+   no en píxeles de pantalla: así el recorrido es el mismo a cualquier tamaño. */
+@keyframes logo-letter {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Lo que acompaña al logo (frase y oficio) entra después, con su propio
+   retardo por elemento. */
+.hero-late {
+  animation: hero-late 0.7s cubic-bezier(0, 0, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes hero-late {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-intro .logo-mark {
+    animation: none;
+    fill-opacity: 1;
+    stroke-opacity: 0;
+  }
+  .logo-intro .logo-word > *,
+  .hero-late {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
 
 /* --- Lenis Smooth Scroll --- */
 html.lenis { height: auto; }
@@ -287,8 +369,8 @@ html.lenis { height: auto; }
   height: 1.15rem;
   margin-top: 0.1rem;
   border-radius: var(--radius-xs);
-  background: color-mix(in oklab, #10b981 18%, transparent);
-  color: #10b981;
+  background: color-mix(in oklab, var(--foreground) 8%, transparent);
+  color: var(--foreground);
 }
 .infobox-bullet svg { width: 0.72rem; height: 0.72rem; }
 .infobox-certs {
@@ -322,8 +404,8 @@ html.lenis { height: auto; }
   transition: border-color 0.2s, background 0.2s, transform 0.2s;
 }
 .writeup-prose a.pwned-card:hover {
-  border-color: #9fef00;
-  background: color-mix(in oklab, #9fef00 9%, var(--card));
+  border-color: var(--foreground);
+  background: var(--secondary);
   transform: translateY(-1px);
 }
 .pwned-flag {
@@ -334,8 +416,8 @@ html.lenis { height: auto; }
   width: 2.5rem;
   height: 2.5rem;
   border-radius: var(--radius-sm);
-  background: #9fef00;
-  color: #0b0f0a;
+  background: var(--foreground);
+  color: var(--background);
 }
 .pwned-flag svg { width: 1.2rem; height: 1.2rem; }
 .pwned-body { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
@@ -453,23 +535,20 @@ html.lenis { height: auto; }
 
 .writeup-prose hr { margin: 2.5rem 0; border: 0; border-top: 1px solid var(--border); }
 
-/* admoniciones (:::note/tip/important/warning/caution) */
+/* admoniciones (:::note/tip/important/warning/caution). Sin color por tipo:
+   todas llevan el mismo filete y se distinguen por su propio título. */
 .writeup-prose .admonition {
   margin: 1.5rem 0;
   padding: 0.9rem 1.1rem;
   border: 1px solid var(--border);
   border-left-width: 3px;
+  border-left-color: var(--foreground);
   border-radius: var(--radius-md);
   background: var(--muted);
   font-size: 0.9rem;
 }
 .writeup-prose .admonition > *:first-child { margin-top: 0; }
 .writeup-prose .admonition > *:last-child { margin-bottom: 0; }
-.writeup-prose .admonition-note { border-left-color: oklch(0.6 0.13 240); }
-.writeup-prose .admonition-tip { border-left-color: oklch(0.65 0.15 150); }
-.writeup-prose .admonition-important { border-left-color: oklch(0.6 0.2 300); }
-.writeup-prose .admonition-warning { border-left-color: oklch(0.7 0.16 80); }
-.writeup-prose .admonition-caution { border-left-color: oklch(0.62 0.2 25); }
 
 /* ─── Manual: enlace activo del sidebar (estética del portfolio) ───────── */
 .manual-link-active {
@@ -500,28 +579,28 @@ html.lenis { height: auto; }
 .writeup-prose pre:hover .code-copy-btn,
 .writeup-prose pre .code-copy-btn:focus-visible { opacity: 1; }
 .writeup-prose pre .code-copy-btn:hover { color: var(--foreground); background: var(--secondary); }
-.writeup-prose pre .code-copy-btn.copied { color: oklch(0.6 0.15 150); opacity: 1; }
-.writeup-prose pre .code-copy-btn.copy-error { color: oklch(0.6 0.2 25); opacity: 1; }
+.writeup-prose pre .code-copy-btn.copied,
+.writeup-prose pre .code-copy-btn.copy-error {
+  color: var(--foreground);
+  background: var(--secondary);
+  opacity: 1;
+}
 @media (hover: none) { .writeup-prose pre .code-copy-btn { opacity: 1; } }
 
 .writeup-prose img.zoomable { cursor: zoom-in; }
 
-/* ─── Color de firma: selección y foco accesible ────────────────────────── */
+/* ─── Selección y foco accesible ────────────────────────────────────────── */
+/* El negativo puro es toda la firma que hace falta: lo seleccionado se invierte. */
 ::selection {
-  background-color: var(--brand);
-  color: var(--brand-foreground);
+  background-color: var(--foreground);
+  color: var(--background);
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--brand);
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
   border-radius: var(--radius-sm);
-}
-
-/* Utilidad opcional para acentos tipo terminal (aplicar manualmente) */
-.text-glow-brand {
-  text-shadow: 0 0 12px color-mix(in oklch, var(--brand), transparent 55%);
 }
 
 /* ─── Cursor personalizado global ───────────────────────────────────────── */
@@ -532,149 +611,19 @@ html.has-custom-cursor * {
 }
 
 /* ─── Bolado Visuals: identidad de la submarca ──────────────────────────── */
-/* Solo dentro de /visuals. Estética editorial (estilo studio): Outfit,       */
-/* lienzo BLANCO fijo (independiente del tema global), neutros zinc y el azul  */
-/* de marca como color de acción. Esquinas vivas, todo plano.                 */
-.visuals-scope {
-  color-scheme: light;
-  /* Tipografía: hereda Outfit del portfolio (--font-sans global) */
-  /* Lienzo blanco + neutros zinc (fijos, ganan al .dark heredado) */
-  --background: #ffffff;
-  --foreground: #0a0a0b;
-  --card: #ffffff;
-  --card-foreground: #0a0a0b;
-  --popover: #ffffff;
-  --popover-foreground: #0a0a0b;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #18181b;
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --accent: #f4f4f5;
-  --accent-foreground: #18181b;
-  --border: #e4e4e7;
-  --input: #e4e4e7;
-  --ring: #1354f4;
-  /* Acento de marca */
-  --brand: #1354f4;
-  --brand-foreground: #ffffff;
-  --radius: 0.75rem;
-}
-
-/* Titulares de marca: peso medio (Outfit) y tracking ajustado */
+/* Ya no define paleta: /visuals usa los mismos tokens B/N que el resto del    */
+/* sitio y pasa a seguir el toggle de tema. Lo único propio que queda es el    */
+/* ajuste de sus titulares, algo más apretados que los del portfolio.         */
 .visuals-scope .visuals-display {
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-.visuals-scope ::selection {
-  background-color: #0a0a0b;
-  color: #ffffff;
+  font-weight: 500;
+  letter-spacing: -0.03em;
 }
 
-/* ─── Cybersec: identidad de la subweb ──────────────────────────────────── */
-/* Solo dentro de /cybersec (y el teaser que enlaza a ella desde la home).   */
-/* Blanco y negro puro, sin saturación: sin acento de color, bordes finos    */
-/* de baja opacidad. Hereda el --radius de :root, así que comparte las       */
-/* esquinas vivas del resto del sitio. Sigue soportando claro/oscuro         */
-/* (ModeToggle) a diferencia de                                              */
-/* .visuals-scope, que fuerza siempre claro.                                */
-.cybersec-scope {
-  --background: #ffffff;
-  --foreground: #050505;
-  --card: #ffffff;
-  --card-foreground: #050505;
-  --popover: #ffffff;
-  --popover-foreground: #050505;
-  --primary: #050505;
-  --primary-foreground: #ffffff;
-  --secondary: #f5f5f5;
-  --secondary-foreground: #050505;
-  --muted: #f5f5f5;
-  --muted-foreground: #6b6b6b;
-  --accent: #f0f0f0;
-  --accent-foreground: #050505;
-  --border: rgb(0 0 0 / 14%);
-  --input: rgb(0 0 0 / 14%);
-  --ring: #050505;
-  --brand: #050505;
-  --brand-foreground: #ffffff;
-}
-
-.dark .cybersec-scope {
-  --background: #050505;
-  --foreground: #ffffff;
-  --card: #0d0d0d;
-  --card-foreground: #ffffff;
-  --popover: #0d0d0d;
-  --popover-foreground: #ffffff;
-  --primary: #ffffff;
-  --primary-foreground: #050505;
-  --secondary: #111111;
-  --secondary-foreground: #ffffff;
-  --muted: #111111;
-  --muted-foreground: #9a9a9a;
-  --accent: #161616;
-  --accent-foreground: #ffffff;
-  --border: rgb(255 255 255 / 14%);
-  --input: rgb(255 255 255 / 14%);
-  --ring: #ffffff;
-  --brand: #ffffff;
-  --brand-foreground: #050505;
-}
-
-/* ─── Home: superficie oscura propia ──────────────────────────────────────────
-   La home replica un sistema de diseño distinto al del resto del sitio: solo
-   oscuro, Hanken Grotesk + Instrument Serif, texto con tinte azul en vez de
-   blanco puro. Se aplica bajo [data-surface="ink"] para que /cybersec y
-   /visuals conserven su paleta y su toggle claro/oscuro intactos. */
-[data-surface="ink"] {
-    --ink-bg: #09090b;
-    --ink-fg: oklch(0.872 0.01 258.338);
-    --ink-fg-strong: #ffffff;
-    --ink-fg-dim: oklch(0.72 0.01 258);
-    --ink-accent: #4d7cff;
-    --ink-accent-strong: #1354f4;
-    --ink-ok: oklch(0.72 0.18 162.48);
-    --ink-line: #1e1e22;
-    --ink-line-strong: #303036;
-    --ink-surface: #141418;
-    --ink-surface-hi: #22222a;
-
-    /* Además de sus propios --ink-*, la superficie redefine los tokens de
-       shadcn. Así todo lo que ya existe debajo (exploradores, tarjetas,
-       prosa) adopta la paleta sin tocar una clase. */
-    --background: #09090b;
-    --foreground: #d4d6de;
-    --card: #141418;
-    --card-foreground: #d4d6de;
-    --popover: #17171c;
-    --popover-foreground: #d4d6de;
-    --primary: #ffffff;
-    --primary-foreground: #09090b;
-    --secondary: #1c1c22;
-    --secondary-foreground: #ffffff;
-    --muted: #17171c;
-    --muted-foreground: oklch(0.72 0.01 258);
-    --accent: #22222a;
-    --accent-foreground: #ffffff;
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: #26262c;
-    --input: #2c2c34;
-    --ring: #4d7cff;
-    --brand: #4d7cff;
-    --brand-foreground: #ffffff;
-    --radius: 1rem;
-
-    background-color: var(--ink-bg);
-    color: var(--ink-fg);
-    font-family: var(--font-ui), var(--font-sans), ui-sans-serif, system-ui,
-        sans-serif;
-    font-weight: 400;
-}
-
-[data-surface="ink"] .font-display {
-    font-family: var(--font-serif), ui-serif, Georgia, serif;
-    font-weight: 400;
-}
+/* ─── [data-surface="ink"]: ya solo un gancho ────────────────────────────────
+   Fue una paleta propia (fondo oscuro, texto con tinte azul, serif para los
+   titulares). Ahora no declara nada: la paleta es la global y los --ink-* son
+   alias en :root. El atributo se conserva porque /cybersec lo lleva en su
+   wrapper y de él penden los raíles, la hairline y el inset del footer. */
 
 /* El contenedor ya no lleva raíles: la retícula técnica punteada era lo que
    daba al sitio su aire cuadriculado. Se mantiene la clase porque la usan
@@ -696,59 +645,6 @@ html.has-custom-cursor * {
     );
 }
 
-/* Halo de marca: dos manchas de color difusas detrás del contenido. Sustituye
-   a la lluvia de caracteres — aporta profundidad y color sin ruido ni glifos
-   que compitan con el texto. Va fija al viewport porque la página mide varias
-   pantallas: anclada al documento, el color solo se vería en un tramo. */
-[data-surface="ink"] .ink-glow {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 0;
-}
-[data-surface="ink"] .ink-glow::before,
-[data-surface="ink"] .ink-glow::after {
-    content: "";
-    position: absolute;
-    border-radius: 9999px;
-    filter: blur(120px);
-}
-[data-surface="ink"] .ink-glow::before {
-    top: -26rem;
-    left: -14rem;
-    width: min(60rem, 110vw);
-    height: 52rem;
-    opacity: 0.55;
-    background: radial-gradient(
-        closest-side,
-        color-mix(in oklab, var(--ink-accent-strong) 70%, transparent),
-        transparent
-    );
-}
-[data-surface="ink"] .ink-glow::after {
-    right: -20rem;
-    bottom: -24rem;
-    width: min(52rem, 100vw);
-    height: 46rem;
-    opacity: 0.4;
-    background: radial-gradient(
-        closest-side,
-        color-mix(in oklab, var(--ink-accent) 55%, transparent),
-        transparent
-    );
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    [data-surface="ink"] .ink-glow::before {
-        animation: ink-glow-drift 22s ease-in-out infinite alternate;
-    }
-}
-@keyframes ink-glow-drift {
-    from { transform: translate(0, 0); }
-    to { transform: translate(4rem, 3rem); }
-}
-
 /* El footer halftone trae su propio inset horizontal. Dentro del contenedor
    de 1008px se pone a cero para que su texto caiga en x=248 igual que el de
    las demás secciones. Se hace por custom property y no sobrescribiendo
@@ -763,74 +659,67 @@ html.has-custom-cursor * {
    Opacidad + desplazamiento corto, 0.5s ease-out. El estado inicial vive en
    CSS y el JS solo conmuta data-shown, así que la transición la lleva el
    compositor y no el hilo principal. */
-[data-surface="ink"] .ink-reveal,
-[data-surface="ink"] .ink-stagger > * {
+.ink-reveal,
+.ink-stagger > * {
     opacity: 0;
     transform: translateY(12px);
     transition:
         opacity 0.5s cubic-bezier(0, 0, 0.2, 1),
         transform 0.5s cubic-bezier(0, 0, 0.2, 1);
 }
-[data-surface="ink"] .ink-reveal {
+.ink-reveal {
     transition-delay: var(--reveal-delay, 0ms);
 }
-[data-surface="ink"] .ink-reveal[data-shown="true"],
-[data-surface="ink"] .ink-stagger[data-shown="true"] > * {
+.ink-reveal[data-shown="true"],
+.ink-stagger[data-shown="true"] > * {
     opacity: 1;
     transform: none;
 }
 
-[data-surface="ink"] .ink-stagger > *:nth-child(1) {
+.ink-stagger > *:nth-child(1) {
     transition-delay: calc(var(--reveal-delay, 0ms) + 0 * var(--stagger-step, 70ms));
 }
-[data-surface="ink"] .ink-stagger > *:nth-child(2) {
+.ink-stagger > *:nth-child(2) {
     transition-delay: calc(var(--reveal-delay, 0ms) + 1 * var(--stagger-step, 70ms));
 }
-[data-surface="ink"] .ink-stagger > *:nth-child(3) {
+.ink-stagger > *:nth-child(3) {
     transition-delay: calc(var(--reveal-delay, 0ms) + 2 * var(--stagger-step, 70ms));
 }
-[data-surface="ink"] .ink-stagger > *:nth-child(4) {
+.ink-stagger > *:nth-child(4) {
     transition-delay: calc(var(--reveal-delay, 0ms) + 3 * var(--stagger-step, 70ms));
 }
-[data-surface="ink"] .ink-stagger > *:nth-child(5) {
+.ink-stagger > *:nth-child(5) {
     transition-delay: calc(var(--reveal-delay, 0ms) + 4 * var(--stagger-step, 70ms));
 }
-[data-surface="ink"] .ink-stagger > *:nth-child(6) {
+.ink-stagger > *:nth-child(6) {
     transition-delay: calc(var(--reveal-delay, 0ms) + 5 * var(--stagger-step, 70ms));
 }
-[data-surface="ink"] .ink-stagger > *:nth-child(7) {
+.ink-stagger > *:nth-child(7) {
     transition-delay: calc(var(--reveal-delay, 0ms) + 6 * var(--stagger-step, 70ms));
 }
-[data-surface="ink"] .ink-stagger > *:nth-child(8) {
+.ink-stagger > *:nth-child(8) {
     transition-delay: calc(var(--reveal-delay, 0ms) + 7 * var(--stagger-step, 70ms));
 }
-[data-surface="ink"] .ink-stagger > *:nth-child(9) {
+.ink-stagger > *:nth-child(9) {
     transition-delay: calc(var(--reveal-delay, 0ms) + 8 * var(--stagger-step, 70ms));
 }
-[data-surface="ink"] .ink-stagger > *:nth-child(10) {
+.ink-stagger > *:nth-child(10) {
     transition-delay: calc(var(--reveal-delay, 0ms) + 9 * var(--stagger-step, 70ms));
 }
-[data-surface="ink"] .ink-stagger > *:nth-child(11) {
+.ink-stagger > *:nth-child(11) {
     transition-delay: calc(var(--reveal-delay, 0ms) + 10 * var(--stagger-step, 70ms));
 }
-[data-surface="ink"] .ink-stagger > *:nth-child(12) {
+.ink-stagger > *:nth-child(12) {
     transition-delay: calc(var(--reveal-delay, 0ms) + 11 * var(--stagger-step, 70ms));
 }
 
 @media (prefers-reduced-motion: reduce) {
-    [data-surface="ink"] .ink-reveal,
-    [data-surface="ink"] .ink-stagger > * {
+    .ink-reveal,
+    .ink-stagger > * {
         opacity: 1;
         transform: none;
         transition: none;
     }
-}
-
-/* El halo de marca desborda el contenedor a propósito. `clip` recorta ese
-   desbordamiento sin crear un contenedor de scroll, así que la cabecera
-   sticky de cybersec sigue funcionando. */
-[data-surface="ink"] {
-    overflow-x: clip;
 }
 
 /* ─── La pila: sistema visual de la home ──────────────────────────────────────

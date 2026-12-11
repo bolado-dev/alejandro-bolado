@@ -73,7 +73,9 @@ export function Footer() {
             <AnimatedContainer className="flex flex-col items-center gap-5">
               {mounted && (
                 <img
-                  src={theme === "dark" ? "/Logo ICON-02.png" : "/Logo ICON-01.png"}
+                  src={
+                    theme === "dark" ? "/Logo ICON-02.png" : "/Logo ICON-01.png"
+                  }
                   alt="Alejandro Bolado"
                   className="h-9 w-auto object-contain"
                 />

@@ -71,13 +71,13 @@ export function Marquee({
       <div
         className={cn(
           "absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r to-transparent",
-          fadeFrom,
+          fadeFrom
         )}
       />
       <div
         className={cn(
           "absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l to-transparent",
-          fadeFrom,
+          fadeFrom
         )}
       />
       <div data-marquee-track className="flex w-max">

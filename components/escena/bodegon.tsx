@@ -8,7 +8,12 @@ import {
   Lightformer,
   useGLTF,
 } from "@react-three/drei"
-import { Bloom, EffectComposer, SMAA, Vignette } from "@react-three/postprocessing"
+import {
+  Bloom,
+  EffectComposer,
+  SMAA,
+  Vignette,
+} from "@react-three/postprocessing"
 import * as THREE from "three"
 
 /**
@@ -116,14 +121,14 @@ function Studio() {
         scale={[3.4, 0.22, 1]}
         color="#cfe0ff"
       />
-      {/* Contra en el azul de marca: perfila los cantos del fondo. */}
+      {/* Contraluz blanca: perfila los cantos del fondo. */}
       <Lightformer
         form="rect"
         intensity={5}
         position={[-2, 0.9, -2.2]}
         rotation={[0.3, -Math.PI / 3.4, 0]}
         scale={[4, 2, 1]}
-        color="#1354f4"
+        color="#ffffff"
       />
       {/* Relleno frío por la derecha. */}
       <Lightformer
@@ -221,7 +226,7 @@ export function Bodegon({
     if (!("IntersectionObserver" in window)) return setListo(true)
     const io = new IntersectionObserver(
       ([e]) => e.isIntersecting && (setListo(true), io.disconnect()),
-      { rootMargin: "300px" },
+      { rootMargin: "300px" }
     )
     io.observe(el)
     return () => io.disconnect()
@@ -247,7 +252,7 @@ export function Bodegon({
           <Studio />
 
           <directionalLight
-            position={[1.4, 2.4, 1}
+            position={[1.4, 2.4, 1]}
             intensity={0.8}
             castShadow
             shadow-mapSize={[1024, 1024]}

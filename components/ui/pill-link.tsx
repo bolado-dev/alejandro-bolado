@@ -28,7 +28,7 @@ export function PillLink({
         variant === "inverted"
           ? "border-background/30 text-background hover:bg-background hover:text-foreground"
           : "border-border text-foreground hover:border-foreground hover:bg-foreground hover:text-background",
-        className,
+        className
       )}
       {...props}
     >

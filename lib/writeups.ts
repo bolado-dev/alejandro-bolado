@@ -2,7 +2,12 @@ import "server-only"
 import { promises as fs, existsSync } from "node:fs"
 import path from "node:path"
 import matter from "gray-matter"
-import { renderMarkdown, extractHeadings, readingTime, type Heading } from "@/lib/markdown"
+import {
+  renderMarkdown,
+  extractHeadings,
+  readingTime,
+  type Heading,
+} from "@/lib/markdown"
 import machinesData from "@/content/machines.json"
 
 const CONTENT_DIR = path.join(process.cwd(), "content", "writeups")
@@ -10,7 +15,10 @@ const MACHINE_IMG_DIR = path.join(process.cwd(), "public", "machines")
 
 // OS autoritativo por slug, tomado del listado de máquinas (slug compartido).
 const OS_BY_SLUG: Record<string, string> = Object.fromEntries(
-  (machinesData.machines as { slug: string; os: string }[]).map((m) => [m.slug, m.os])
+  (machinesData.machines as { slug: string; os: string }[]).map((m) => [
+    m.slug,
+    m.os,
+  ])
 )
 
 /** OS del writeup: 1º del listado de máquinas; si no, del título "Nombre | OS". */
@@ -95,7 +103,9 @@ export async function getWriteupSlugs(): Promise<string[]> {
 
 export async function getAllWriteups(): Promise<WriteupMeta[]> {
   const slugs = await getWriteupSlugs()
-  const metas = await Promise.all(slugs.map((s) => parseFile(s).then((r) => r.meta)))
+  const metas = await Promise.all(
+    slugs.map((s) => parseFile(s).then((r) => r.meta))
+  )
   return metas.sort((a, b) => +new Date(b.published) - +new Date(a.published))
 }
 

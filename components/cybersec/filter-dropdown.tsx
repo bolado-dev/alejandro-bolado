@@ -51,7 +51,10 @@ export function FilterDropdown({
   }
 
   const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowDown" || (!open && (e.key === "Enter" || e.key === " "))) {
+    if (
+      e.key === "ArrowDown" ||
+      (!open && (e.key === "Enter" || e.key === " "))
+    ) {
       e.preventDefault()
       if (!open) setOpen(true)
       else setActive((a) => Math.min(a + 1, options.length - 1))
@@ -125,10 +128,17 @@ export function FilterDropdown({
                   onClick={() => commit(opt)}
                   className={cn(
                     "flex w-full items-center justify-between gap-3 rounded-lg px-3 py-1.5 text-left text-xs transition-colors",
-                    i === active ? "bg-secondary text-foreground" : "text-muted-foreground"
+                    i === active
+                      ? "bg-secondary text-foreground"
+                      : "text-muted-foreground"
                   )}
                 >
-                  <span className={cn("truncate", selected && "font-medium text-foreground")}>
+                  <span
+                    className={cn(
+                      "truncate",
+                      selected && "font-medium text-foreground"
+                    )}
+                  >
                     {opt}
                   </span>
                   {selected && <Check className="h-3.5 w-3.5 flex-shrink-0" />}

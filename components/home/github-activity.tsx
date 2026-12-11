@@ -12,13 +12,19 @@ type Day = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 }
 
 // Rampa opaca hacia el azul de marca, sobre el fondo del panel (#141418):
 // nada en esta superficie es semitransparente.
-const LEVEL_COLOR = ["#212128", "#1e3570", "#2a51b4", "#3d6bff", "#8aa8ff"] as const
+const LEVEL_COLOR = [
+  "#212128",
+  "#1e3570",
+  "#2a51b4",
+  "#3d6bff",
+  "#8aa8ff",
+] as const
 
 async function getContributions(user: string): Promise<Day[] | null> {
   try {
     const res = await fetch(
       `https://github-contributions-api.jogruber.de/v4/${user}?y=last`,
-      { next: { revalidate: 86400 } },
+      { next: { revalidate: 86400 } }
     )
     if (!res.ok) return null
     const data = (await res.json()) as { contributions?: Day[] }

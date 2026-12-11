@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import { BottomBlur } from "@/components/bottom-blur"
 import { CyberFooter } from "@/components/cybersec/cyber-footer"
 import {
   CommandPalette,
@@ -8,6 +7,7 @@ import {
 import { getAllWriteups } from "@/lib/writeups"
 import { getManualNav } from "@/lib/manual"
 import { getMachines, getMachineStats } from "@/lib/machines"
+import { SiteHeader } from "@/components/site-header"
 
 export const metadata: Metadata = {
   title: {
@@ -66,12 +66,12 @@ export default async function CybersecLayout({
   const manualPages = manual.reduce((acc, s) => acc + s.pages.length, 0)
 
   return (
-    // Misma superficie que el portfolio: la paleta ink redefine también los
-    // tokens de shadcn, así que los exploradores que hay debajo la adoptan
-    // sin tocarles una clase.
+    // `data-surface="ink"` ya no trae paleta: la de /cybersec es la global.
+    // Se conserva porque de él penden los raíles de sección (.ink-rail), la
+    // hairline (.ink-hr) y el inset del footer halftone.
     <div data-surface="ink" className="relative min-h-screen">
-      <div aria-hidden className="ink-glow" />
-      <div className="relative z-10">
+      <SiteHeader />
+      <div>
         {children}
         <CyberFooter
           writeupsCount={writeups.length}
@@ -80,7 +80,6 @@ export default async function CybersecLayout({
         />
       </div>
       <CommandPalette items={items} />
-      <BottomBlur size="md" strength={18} hideWithin={460} />
     </div>
   )
 }

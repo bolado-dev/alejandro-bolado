@@ -43,26 +43,28 @@ export function SplitText({
 
   const words = children.split(/(\s+)/)
 
-  useGsap(
-    () => {
-      const el = ref.current
-      if (!el) return
-      const targets = el.querySelectorAll<HTMLElement>("[data-split-word]")
-      if (!targets.length) return
+  useGsap(() => {
+    const el = ref.current
+    if (!el) return
+    const targets = el.querySelectorAll<HTMLElement>("[data-split-word]")
+    if (!targets.length) return
 
-      const animation = {
-        y: 0,
-        opacity: 1,
-        duration,
-        delay,
-        stagger,
-        ease: "power4.out",
-      }
+    const animation = {
+      y: 0,
+      opacity: 1,
+      duration,
+      delay,
+      stagger,
+      ease: "power4.out",
+    }
 
-      if (trigger === "load") {
-        gsap.fromTo(targets, { y, opacity: 0 }, animation)
-      } else {
-        gsap.fromTo(targets, { y, opacity: 0 }, {
+    if (trigger === "load") {
+      gsap.fromTo(targets, { y, opacity: 0 }, animation)
+    } else {
+      gsap.fromTo(
+        targets,
+        { y, opacity: 0 },
+        {
           ...animation,
           scrollTrigger: {
             trigger: el,
@@ -72,14 +74,17 @@ export function SplitText({
               ? "play none none none"
               : "play reverse play reverse",
           },
-        })
-      }
-    },
-    [children, delay, duration, stagger, y, trigger, start, end, once],
-  )
+        }
+      )
+    }
+  }, [children, delay, duration, stagger, y, trigger, start, end, once])
 
   return (
-    <Tag ref={ref} className={cn("inline-block", className)} aria-label={children}>
+    <Tag
+      ref={ref}
+      className={cn("inline-block", className)}
+      aria-label={children}
+    >
       {words.map((word, i) =>
         word.trim() === "" ? (
           <span key={i}>&nbsp;</span>
@@ -89,11 +94,14 @@ export function SplitText({
             aria-hidden
             className="inline-block overflow-hidden align-bottom"
           >
-            <span data-split-word className="inline-block will-change-transform">
+            <span
+              data-split-word
+              className="inline-block will-change-transform"
+            >
               {word}
             </span>
           </span>
-        ),
+        )
       )}
     </Tag>
   )

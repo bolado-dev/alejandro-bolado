@@ -15,18 +15,18 @@ export function SobreMiHero() {
       <div className="container mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 md:grid-cols-[1fr_auto_1fr] md:gap-10">
         {/* Datos: izquierda */}
         <Reveal className="hidden text-left md:block" y={24} once>
-          <p className="mb-4 flex items-center gap-1.5 text-xs uppercase tracking-widest text-muted-foreground">
+          <p className="mb-4 flex items-center gap-1.5 text-xs tracking-widest text-muted-foreground uppercase">
             <MapPin className="h-4 w-4" />
             Cantabria, España
           </p>
-          <h2 className="text-[clamp(2rem,3.2vw,2.75rem)] font-medium leading-[1.05] tracking-tight">
+          <h2 className="text-[clamp(2rem,3.2vw,2.75rem)] leading-[1.05] font-medium tracking-tight">
             Entre el código y la cámara
           </h2>
           <p className="mt-5 max-w-xs text-base leading-[1.7] text-muted-foreground">
             Desarrollador full-stack, hacker ético y fotógrafo. Esta es la
             historia detrás de las tres cosas.
           </p>
-          <p className="mt-6 text-xs uppercase tracking-widest text-muted-foreground/70">
+          <p className="mt-6 text-xs tracking-widest text-muted-foreground/70 uppercase">
             Pasa el cursor por encima
           </p>
         </Reveal>
@@ -41,11 +41,7 @@ export function SobreMiHero() {
         />
 
         {/* Datos: derecha */}
-        <StaggerReveal
-          className="hidden flex-col gap-8 md:flex"
-          y={20}
-          once
-        >
+        <StaggerReveal className="hidden flex-col gap-8 md:flex" y={20} once>
           <div>
             <p className="font-mono text-4xl font-medium tracking-tight">
               <Counter to={42} suffix="+" />
@@ -74,7 +70,7 @@ export function SobreMiHero() {
 
         {/* Fallback compacto en móvil: sin columnas laterales */}
         <div className="text-center md:hidden">
-          <h2 className="text-[clamp(2rem,7vw,2.75rem)] font-medium leading-[1.05] tracking-tight">
+          <h2 className="text-[clamp(2rem,7vw,2.75rem)] leading-[1.05] font-medium tracking-tight">
             Entre el código y la cámara
           </h2>
           <p className="mt-4 text-base leading-[1.7] text-muted-foreground">

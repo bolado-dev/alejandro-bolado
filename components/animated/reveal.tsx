@@ -38,33 +38,30 @@ export function Reveal({
   const Tag = (as ?? "div") as ElementType
   const ref = useRef<HTMLElement>(null)
 
-  useGsap(
-    () => {
-      const el = ref.current
-      if (!el) return
+  useGsap(() => {
+    const el = ref.current
+    if (!el) return
 
-      gsap.fromTo(
-        el,
-        { y, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration,
-          delay,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: el,
-            start,
-            end,
-            toggleActions: once
-              ? "play none none none"
-              : "play reverse play reverse",
-          },
+    gsap.fromTo(
+      el,
+      { y, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration,
+        delay,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: el,
+          start,
+          end,
+          toggleActions: once
+            ? "play none none none"
+            : "play reverse play reverse",
         },
-      )
-    },
-    [y, duration, delay, start, end, once],
-  )
+      }
+    )
+  }, [y, duration, delay, start, end, once])
 
   return (
     <Tag ref={ref} className={cn(className)}>
@@ -100,38 +97,35 @@ export function StaggerReveal({
 }: StaggerProps) {
   const ref = useRef<HTMLDivElement>(null)
 
-  useGsap(
-    () => {
-      const el = ref.current
-      if (!el) return
-      const items: HTMLElement[] = selector
-        ? gsap.utils.toArray<HTMLElement>(selector, el)
-        : (Array.from(el.children) as HTMLElement[])
-      if (!items.length) return
+  useGsap(() => {
+    const el = ref.current
+    if (!el) return
+    const items: HTMLElement[] = selector
+      ? gsap.utils.toArray<HTMLElement>(selector, el)
+      : (Array.from(el.children) as HTMLElement[])
+    if (!items.length) return
 
-      gsap.fromTo(
-        items,
-        { y, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration,
-          delay,
-          stagger,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: el,
-            start,
-            end,
-            toggleActions: once
-              ? "play none none none"
-              : "play reverse play reverse",
-          },
+    gsap.fromTo(
+      items,
+      { y, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration,
+        delay,
+        stagger,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: el,
+          start,
+          end,
+          toggleActions: once
+            ? "play none none none"
+            : "play reverse play reverse",
         },
-      )
-    },
-    [selector, y, stagger, duration, delay, start, end, once],
-  )
+      }
+    )
+  }, [selector, y, stagger, duration, delay, start, end, once])
 
   return (
     <div ref={ref} className={cn(className)}>

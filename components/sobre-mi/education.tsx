@@ -69,7 +69,7 @@ export function Education() {
             stagger={0.1}
             y={20}
           >
-            <p className="text-[11px] uppercase tracking-widest text-muted-foreground">
+            <p className="text-[11px] tracking-widest text-muted-foreground uppercase">
               Formación
             </p>
             {formacion.map((item) => (
@@ -86,7 +86,7 @@ export function Education() {
             delay={0.1}
             y={20}
           >
-            <p className="text-[11px] uppercase tracking-widest text-muted-foreground">
+            <p className="text-[11px] tracking-widest text-muted-foreground uppercase">
               Objetivos
             </p>
             {objetivos.map((item) => (

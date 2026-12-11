@@ -10,18 +10,30 @@ type MagneticProps = {
   strength?: number
 }
 
-export function Magnetic({ children, className, strength = 0.35 }: MagneticProps) {
+export function Magnetic({
+  children,
+  className,
+  strength = 0.35,
+}: MagneticProps) {
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const el = ref.current
     if (!el) return
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
     if (reduceMotion) return
 
-    const xTo = gsap.quickTo(el, "x", { duration: 0.6, ease: "elastic.out(1,0.3)" })
-    const yTo = gsap.quickTo(el, "y", { duration: 0.6, ease: "elastic.out(1,0.3)" })
+    const xTo = gsap.quickTo(el, "x", {
+      duration: 0.6,
+      ease: "elastic.out(1,0.3)",
+    })
+    const yTo = gsap.quickTo(el, "y", {
+      duration: 0.6,
+      ease: "elastic.out(1,0.3)",
+    })
 
     const handleMove = (e: MouseEvent) => {
       const rect = el.getBoundingClientRect()

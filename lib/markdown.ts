@@ -83,7 +83,10 @@ function rehypeRelativeImages() {
     const slug = file.data?.writeupSlug as string | undefined
     if (!slug) return
     visit(tree, "element", (node: unknown) => {
-      const el = node as { tagName: string; properties?: Record<string, unknown> }
+      const el = node as {
+        tagName: string
+        properties?: Record<string, unknown>
+      }
       if (el.tagName !== "img" || !el.properties) return
       const src = String(el.properties.src ?? "")
       if (!src || /^([a-z]+:|\/)/i.test(src)) return // remota o ya absoluta
@@ -101,7 +104,10 @@ function rehypeImageDims() {
   return async (tree: Parameters<typeof visit>[0]) => {
     const imgs: { properties: Record<string, unknown> }[] = []
     visit(tree, "element", (node: unknown) => {
-      const el = node as { tagName: string; properties?: Record<string, unknown> }
+      const el = node as {
+        tagName: string
+        properties?: Record<string, unknown>
+      }
       if (el.tagName === "img" && el.properties) {
         imgs.push({ properties: el.properties })
       }
@@ -112,7 +118,9 @@ function rehypeImageDims() {
         const src = String(properties.src ?? "")
         properties.loading = "lazy"
         properties.decoding = "async"
-        const cls = Array.isArray(properties.className) ? properties.className : []
+        const cls = Array.isArray(properties.className)
+          ? properties.className
+          : []
         properties.className = [...cls, "prose-img"]
         if (!src.startsWith("/")) return
         // 1º en /public; si no, colocada en content/ (mismo path /writeups/<slug>/file).
@@ -160,7 +168,10 @@ function rehypePwnedBadge() {
 
   return (tree: Parameters<typeof visit>[0]) => {
     visit(tree, "element", (node: unknown, index, parent: unknown) => {
-      const el = node as { tagName: string; properties?: Record<string, unknown> }
+      const el = node as {
+        tagName: string
+        properties?: Record<string, unknown>
+      }
       if (el.tagName !== "a") return
       const href = String(el.properties?.href ?? "")
       if (!RE.test(href)) return
@@ -213,7 +224,7 @@ function rehypeInfoBox() {
     children?: N[]
   }
   const text = (n: N): string =>
-    n.type === "text" ? n.value ?? "" : (n.children ?? []).map(text).join("")
+    n.type === "text" ? (n.value ?? "") : (n.children ?? []).map(text).join("")
   const isWS = (n: N) => n.type === "text" && !(n.value ?? "").trim()
 
   const TERMINAL =
@@ -275,7 +286,11 @@ function rehypeInfoBox() {
       if (isWS(n) || n.type !== "element") continue
       if (n.tagName === "h2" || n.tagName === "hr") break
       if (n.tagName === "h3") {
-        cur = { title: text(n).trim(), id: n.properties?.id as string | undefined, items: [] }
+        cur = {
+          title: text(n).trim(),
+          id: n.properties?.id as string | undefined,
+          items: [],
+        }
         sections.push(cur)
       } else if ((n.tagName === "ul" || n.tagName === "ol") && cur) {
         for (const li of n.children ?? []) {
@@ -295,7 +310,11 @@ function rehypeInfoBox() {
 
     const raw = {
       type: "raw",
-      value: box(text(h2).trim(), h2.properties?.id as string | undefined, sections),
+      value: box(
+        text(h2).trim(),
+        h2.properties?.id as string | undefined,
+        sections
+      ),
     }
     kids.splice(i, end - i, raw as unknown as N)
   }
@@ -303,29 +322,31 @@ function rehypeInfoBox() {
 
 let processor: ReturnType<typeof buildProcessor> | null = null
 function buildProcessor() {
-  return unified()
-    .use(remarkParse)
-    .use(remarkAdmonitions)
-    .use(remarkDirective)
-    .use(remarkAdmonitionStyles)
-    .use(remarkGfm)
-    .use(remarkMath)
-    .use(remarkRehype, { allowDangerousHtml: true })
-    // pretty-code antes que rehype-raw: rehype-raw reparsea el árbol y
-    // descartaría el `data.meta` de las fences (títulos, etc.)
-    .use(rehypePrettyCode, {
-      theme: { light: "github-light", dark: "github-dark" },
-      keepBackground: false,
-      defaultLang: "plaintext",
-    })
-    .use(rehypeRaw)
-    .use(rehypeSlug)
-    .use(rehypeKatex)
-    .use(rehypeRelativeImages)
-    .use(rehypeImageDims)
-    .use(rehypeInfoBox)
-    .use(rehypePwnedBadge)
-    .use(rehypeStringify, { allowDangerousHtml: true })
+  return (
+    unified()
+      .use(remarkParse)
+      .use(remarkAdmonitions)
+      .use(remarkDirective)
+      .use(remarkAdmonitionStyles)
+      .use(remarkGfm)
+      .use(remarkMath)
+      .use(remarkRehype, { allowDangerousHtml: true })
+      // pretty-code antes que rehype-raw: rehype-raw reparsea el árbol y
+      // descartaría el `data.meta` de las fences (títulos, etc.)
+      .use(rehypePrettyCode, {
+        theme: { light: "github-light", dark: "github-dark" },
+        keepBackground: false,
+        defaultLang: "plaintext",
+      })
+      .use(rehypeRaw)
+      .use(rehypeSlug)
+      .use(rehypeKatex)
+      .use(rehypeRelativeImages)
+      .use(rehypeImageDims)
+      .use(rehypeInfoBox)
+      .use(rehypePwnedBadge)
+      .use(rehypeStringify, { allowDangerousHtml: true })
+  )
 }
 
 export async function renderMarkdown(

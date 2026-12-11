@@ -54,7 +54,7 @@ export function InkReveal({
           io.disconnect()
         }
       },
-      { rootMargin, threshold: 0.01 },
+      { rootMargin, threshold: 0.01 }
     )
     io.observe(el)
     return () => io.disconnect()
@@ -65,7 +65,11 @@ export function InkReveal({
       ref={ref as never}
       className={cn("ink-reveal", className)}
       data-shown={shown ? "true" : "false"}
-      style={delay ? ({ "--reveal-delay": `${delay}ms` } as React.CSSProperties) : undefined}
+      style={
+        delay
+          ? ({ "--reveal-delay": `${delay}ms` } as React.CSSProperties)
+          : undefined
+      }
     >
       {children}
     </Tag>
@@ -103,7 +107,7 @@ export function InkStagger({
           io.disconnect()
         }
       },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.01 },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.01 }
     )
     io.observe(el)
     return () => io.disconnect()

@@ -2,12 +2,12 @@ import { InkReveal } from "@/components/ink-reveal"
 import { cn } from "@/lib/utils"
 
 /**
- * Primitivos de la home.
+ * Primitivos de sección, hoy solo en uso en /cybersec.
  *
  * El contenedor mide 1200px y no dibuja retícula: las secciones se separan por
  * aire y por una hairline que se desvanece en los extremos, no por raíles
- * punteados. Los rótulos de sección van en serif a tamaño grande, con un
- * antetítulo en el azul de marca.
+ * punteados. Los rótulos van a tamaño grande con un antetítulo en versalitas;
+ * sin color de acento, la jerarquía la dan tamaño y peso.
  */
 
 const CONTAINER = "mx-auto w-full max-w-[1200px] px-6 sm:px-10"
@@ -23,7 +23,7 @@ export function InkDivider() {
 
 type InkSectionProps = {
   children: React.ReactNode
-  /** Rótulo en serif que abre la sección ("Experience", "Selected Work"…). */
+  /** Rótulo grande que abre la sección ("Secciones", "Entorno"…). */
   title?: string
   /** Rótulo pequeño encima del título ("About"). */
   eyebrow?: string
@@ -38,16 +38,16 @@ type InkSectionProps = {
   revealContent?: boolean
 }
 
-/** Antetítulo en el azul de marca: versalitas pequeñas sobre el rótulo. */
+/** Antetítulo: versalitas pequeñas y apagadas sobre el rótulo. */
 export function InkEyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="mb-3 text-[12px] font-medium tracking-[0.18em] text-[var(--ink-accent)] uppercase">
+    <p className="mb-3 text-[12px] font-medium tracking-[0.18em] text-muted-foreground uppercase">
       {children}
     </p>
   )
 }
 
-/** Rótulo de sección: serif itálica, grande. */
+/** Rótulo de sección: grande, en peso medio y tracking cerrado. */
 export function InkTitle({
   children,
   className,
@@ -58,8 +58,8 @@ export function InkTitle({
   return (
     <h2
       className={cn(
-        "font-display text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.05] tracking-[-0.01em] text-[var(--ink-fg-strong)] italic",
-        className,
+        "font-display text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.05] tracking-[-0.01em] text-[var(--ink-fg-strong)]",
+        className
       )}
     >
       {children}
@@ -118,8 +118,10 @@ export function StackPill({ children }: { children: React.ReactNode }) {
   )
 }
 
+/* Sin color de estado: solo "Activo" se marca, y se marca a negro pleno
+   frente al gris de los demás. */
 const STATUS_COLOR: Record<string, string> = {
-  Activo: "var(--ink-ok)",
+  Activo: "var(--foreground)",
   Completado: "var(--ink-fg-dim)",
   Archivado: "var(--ink-fg-dim)",
 }
@@ -139,12 +141,18 @@ export function StatusDot({ status }: { status: string }) {
 }
 
 /** Enlace "View All →" alineado a la derecha. */
-export function MoreLink({ href, children }: { href: string; children: string }) {
+export function MoreLink({
+  href,
+  children,
+}: {
+  href: string
+  children: string
+}) {
   return (
     <div className="mt-12 flex justify-end">
       <a
         href={href}
-        className="group inline-flex items-center gap-2 rounded-full border border-[var(--ink-line-strong)] px-5 py-2.5 text-[14px] text-[var(--ink-fg)] transition-colors hover:border-[var(--ink-accent)] hover:text-[var(--ink-accent)]"
+        className="group inline-flex items-center gap-2 rounded-full border border-[var(--ink-line-strong)] px-5 py-2.5 text-[14px] text-[var(--ink-fg)] transition-colors hover:border-foreground hover:text-foreground"
       >
         {children}
         <span

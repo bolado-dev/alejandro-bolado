@@ -9,25 +9,9 @@ import {
   type ExplorerFilter,
 } from "@/components/cybersec/explorer"
 import { OsIcon } from "@/components/cybersec/os-icon"
-import { cn } from "@/lib/utils"
 import type { WriteupMeta } from "@/lib/writeups"
 
 const DIFF_ORDER = ["Easy", "Medium", "Hard", "Insane"]
-
-function diffColor(d: string | null) {
-  switch (d) {
-    case "Easy":
-      return "text-emerald-600 dark:text-emerald-400"
-    case "Medium":
-      return "text-amber-600 dark:text-amber-400"
-    case "Hard":
-      return "text-red-600 dark:text-red-400"
-    case "Insane":
-      return "text-fuchsia-600 dark:text-fuchsia-400"
-    default:
-      return "text-muted-foreground"
-  }
-}
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("es-ES", {
@@ -108,7 +92,7 @@ function WriteupCard({
             </span>
           )}
           {w.difficulty && (
-            <span className={cn("font-medium", diffColor(w.difficulty))}>
+            <span className="rounded-full border border-border px-2 py-px text-[11px] text-muted-foreground">
               {w.difficulty}
             </span>
           )}
@@ -116,7 +100,9 @@ function WriteupCard({
             <Clock className="h-3 w-3" />
             {w.readingMinutes} min
           </span>
-          <span className="text-muted-foreground">{formatDate(w.published)}</span>
+          <span className="text-muted-foreground">
+            {formatDate(w.published)}
+          </span>
         </>
       }
       tags={

@@ -137,7 +137,7 @@ export function WallpaperGallery() {
                 aria-label={`Descargar ${wallpaper.title}`}
                 title={`Descargar ${wallpaper.title}`}
                 onClick={(event) => event.stopPropagation()}
-                className="absolute top-3 right-3 z-30 flex h-9 w-9 items-center justify-center rounded-sm border border-white/25 bg-black/35 text-white opacity-0 backdrop-blur-sm transition hover:bg-black/55 focus-visible:opacity-100 group-hover:opacity-100"
+                className="absolute top-3 right-3 z-30 flex h-9 w-9 items-center justify-center rounded-sm border border-white/25 bg-black/35 text-white opacity-0 backdrop-blur-sm transition group-hover:opacity-100 hover:bg-black/55 focus-visible:opacity-100"
               >
                 <DownloadIcon className="h-4 w-4" />
               </a>

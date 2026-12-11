@@ -23,7 +23,12 @@ type LightboxProps = {
   onIndexChange: (index: number) => void
 }
 
-export function Lightbox({ items, index, onClose, onIndexChange }: LightboxProps) {
+export function Lightbox({
+  items,
+  index,
+  onClose,
+  onIndexChange,
+}: LightboxProps) {
   const open = index !== null
   const current = open ? items[index] : null
 
@@ -74,8 +79,20 @@ export function Lightbox({ items, index, onClose, onIndexChange }: LightboxProps
 
           {items.length > 1 && (
             <>
-              <NavButton side="left" onClick={(e) => { e.stopPropagation(); go(-1) }} />
-              <NavButton side="right" onClick={(e) => { e.stopPropagation(); go(1) }} />
+              <NavButton
+                side="left"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  go(-1)
+                }}
+              />
+              <NavButton
+                side="right"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  go(1)
+                }}
+              />
             </>
           )}
 

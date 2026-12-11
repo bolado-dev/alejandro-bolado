@@ -51,8 +51,9 @@ const tooltipVariants = cva(
   {
     variants: {
       variant: {
-        /** Superficie de la paleta ink. Opaca, como el resto. */
-        ink: "border border-[var(--ink-line-strong)] bg-[var(--ink-surface-hi)] text-[var(--ink-fg-strong)] shadow-lg shadow-black/40",
+        /** Superficie de la paleta ink. Opaca y plana: la sombra negra se leía
+         *  como suciedad sobre el fondo blanco del tema claro. */
+        ink: "border border-[var(--ink-line-strong)] bg-[var(--ink-surface-hi)] text-[var(--ink-fg-strong)] shadow-none",
         /** Tokens de popover, para usarlo fuera de la superficie ink. */
         solid:
           "border border-border bg-popover text-popover-foreground shadow-md shadow-black/20",
@@ -61,7 +62,7 @@ const tooltipVariants = cva(
     defaultVariants: {
       variant: "ink",
     },
-  },
+  }
 )
 
 function TooltipContent({

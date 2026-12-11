@@ -1,30 +1,41 @@
 "use client"
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { LucideIcon } from 'lucide-react';
-import { useTheme } from 'next-themes';
-import { cn } from '@/lib/utils';
+import React from "react"
+import { motion } from "framer-motion"
+import { LucideIcon } from "lucide-react"
+import { useTheme } from "next-themes"
+import { cn } from "@/lib/utils"
 
 // Define the props interface for type safety and reusability
 interface MinimalistHeroProps {
-  mainText: string;
-  readMoreLink: string;
+  mainText: string
+  readMoreLink: string
   overlayText: {
-    part1: string;
-    part2: string;
-  };
-  socialLinks: { icon: LucideIcon; href: string }[];
-  locationText: string;
-  className?: string;
+    part1: string
+    part2: string
+  }
+  socialLinks: { icon: LucideIcon; href: string }[]
+  locationText: string
+  className?: string
 }
 
 // Helper component for social media icons
-const SocialIcon = ({ href, icon: Icon }: { href: string; icon: LucideIcon }) => (
-  <a href={href} target="_blank" rel="noopener noreferrer" className="text-foreground/60 transition-colors hover:text-foreground">
+const SocialIcon = ({
+  href,
+  icon: Icon,
+}: {
+  href: string
+  icon: LucideIcon
+}) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-foreground/60 transition-colors hover:text-foreground"
+  >
     <Icon className="h-5 w-5" />
   </a>
-);
+)
 
 // The main reusable Hero Section component
 export const MinimalistHero = ({
@@ -35,14 +46,14 @@ export const MinimalistHero = ({
   locationText,
   className,
 }: MinimalistHeroProps) => {
-  const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
-  React.useEffect(() => setMounted(true), []);
+  const { resolvedTheme } = useTheme()
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => setMounted(true), [])
 
   return (
     <div
       className={cn(
-        'relative flex h-screen w-full flex-col items-center justify-between overflow-hidden p-8 font-sans md:p-12',
+        "relative flex h-screen w-full flex-col items-center justify-between overflow-hidden p-8 font-sans md:p-12",
         className
       )}
     >
@@ -53,31 +64,40 @@ export const MinimalistHero = ({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 1 }}
-          className="z-20 order-2 md:order-1 text-center md:text-left"
+          className="z-20 order-2 text-center md:order-1 md:text-left"
         >
-          <p className="mx-auto max-w-xs text-sm leading-relaxed text-foreground/80 md:mx-0">{mainText}</p>
-          <a href={readMoreLink} className="mt-4 inline-block text-sm font-medium text-foreground underline decoration-from-font">
+          <p className="mx-auto max-w-xs text-sm leading-relaxed text-foreground/80 md:mx-0">
+            {mainText}
+          </p>
+          <a
+            href={readMoreLink}
+            className="mt-4 inline-block text-sm font-medium text-foreground underline decoration-from-font"
+          >
             Read More
           </a>
         </motion.div>
 
         {/* Center Logo */}
-        <div className="relative order-1 md:order-2 flex h-full items-center justify-center">
-            <motion.div
-                className="relative z-10 w-56 md:w-72 lg:w-80"
-                style={{ aspectRatio: "444 / 341" }}
-                initial={{ opacity: 0, y: 50 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.4 }}
-            >
-                {mounted && (
-                    <img
-                        src={resolvedTheme === "dark" ? "/Logo ICON-02.png" : "/Logo ICON-01.png"}
-                        alt="Logo de Alejandro Bolado"
-                        className="h-full w-full object-contain"
-                    />
-                )}
-            </motion.div>
+        <div className="relative order-1 flex h-full items-center justify-center md:order-2">
+          <motion.div
+            className="relative z-10 w-56 md:w-72 lg:w-80"
+            style={{ aspectRatio: "444 / 341" }}
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.4 }}
+          >
+            {mounted && (
+              <img
+                src={
+                  resolvedTheme === "dark"
+                    ? "/Logo ICON-02.png"
+                    : "/Logo ICON-01.png"
+                }
+                alt="Logo de Alejandro Bolado"
+                className="h-full w-full object-contain"
+              />
+            )}
+          </motion.div>
         </div>
 
         {/* Right Text */}
@@ -87,7 +107,7 @@ export const MinimalistHero = ({
           transition={{ duration: 0.6, delay: 1.2 }}
           className="z-20 order-3 flex items-center justify-center text-center md:justify-end md:text-right"
         >
-          <h1 className="text-5xl font-extrabold leading-[0.9] text-foreground md:text-6xl lg:text-7xl">
+          <h1 className="text-5xl leading-[0.9] font-extrabold text-foreground md:text-6xl lg:text-7xl">
             {overlayText.part1}
             <br />
             {overlayText.part2}
@@ -117,5 +137,5 @@ export const MinimalistHero = ({
         </motion.div>
       </footer>
     </div>
-  );
-};
+  )
+}

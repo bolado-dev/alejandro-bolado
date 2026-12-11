@@ -11,7 +11,10 @@ import { films, showreel } from "@/lib/gallery"
 export function FilmGallery() {
   const [index, setIndex] = useState<number | null>(null)
 
-  const sequence = useMemo(() => [...(showreel ? [showreel] : []), ...films], [])
+  const sequence = useMemo(
+    () => [...(showreel ? [showreel] : []), ...films],
+    []
+  )
   const items: LightboxItem[] = sequence.map((f) => ({
     type: "video",
     src: f.src,

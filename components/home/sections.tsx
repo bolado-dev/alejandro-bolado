@@ -104,7 +104,10 @@ export function Intro() {
 export function SelectedWork() {
   return (
     <InkSection title="Trabajo seleccionado" revealContent={false}>
-      <InkStagger className="grid grid-cols-1 gap-x-10 gap-y-16 sm:grid-cols-2" step={90}>
+      <InkStagger
+        className="grid grid-cols-1 gap-x-10 gap-y-16 sm:grid-cols-2"
+        step={90}
+      >
         {PROJECTS.map((p) => (
           <article key={p.title} className="flex flex-col">
             {p.image ? (
@@ -189,7 +192,11 @@ export function SelectedWork() {
 
 export function AboutMe() {
   return (
-    <InkSection eyebrow="Sobre mí" title="Quién hay detrás" revealContent={false}>
+    <InkSection
+      eyebrow="Sobre mí"
+      title="Quién hay detrás"
+      revealContent={false}
+    >
       <InkStagger
         className="grid grid-cols-1 gap-10 sm:grid-cols-[320px_1fr]"
         step={120}

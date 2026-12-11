@@ -42,7 +42,7 @@ export function CyberFooter({
 
       <InkDivider />
       <InkContainer className="py-12">
-        <h2 className="font-display text-xl italic">Conectemos</h2>
+        <h2 className="font-display text-xl">Conectemos</h2>
         <div className="mt-4 flex flex-wrap gap-2.5">
           {CONNECT.map(({ label, href, Icon }) => (
             <a

@@ -14,8 +14,8 @@ export function SectionLabel({ children, className }: SectionLabelProps) {
     <Reveal y={16} duration={0.7}>
       <p
         className={cn(
-          "mb-12 text-[11px] uppercase tracking-widest text-muted-foreground",
-          className,
+          "mb-12 text-[11px] tracking-widest text-muted-foreground uppercase",
+          className
         )}
       >
         {children}

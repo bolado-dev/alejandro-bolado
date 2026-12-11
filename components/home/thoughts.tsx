@@ -37,7 +37,7 @@ export function Thoughts({ items }: { items: Thought[] }) {
                   aria-hidden
                   className={cn(
                     "size-4 shrink-0 text-[var(--ink-fg-dim)] transition-transform duration-200",
-                    isOpen && "rotate-180",
+                    isOpen && "rotate-180"
                   )}
                 />
               </button>
@@ -46,7 +46,7 @@ export function Thoughts({ items }: { items: Thought[] }) {
                   "grid transition-all duration-300 ease-out",
                   isOpen
                     ? "grid-rows-[1fr] opacity-100"
-                    : "grid-rows-[0fr] opacity-0",
+                    : "grid-rows-[0fr] opacity-0"
                 )}
               >
                 <div className="overflow-hidden">

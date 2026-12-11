@@ -1,6 +1,11 @@
 import Link from "next/link"
 
-import { ArrowUpRight, BookOpen, FileText, Server } from "@/components/icons/solar"
+import {
+  ArrowUpRight,
+  BookOpen,
+  FileText,
+  Server,
+} from "@/components/icons/solar"
 import { InkSection } from "@/components/ink"
 import { InkStagger } from "@/components/ink-reveal"
 import { getMachines, getMachineStats } from "@/lib/machines"
@@ -49,7 +54,7 @@ export async function Cybersec() {
         className="group flex items-start justify-between gap-8 rounded-3xl border border-[var(--ink-line)] bg-[var(--ink-surface)] p-8 transition-colors hover:border-[var(--ink-accent)] hover:bg-[var(--ink-surface-hi)] sm:p-12"
       >
         <div>
-          <p className="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] leading-tight italic text-[var(--ink-fg-strong)]">
+          <p className="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] leading-tight text-[var(--ink-fg-strong)] italic">
             Del recon a root
           </p>
           <p className="mt-4 max-w-[62ch] text-[16px] leading-[1.7]">
@@ -61,7 +66,10 @@ export async function Cybersec() {
         <ArrowUpRight className="size-6 shrink-0 text-[var(--ink-fg-dim)] transition-colors group-hover:text-[var(--ink-accent)]" />
       </Link>
 
-      <InkStagger className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-3" delay={120}>
+      <InkStagger
+        className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-3"
+        delay={120}
+      >
         {tiles.map(({ href, icon: Icon, title, meta }) => (
           <Link
             key={href}

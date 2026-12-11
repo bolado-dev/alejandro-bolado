@@ -6,7 +6,10 @@ import { X } from "@/components/icons/solar"
 
 export function Prose({ html }: { html: string }) {
   const ref = React.useRef<HTMLDivElement>(null)
-  const [lightbox, setLightbox] = React.useState<{ src: string; alt: string } | null>(null)
+  const [lightbox, setLightbox] = React.useState<{
+    src: string
+    alt: string
+  } | null>(null)
 
   React.useEffect(() => {
     const root = ref.current
@@ -43,11 +46,14 @@ export function Prose({ html }: { html: string }) {
     }
 
     // ── Lightbox en imágenes ────────────────────────────────────────────
-    const imgs = Array.from(root.querySelectorAll<HTMLImageElement>("img.prose-img"))
+    const imgs = Array.from(
+      root.querySelectorAll<HTMLImageElement>("img.prose-img")
+    )
     const imgHandlers: Array<() => void> = []
     for (const img of imgs) {
       img.classList.add("zoomable")
-      const onImg = () => setLightbox({ src: img.currentSrc || img.src, alt: img.alt })
+      const onImg = () =>
+        setLightbox({ src: img.currentSrc || img.src, alt: img.alt })
       img.addEventListener("click", onImg)
       imgHandlers.push(() => img.removeEventListener("click", onImg))
     }

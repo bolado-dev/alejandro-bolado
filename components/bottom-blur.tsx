@@ -83,7 +83,7 @@ export function BottomBlur({
         "pointer-events-none fixed inset-x-0 bottom-0 z-[100] transition-opacity duration-300",
         heights[size],
         visible ? "opacity-100" : "opacity-0",
-        className,
+        className
       )}
     >
       {Array.from({ length: layers }, (_, i) => {

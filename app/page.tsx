@@ -1,41 +1,42 @@
-import { BottomBlur } from "@/components/bottom-blur"
-import { SiteFooter } from "@/components/ui/site-footer"
-import { Apertura } from "@/components/pila/apertura"
-import { Materia } from "@/components/pila/materia"
-import { Silicio } from "@/components/pila/silicio"
-import { Maquina } from "@/components/pila/maquina"
-import { Adversario } from "@/components/pila/adversario"
-import { Producto } from "@/components/pila/producto"
-import { Imagen } from "@/components/pila/imagen"
+import { Areas } from "@/components/inicio/areas"
+import { Contacto } from "@/components/inicio/contacto"
+import { Hero } from "@/components/inicio/hero"
+import { PieMinimo } from "@/components/inicio/pie"
+import { Presentacion } from "@/components/inicio/presentacion"
+import { Proyectos } from "@/components/inicio/proyectos"
+import { SiteHeader } from "@/components/site-header"
+import { getMachines, getMachineStats } from "@/lib/machines"
+import { getAllWriteups } from "@/lib/writeups"
 
 /**
- * La home es una sola pieza: un ascenso por las capas que van del átomo a la
- * imagen. No hay secciones de plantilla (Intro / Experiencia / Sobre mí /
- * Contacto) porque ese índice no distingue a nadie; el orden de aquí es una
- * afirmación, y cada banda la sostiene con su propio artefacto.
+ * La home son dos piezas: una portada a pantalla completa con el logo, y debajo
+ * una columna de texto de 760px con la presentación, los proyectos, las dos
+ * áreas del sitio y el contacto, separados por hairlines. Es lo opuesto a lo que
+ * había (seis capas a sangre con escena 3D y muro de máquinas), y es deliberado:
+ * en blanco y negro puro lo único que se puede componer sin ruido es la marca y
+ * la tipografía, así que la página se lee en vez de mirarse.
  *
- * El orden importa y no es cronológico ni de importancia: sube de lo físico a
- * lo visual, y es lo único que explica por qué un parche de ACPI y un retrato
- * caben en la misma página.
+ * Las cifras de /cybersec se leen del contenido real en cada build, no se
+ * escriben a mano.
  */
-export default function Page() {
+export default async function Page() {
+  const [writeups, machineList] = await Promise.all([
+    getAllWriteups(),
+    getMachines(),
+  ])
+  const machines = getMachineStats(machineList)
+
   return (
-    <div data-surface="ink" className="relative min-h-screen">
-      <div aria-hidden className="ink-glow" />
-
-      <div className="relative z-10">
-        <Apertura />
-        <Materia />
-        <Silicio />
-        <Maquina />
-        <Adversario />
-        <Producto />
-        <Imagen />
-        <div aria-hidden className="pila-cota" />
-        <SiteFooter wordmark="bolado" />
+    <>
+      <SiteHeader />
+      <Hero />
+      <div className="mx-auto w-full max-w-[760px] px-6 pt-20 pb-24 sm:pt-28">
+        <Presentacion />
+        <Proyectos />
+        <Areas writeups={writeups.length} machines={machines} />
+        <Contacto />
       </div>
-
-      <BottomBlur size="md" strength={18} hideWithin={460} />
-    </div>
+      <PieMinimo />
+    </>
   )
 }

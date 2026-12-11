@@ -45,12 +45,38 @@ export const MODULE_MM = { w: 25.5, h: 18, x: 14.5, y: 5 } as const
  * y=0 y `B` la del borde y=28, ambas leídas desde el extremo del USB.
  */
 export const PINS_A = [
-  "D23", "D22", "TX0", "RX0", "D21", "GND", "D19", "D18",
-  "D5", "TX2", "RX2", "D4", "D2", "D15", "GND",
+  "D23",
+  "D22",
+  "TX0",
+  "RX0",
+  "D21",
+  "GND",
+  "D19",
+  "D18",
+  "D5",
+  "TX2",
+  "RX2",
+  "D4",
+  "D2",
+  "D15",
+  "GND",
 ] as const
 export const PINS_B = [
-  "VIN", "GND", "D13", "D12", "D14", "D27", "D26", "D25",
-  "D33", "D32", "D35", "D34", "VN", "VP", "EN",
+  "VIN",
+  "GND",
+  "D13",
+  "D12",
+  "D14",
+  "D27",
+  "D26",
+  "D25",
+  "D33",
+  "D32",
+  "D35",
+  "D34",
+  "VN",
+  "VP",
+  "EN",
 ] as const
 
 const MASK = "#0b0b0e"
@@ -78,7 +104,7 @@ export const ROW_B_MM = BOARD_MM.h - PIN_INSET_MM
  */
 function draw(
   ctx: Ctx,
-  paint: { mask: string; silk: string; dim: string; pad: string; text: boolean },
+  paint: { mask: string; silk: string; dim: string; pad: string; text: boolean }
 ) {
   const W = mm(BOARD_MM.w)
   const H = mm(BOARD_MM.h)
@@ -109,7 +135,12 @@ function draw(
   ctx.lineWidth = mm(0.16)
 
   // Contorno del módulo y huellas de los discretos.
-  ctx.strokeRect(mm(MODULE_MM.x), mm(MODULE_MM.y), mm(MODULE_MM.w), mm(MODULE_MM.h))
+  ctx.strokeRect(
+    mm(MODULE_MM.x),
+    mm(MODULE_MM.y),
+    mm(MODULE_MM.w),
+    mm(MODULE_MM.h)
+  )
   ctx.strokeRect(mm(2.6), mm(11.4), mm(8.4), mm(5.2)) // conversor USB
   ctx.strokeRect(mm(42.5), mm(6.2), mm(4.6), mm(3.0)) // regulador
 
@@ -175,17 +206,29 @@ function makeCanvas() {
 export function createPcbMaps() {
   const color = makeCanvas()
   draw(color.getContext("2d")!, {
-    mask: MASK, silk: SILK, dim: SILK_DIM, pad: PAD, text: true,
+    mask: MASK,
+    silk: SILK,
+    dim: SILK_DIM,
+    pad: PAD,
+    text: true,
   })
 
   const rough = makeCanvas()
   draw(rough.getContext("2d")!, {
-    mask: "#9e9e9e", silk: "#b4b4b4", dim: "#b4b4b4", pad: "#2e2e2e", text: false,
+    mask: "#9e9e9e",
+    silk: "#b4b4b4",
+    dim: "#b4b4b4",
+    pad: "#2e2e2e",
+    text: false,
   })
 
   const metal = makeCanvas()
   draw(metal.getContext("2d")!, {
-    mask: "#000000", silk: "#000000", dim: "#000000", pad: "#ffffff", text: false,
+    mask: "#000000",
+    silk: "#000000",
+    dim: "#000000",
+    pad: "#ffffff",
+    text: false,
   })
 
   return { color, rough, metal }

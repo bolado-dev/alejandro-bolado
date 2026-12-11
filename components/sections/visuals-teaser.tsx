@@ -17,7 +17,7 @@ export function VisualsTeaser() {
             as="h2"
             stagger={0.05}
             duration={0.9}
-            className="mb-4 text-[clamp(2.25rem,5.5vw,4.25rem)] font-medium leading-[0.98] tracking-tight"
+            className="mb-4 text-[clamp(2.25rem,5.5vw,4.25rem)] leading-[0.98] font-medium tracking-tight"
           >
             Fotografía, filmmaking y wallpapers, aparte
           </SplitText>
@@ -64,13 +64,13 @@ export function VisualsTeaser() {
               <span className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/50 to-background/5 transition-opacity duration-500 group-hover:from-background/90 group-hover:via-background/30" />
 
               <div className="relative z-10">
-                <h3 className="text-[clamp(1.75rem,3.5vw,2.75rem)] font-medium leading-[1.02] tracking-tight transition-transform duration-300 group-hover:-translate-y-1">
+                <h3 className="text-[clamp(1.75rem,3.5vw,2.75rem)] leading-[1.02] font-medium tracking-tight transition-transform duration-300 group-hover:-translate-y-1">
                   {card.title}
                 </h3>
                 <p className="mt-2 max-w-sm text-[15px] leading-[1.7] text-muted-foreground">
                   {card.description}
                 </p>
-                <span className="mt-5 flex items-center gap-2 text-[11px] uppercase tracking-widest text-muted-foreground opacity-0 transition-all duration-300 group-hover:opacity-100">
+                <span className="mt-5 flex items-center gap-2 text-[11px] tracking-widest text-muted-foreground uppercase opacity-0 transition-all duration-300 group-hover:opacity-100">
                   Ver
                   <ArrowUpRight className="h-4 w-4 text-brand transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>

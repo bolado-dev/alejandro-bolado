@@ -80,13 +80,24 @@ const PRESETS: { [K in HalftonePreset]: HalftonePalette } = {
 }
 
 const DEFAULT_COLUMNS: FooterColumn[] = [
-  { title: "Work", links: [{ label: "Index" }, { label: "Archive" }, { label: "Journal" }] },
-  { title: "Studio", links: [{ label: "About" }, { label: "Process" }, { label: "Careers" }] },
-  { title: "Contact", links: [{ label: "hello@halden.co" }, { label: "+47 22 00 41 00" }] },
+  {
+    title: "Work",
+    links: [{ label: "Index" }, { label: "Archive" }, { label: "Journal" }],
+  },
+  {
+    title: "Studio",
+    links: [{ label: "About" }, { label: "Process" }, { label: "Careers" }],
+  },
+  {
+    title: "Contact",
+    links: [{ label: "hello@halden.co" }, { label: "+47 22 00 41 00" }],
+  },
 ]
 
-const SANS_STACK = '"Inter Tight", "Inter Variable", "Inter", "Helvetica Neue", Arial, system-ui, sans-serif'
-const MONO_STACK = '"JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace'
+const SANS_STACK =
+  '"Inter Tight", "Inter Variable", "Inter", "Helvetica Neue", Arial, system-ui, sans-serif'
+const MONO_STACK =
+  '"JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace'
 
 // #region halftone
 // Pure helpers, lifted out and executed by tests/halftone-wordmark-footer.test.mjs.
@@ -95,8 +106,18 @@ const MONO_STACK = '"JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, 
 export function hwfHex(hex: string) {
   const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec((hex || "").trim())
   if (!m) return null
-  const h = m[1].length === 3 ? m[1].split("").map((c) => c + c).join("") : m[1]
-  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]
+  const h =
+    m[1].length === 3
+      ? m[1]
+          .split("")
+          .map((c) => c + c)
+          .join("")
+      : m[1]
+  return [
+    parseInt(h.slice(0, 2), 16),
+    parseInt(h.slice(2, 4), 16),
+    parseInt(h.slice(4, 6), 16),
+  ]
 }
 
 /** Dot radius for a cell coverage in [0, 1]: area-true, so tone stays even. */
@@ -111,8 +132,15 @@ export function hwfRadius(coverage: number, gap: number) {
  * displaced dot always heads home and comes to rest.
  */
 export function hwfStep(
-  x: number, y: number, vx: number, vy: number,
-  hx: number, hy: number, px: number, py: number, r: number,
+  x: number,
+  y: number,
+  vx: number,
+  vy: number,
+  hx: number,
+  hy: number,
+  px: number,
+  py: number,
+  r: number
 ) {
   const dx = x - px
   const dy = y - py
@@ -129,7 +157,13 @@ export function hwfStep(
 }
 
 /** How warm a dot is drawn: 0 at home, 1 once it is `span` px or more away. */
-export function hwfWarmth(x: number, y: number, hx: number, hy: number, span: number) {
+export function hwfWarmth(
+  x: number,
+  y: number,
+  hx: number,
+  hy: number,
+  span: number
+) {
   const d = Math.hypot(x - hx, y - hy)
   return span > 0 ? Math.min(1, d / span) : 0
 }
@@ -201,9 +235,39 @@ export default function HalftoneWordmarkFooter({
   const colors = { ...(PRESETS[preset] || PRESETS.night), ...(palette || {}) }
   const rootRef = React.useRef(null as HTMLElement | null)
   const canvasRef = React.useRef(null as HTMLCanvasElement | null)
-  const opts = React.useRef({ colors, dotGap, radius, crop, grain, interactive, fontFamily, fontWeight, wordmark })
-  opts.current = { colors, dotGap, radius, crop, grain, interactive, fontFamily, fontWeight, wordmark }
-  const key = [wordmark, dotGap, crop, grain, fontFamily, fontWeight, colors.background, colors.ink, colors.warm].join("|")
+  const opts = React.useRef({
+    colors,
+    dotGap,
+    radius,
+    crop,
+    grain,
+    interactive,
+    fontFamily,
+    fontWeight,
+    wordmark,
+  })
+  opts.current = {
+    colors,
+    dotGap,
+    radius,
+    crop,
+    grain,
+    interactive,
+    fontFamily,
+    fontWeight,
+    wordmark,
+  }
+  const key = [
+    wordmark,
+    dotGap,
+    crop,
+    grain,
+    fontFamily,
+    fontWeight,
+    colors.background,
+    colors.ink,
+    colors.warm,
+  ].join("|")
 
   React.useEffect(() => {
     const root = rootRef.current
@@ -212,7 +276,9 @@ export default function HalftoneWordmarkFooter({
     const ctx = canvas.getContext("2d")
     if (!ctx) return
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
     let w = 0
     let h = 0
     let dpr = 1
@@ -267,8 +333,14 @@ export default function HalftoneWordmarkFooter({
           let sum = 0
           for (let sy = 0; sy < 3; sy++) {
             for (let sx = 0; sx < 3; sx++) {
-              const x = Math.min(w - 1, Math.floor(gx * gap + ((sx + 0.5) * gap) / 3))
-              const y = Math.min(h - 1, Math.floor(gy * gap + ((sy + 0.5) * gap) / 3))
+              const x = Math.min(
+                w - 1,
+                Math.floor(gx * gap + ((sx + 0.5) * gap) / 3)
+              )
+              const y = Math.min(
+                h - 1,
+                Math.floor(gy * gap + ((sy + 0.5) * gap) / 3)
+              )
               sum += img[(y * w + x) * 4 + 3]
             }
           }
@@ -334,7 +406,11 @@ export default function HalftoneWordmarkFooter({
           y = s[1]
           vx = s[2]
           vy = s[3]
-          if (Math.abs(vx) + Math.abs(vy) > 0.02 || Math.abs(x - hx) + Math.abs(y - hy) > 0.05) moving = true
+          if (
+            Math.abs(vx) + Math.abs(vy) > 0.02 ||
+            Math.abs(x - hx) + Math.abs(y - hy) > 0.05
+          )
+            moving = true
           else {
             x = hx
             y = hy
@@ -350,9 +426,12 @@ export default function HalftoneWordmarkFooter({
         ctx.fillStyle =
           k > 0.02
             ? "rgb(" +
-              Math.round(ink[0] + (warm[0] - ink[0]) * k) + "," +
-              Math.round(ink[1] + (warm[1] - ink[1]) * k) + "," +
-              Math.round(ink[2] + (warm[2] - ink[2]) * k) + ")"
+              Math.round(ink[0] + (warm[0] - ink[0]) * k) +
+              "," +
+              Math.round(ink[1] + (warm[1] - ink[1]) * k) +
+              "," +
+              Math.round(ink[2] + (warm[2] - ink[2]) * k) +
+              ")"
             : o.colors.ink
         ctx.beginPath()
         ctx.arc(x, y, dots[j + 6], 0, 6.2832)

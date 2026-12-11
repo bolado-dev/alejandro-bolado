@@ -28,7 +28,7 @@ export function Highlighted({
         className="font-medium text-[var(--ink-fg-strong)]"
       >
         {s}
-      </strong>,
+      </strong>
     )
     cursor = i + s.length
   }

@@ -67,7 +67,7 @@ export async function CybersecTeaser() {
             as="h2"
             stagger={0.05}
             duration={0.9}
-            className="mb-4 text-[clamp(2.25rem,5.5vw,4.25rem)] font-medium leading-[0.98] tracking-tight"
+            className="mb-4 text-[clamp(2.25rem,5.5vw,4.25rem)] leading-[0.98] font-medium tracking-tight"
           >
             Del reconocimiento a root
           </SplitText>
@@ -87,27 +87,27 @@ export async function CybersecTeaser() {
           y={20}
         >
           <div data-stat className="rounded-3xl border bg-card p-8">
-            <span className="text-[11px] uppercase tracking-widest text-muted-foreground">
+            <span className="text-[11px] tracking-widest text-muted-foreground uppercase">
               Writeups
             </span>
-            <p className="mt-4 text-[clamp(2.25rem,4.5vw,3.25rem)] font-medium leading-none tracking-tight">
+            <p className="mt-4 text-[clamp(2.25rem,4.5vw,3.25rem)] leading-none font-medium tracking-tight">
               <Counter to={all.length} />
             </p>
           </div>
           <div data-stat className="rounded-3xl border bg-card p-8">
-            <span className="text-[11px] uppercase tracking-widest text-muted-foreground">
+            <span className="text-[11px] tracking-widest text-muted-foreground uppercase">
               Máquinas resueltas
             </span>
-            <p className="mt-4 text-[clamp(2.25rem,4.5vw,3.25rem)] font-medium leading-none tracking-tight">
+            <p className="mt-4 text-[clamp(2.25rem,4.5vw,3.25rem)] leading-none font-medium tracking-tight">
               <Counter to={stats.done} />
               <span className="text-muted-foreground">/{stats.total}</span>
             </p>
           </div>
           <div data-stat className="rounded-3xl border bg-card p-8">
-            <span className="text-[11px] uppercase tracking-widest text-muted-foreground">
+            <span className="text-[11px] tracking-widest text-muted-foreground uppercase">
               Roadmap completado
             </span>
-            <p className="mt-4 text-[clamp(2.25rem,4.5vw,3.25rem)] font-medium leading-none tracking-tight text-brand">
+            <p className="mt-4 text-[clamp(2.25rem,4.5vw,3.25rem)] leading-none font-medium tracking-tight text-brand">
               <Counter to={pct} suffix="%" />
             </p>
             <div className="mt-4 h-1 w-full rounded-sm bg-border">
@@ -122,7 +122,7 @@ export async function CybersecTeaser() {
         {/* máquinas resueltas: carrusel infinito */}
         {solved.length > 0 && (
           <Reveal>
-            <p className="mb-5 text-[11px] uppercase tracking-widest text-muted-foreground">
+            <p className="mb-5 text-[11px] tracking-widest text-muted-foreground uppercase">
               Máquinas resueltas
             </p>
             <Marquee className="py-2">
@@ -137,7 +137,7 @@ export async function CybersecTeaser() {
           <Link
             href="/cybersec/maquinas"
             data-cursor-label="Roadmap"
-            className="group inline-flex items-center gap-2 text-[11px] uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground"
+            className="group inline-flex items-center gap-2 text-[11px] tracking-widest text-muted-foreground uppercase transition-colors hover:text-foreground"
           >
             Ver roadmap de máquinas
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -160,7 +160,7 @@ export async function CybersecTeaser() {
               className="pointer-events-none absolute -right-4 -bottom-16 h-64 w-64 text-background/10 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-2 group-hover:scale-110 group-hover:text-background/20 md:right-8 md:h-72 md:w-72"
             />
             <div className="relative">
-              <p className="text-[11px] uppercase tracking-widest text-background/60">
+              <p className="text-[11px] tracking-widest text-background/60 uppercase">
                 /cybersec
               </p>
               <h3 className="mt-3 text-[clamp(1.5rem,3.5vw,2.25rem)] leading-[1.05] font-medium tracking-tight">

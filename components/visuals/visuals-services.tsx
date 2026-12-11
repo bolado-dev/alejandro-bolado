@@ -56,7 +56,11 @@ export function VisualsServices({
   variant?: "all" | "foto" | "video"
 }) {
   const services =
-    variant === "foto" ? photoServices : variant === "video" ? filmServices : allServices
+    variant === "foto"
+      ? photoServices
+      : variant === "video"
+        ? filmServices
+        : allServices
   return (
     <section id="servicios" className="px-6 py-24 md:py-32">
       <div className="mx-auto max-w-6xl">
@@ -86,7 +90,9 @@ export function VisualsServices({
                   <Icon className="h-5 w-5" />
                 </span>
                 <div>
-                  <h3 className="text-xl font-bold tracking-tight">{s.title}</h3>
+                  <h3 className="text-xl font-bold tracking-tight">
+                    {s.title}
+                  </h3>
                   <p className="mt-2 leading-relaxed text-muted-foreground">
                     {s.desc}
                   </p>
@@ -102,7 +108,7 @@ export function VisualsServices({
               <h3 className="visuals-display text-2xl md:text-3xl">
                 ¿Tienes algo en mente?
               </h3>
-              <p className="mt-2 max-w-md text-zinc-400">
+              <p className="mt-2 max-w-md text-background/70">
                 Cuéntame tu proyecto y preparamos una propuesta a medida, sin
                 compromiso.
               </p>

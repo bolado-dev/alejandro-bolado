@@ -1,64 +1,64 @@
 // --- Component ---
-"use client";
+"use client"
 
-import { useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
+import { useEffect, useRef, useState } from "react"
+import { cn } from "@/lib/utils"
 
-export type GlitchPortraitTheme = "light" | "dark" | "auto";
+export type GlitchPortraitTheme = "light" | "dark" | "auto"
 
 export type GlitchPortraitOptions = {
   /** Portrait to glitch. Cut-out PNG/WebP with alpha works best. */
-  src: string;
+  src: string
   /** Slip rows. Default `44` */
-  rows?: number;
+  rows?: number
   /** Horizontal slip distance in UV. Default `0.014` */
-  tear?: number;
+  tear?: number
   /** Fraction of rows that slip, 0–1. Default `0.5` */
-  tearDensity?: number;
+  tearDensity?: number
   /** RGB channel split in UV. Default `0.003` */
-  rgbSplit?: number;
+  rgbSplit?: number
   /** How much the reveal edge steps per row, 0–1. Default `0.3` */
-  dither?: number;
+  dither?: number
   /** Brush size 0–1. Default `0.5` */
-  brush?: number;
+  brush?: number
   /** Trail strength. Default `1` */
-  force?: number;
+  force?: number
   /** How fast the displacement settles (0–1, higher = longer). Default `0.94` */
-  decay?: number;
+  decay?: number
   /** How fast the revealed area closes back (0–1). Default `0.975` */
-  heatDecay?: number;
+  heatDecay?: number
   /** Sobel sampling radius in screen pixels. Default `1.3` */
-  edgeWidth?: number;
+  edgeWidth?: number
   /** How much the alpha contour counts vs. luminance detail. Default `0.55` */
-  alphaWeight?: number;
+  alphaWeight?: number
   /** Sobel gate — below `edgeLow` no line, above `edgeHigh` full line. */
-  edgeLow?: number;
-  edgeHigh?: number;
+  edgeLow?: number
+  edgeHigh?: number
   /** Opacity of the flat fill inside the silhouette. Default `0.96` */
-  fill?: number;
+  fill?: number
   /** Scanline intensity 0–1. Default `0.06` */
-  scanlines?: number;
+  scanlines?: number
   /** Line color (hex). Default follows theme. */
-  lineColor?: string;
+  lineColor?: string
   /** Fill color (hex). Default follows theme. */
-  fillColor?: string;
+  fillColor?: string
   /** Bottom fade height, 0–1 of the box. Default `0.12` */
-  bottomFade?: number;
+  bottomFade?: number
   /** Drift a ghost pointer when untouched / on touch devices. Default `false` */
-  autoDemo?: boolean;
+  autoDemo?: boolean
   /** Follow the real pointer. Default `true` */
-  interactive?: boolean;
+  interactive?: boolean
   /** Palette mode. Default `auto` follows next-themes (`html.dark`). */
-  theme?: GlitchPortraitTheme;
-};
+  theme?: GlitchPortraitTheme
+}
 
 export type GlitchPortraitInstance = {
-  setOptions: (options: Partial<GlitchPortraitOptions>) => void;
-  destroy: () => void;
-};
+  setOptions: (options: Partial<GlitchPortraitOptions>) => void
+  destroy: () => void
+}
 
-const LIGHT = { line: "#0a0a0a", fill: "#fafafa" };
-const DARK = { line: "#fafafa", fill: "#0a0a0a" };
+const LIGHT = { line: "#0a0a0a", fill: "#fafafa" }
+const DARK = { line: "#fafafa", fill: "#0a0a0a" }
 
 const VERT = `
 attribute vec2 a_position;
@@ -67,7 +67,7 @@ void main() {
   v_uv = a_position * 0.5 + 0.5;
   gl_Position = vec4(a_position, 0.0, 1.0);
 }
-`;
+`
 
 // Flowmap: rg = pointer velocity (enc v*0.5+0.5), b = reveal heat. Nothing
 // here displaces the image — the display pass reads this purely as "where,
@@ -112,7 +112,7 @@ void main() {
 
   gl_FragColor = vec4(enc(flow), heat, 1.0);
 }
-`;
+`
 
 // Display: the flowmap only says WHERE and HOW HARD to glitch — there is no
 // continuous UV warp, so the face never bends, and no grid snapping, so it
@@ -229,107 +229,107 @@ void main() {
 
   gl_FragColor = vec4(col, clamp(a, 0.0, 1.0));
 }
-`;
+`
 
 function isDev() {
   return (
     typeof process !== "undefined" && process.env?.NODE_ENV !== "production"
-  );
+  )
 }
 
 function hexToRgb(hex: string): [number, number, number] {
-  const h = hex.replace("#", "").trim();
+  const h = hex.replace("#", "").trim()
   const full =
     h.length === 3
       ? h
           .split("")
           .map((c) => c + c)
           .join("")
-      : h.padEnd(6, "0").slice(0, 6);
-  const n = Number.parseInt(full, 16);
-  if (Number.isNaN(n)) return [1, 1, 1];
-  return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+      : h.padEnd(6, "0").slice(0, 6)
+  const n = Number.parseInt(full, 16)
+  if (Number.isNaN(n)) return [1, 1, 1]
+  return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]
 }
 
 function isDarkTheme(): boolean {
-  if (typeof document === "undefined") return false;
-  const root = document.documentElement;
-  if (root.classList.contains("dark")) return true;
-  if (root.classList.contains("light")) return false;
-  const dataTheme = root.getAttribute("data-theme");
-  if (dataTheme === "dark") return true;
-  if (dataTheme === "light") return false;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  if (typeof document === "undefined") return false
+  const root = document.documentElement
+  if (root.classList.contains("dark")) return true
+  if (root.classList.contains("light")) return false
+  const dataTheme = root.getAttribute("data-theme")
+  if (dataTheme === "dark") return true
+  if (dataTheme === "light") return false
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
 }
 
 function resolveDark(theme: GlitchPortraitTheme): boolean {
-  if (theme === "dark") return true;
-  if (theme === "light") return false;
-  return isDarkTheme();
+  if (theme === "dark") return true
+  if (theme === "light") return false
+  return isDarkTheme()
 }
 
 function compile(gl: WebGLRenderingContext, type: number, source: string) {
-  const shader = gl.createShader(type);
-  if (!shader) return null;
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
+  const shader = gl.createShader(type)
+  if (!shader) return null
+  gl.shaderSource(shader, source)
+  gl.compileShader(shader)
   if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
     if (isDev()) {
       console.warn(
         "GlitchPortrait: shader failed to compile\n",
-        gl.getShaderInfoLog(shader),
-      );
+        gl.getShaderInfoLog(shader)
+      )
     }
-    gl.deleteShader(shader);
-    return null;
+    gl.deleteShader(shader)
+    return null
   }
-  return shader;
+  return shader
 }
 
 function createProgram(
   gl: WebGLRenderingContext,
   vs: WebGLShader,
-  fragSource: string,
+  fragSource: string
 ) {
-  const fs = compile(gl, gl.FRAGMENT_SHADER, fragSource);
-  if (!fs) return null;
-  const program = gl.createProgram();
+  const fs = compile(gl, gl.FRAGMENT_SHADER, fragSource)
+  if (!fs) return null
+  const program = gl.createProgram()
   if (!program) {
-    gl.deleteShader(fs);
-    return null;
+    gl.deleteShader(fs)
+    return null
   }
-  gl.attachShader(program, vs);
-  gl.attachShader(program, fs);
-  gl.linkProgram(program);
+  gl.attachShader(program, vs)
+  gl.attachShader(program, fs)
+  gl.linkProgram(program)
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
     if (isDev()) {
       console.warn(
         "GlitchPortrait: program failed to link\n",
-        gl.getProgramInfoLog(program),
-      );
+        gl.getProgramInfoLog(program)
+      )
     }
-    gl.deleteProgram(program);
-    gl.deleteShader(fs);
-    return null;
+    gl.deleteProgram(program)
+    gl.deleteShader(fs)
+    return null
   }
-  return { program, fs };
+  return { program, fs }
 }
 
-type FBO = { tex: WebGLTexture; fbo: WebGLFramebuffer; w: number; h: number };
+type FBO = { tex: WebGLTexture; fbo: WebGLFramebuffer; w: number; h: number }
 
 function createFBO(
   gl: WebGLRenderingContext,
   w: number,
-  h: number,
+  h: number
 ): FBO | null {
-  const tex = gl.createTexture();
-  const fbo = gl.createFramebuffer();
-  if (!tex || !fbo) return null;
-  gl.bindTexture(gl.TEXTURE_2D, tex);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const tex = gl.createTexture()
+  const fbo = gl.createFramebuffer()
+  if (!tex || !fbo) return null
+  gl.bindTexture(gl.TEXTURE_2D, tex)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
   gl.texImage2D(
     gl.TEXTURE_2D,
     0,
@@ -339,33 +339,33 @@ function createFBO(
     0,
     gl.RGBA,
     gl.UNSIGNED_BYTE,
-    null,
-  );
-  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    null
+  )
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo)
   gl.framebufferTexture2D(
     gl.FRAMEBUFFER,
     gl.COLOR_ATTACHMENT0,
     gl.TEXTURE_2D,
     tex,
-    0,
-  );
-  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-  return { tex, fbo, w, h };
+    0
+  )
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+  return { tex, fbo, w, h }
 }
 
 function createDoubleFBO(gl: WebGLRenderingContext, w: number, h: number) {
-  const a = createFBO(gl, w, h);
-  const b = createFBO(gl, w, h);
-  if (!a || !b) return null;
+  const a = createFBO(gl, w, h)
+  const b = createFBO(gl, w, h)
+  if (!a || !b) return null
   return {
     read: a,
     write: b,
     swap() {
-      const t = this.read;
-      this.read = this.write;
-      this.write = t;
+      const t = this.read
+      this.read = this.write
+      this.write = t
     },
-  };
+  }
 }
 
 /**
@@ -377,9 +377,11 @@ function createDoubleFBO(gl: WebGLRenderingContext, w: number, h: number) {
 export function createGlitchPortrait(
   canvas: HTMLCanvasElement,
   image: HTMLImageElement,
-  initial: GlitchPortraitOptions,
+  initial: GlitchPortraitOptions
 ): GlitchPortraitInstance | null {
-  let options: Required<Omit<GlitchPortraitOptions, "lineColor" | "fillColor">> &
+  let options: Required<
+    Omit<GlitchPortraitOptions, "lineColor" | "fillColor">
+  > &
     GlitchPortraitOptions = {
     rows: 44,
     tear: 0.014,
@@ -401,11 +403,11 @@ export function createGlitchPortrait(
     interactive: true,
     theme: "auto",
     ...initial,
-  };
+  }
 
-  const mouse = { x: 0.5, y: 0.5, dx: 0, dy: 0, moved: false, inside: false };
-  let touched = false;
-  let reduce = false;
+  const mouse = { x: 0.5, y: 0.5, dx: 0, dy: 0, moved: false, inside: false }
+  let touched = false
+  let reduce = false
 
   const gl = canvas.getContext("webgl", {
     alpha: true,
@@ -415,135 +417,135 @@ export function createGlitchPortrait(
     stencil: false,
     powerPreference: "low-power",
     preserveDrawingBuffer: false,
-  });
-  if (!gl) return null;
+  })
+  if (!gl) return null
 
-  const vs = compile(gl, gl.VERTEX_SHADER, VERT);
-  if (!vs) return null;
+  const vs = compile(gl, gl.VERTEX_SHADER, VERT)
+  if (!vs) return null
 
-  const flowProg = createProgram(gl, vs, FRAG_FLOW);
-  const displayProg = createProgram(gl, vs, FRAG_DISPLAY);
-  if (!flowProg || !displayProg) return null;
+  const flowProg = createProgram(gl, vs, FRAG_FLOW)
+  const displayProg = createProgram(gl, vs, FRAG_DISPLAY)
+  if (!flowProg || !displayProg) return null
 
-  const buf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  const buf = gl.createBuffer()
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf)
   gl.bufferData(
     gl.ARRAY_BUFFER,
     new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
-    gl.STATIC_DRAW,
-  );
+    gl.STATIC_DRAW
+  )
 
   const bindQuad = (program: WebGLProgram) => {
-    gl.useProgram(program);
-    const loc = gl.getAttribLocation(program, "a_position");
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  };
+    gl.useProgram(program)
+    const loc = gl.getAttribLocation(program, "a_position")
+    gl.enableVertexAttribArray(loc)
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
+  }
 
   // Portrait-shaped sim grid keeps the diffusion isotropic on screen
-  const SIM_W = 192;
-  const SIM_H = 256;
-  const flow = createDoubleFBO(gl, SIM_W, SIM_H);
-  if (!flow) return null;
+  const SIM_W = 192
+  const SIM_H = 256
+  const flow = createDoubleFBO(gl, SIM_W, SIM_H)
+  if (!flow) return null
 
-  const photoTex = gl.createTexture();
-  if (!photoTex) return null;
-  gl.bindTexture(gl.TEXTURE_2D, photoTex);
-  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
-  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);
+  const photoTex = gl.createTexture()
+  if (!photoTex) return null
+  gl.bindTexture(gl.TEXTURE_2D, photoTex)
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image)
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0)
 
-  const imgW = image.naturalWidth || 1;
-  const imgH = image.naturalHeight || 1;
+  const imgW = image.naturalWidth || 1
+  const imgH = image.naturalHeight || 1
 
   const blit = (target: FBO | null) => {
     if (target) {
-      gl.bindFramebuffer(gl.FRAMEBUFFER, target.fbo);
-      gl.viewport(0, 0, target.w, target.h);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, target.fbo)
+      gl.viewport(0, 0, target.w, target.h)
     } else {
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+      gl.viewport(0, 0, canvas.width, canvas.height)
+      gl.clearColor(0, 0, 0, 0)
+      gl.clear(gl.COLOR_BUFFER_BIT)
     }
-    gl.drawArrays(gl.TRIANGLES, 0, 6);
-  };
+    gl.drawArrays(gl.TRIANGLES, 0, 6)
+  }
 
   const clearFbo = (fbo: FBO) => {
-    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo.fbo);
-    gl.viewport(0, 0, fbo.w, fbo.h);
-    gl.clearColor(0.5, 0.5, 0, 1);
-    gl.clear(gl.COLOR_BUFFER_BIT);
-  };
-  clearFbo(flow.read);
-  clearFbo(flow.write);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo.fbo)
+    gl.viewport(0, 0, fbo.w, fbo.h)
+    gl.clearColor(0.5, 0.5, 0, 1)
+    gl.clear(gl.COLOR_BUFFER_BIT)
+  }
+  clearFbo(flow.read)
+  clearFbo(flow.write)
 
-  let raf = 0;
-  let running = true;
-  let visible = true;
-  let last = performance.now();
-  const start = last;
+  let raf = 0
+  let running = true
+  let visible = true
+  let last = performance.now()
+  const start = last
 
   const resize = () => {
-    const parent = canvas.parentElement;
-    if (!parent) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = parent.clientWidth;
-    const h = parent.clientHeight;
-    if (w <= 0 || h <= 0) return;
-    canvas.width = Math.max(1, Math.floor(w * dpr));
-    canvas.height = Math.max(1, Math.floor(h * dpr));
-    canvas.style.width = `${w}px`;
-    canvas.style.height = `${h}px`;
-  };
+    const parent = canvas.parentElement
+    if (!parent) return
+    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const w = parent.clientWidth
+    const h = parent.clientHeight
+    if (w <= 0 || h <= 0) return
+    canvas.width = Math.max(1, Math.floor(w * dpr))
+    canvas.height = Math.max(1, Math.floor(h * dpr))
+    canvas.style.width = `${w}px`
+    canvas.style.height = `${h}px`
+  }
 
-  resize();
-  const ro = new ResizeObserver(resize);
-  const parentEl = canvas.parentElement;
-  if (parentEl) ro.observe(parentEl);
+  resize()
+  const ro = new ResizeObserver(resize)
+  const parentEl = canvas.parentElement
+  if (parentEl) ro.observe(parentEl)
 
   const io = new IntersectionObserver(
     (entries) => {
-      visible = entries.some((entry) => entry.isIntersecting);
+      visible = entries.some((entry) => entry.isIntersecting)
     },
-    { rootMargin: "120px" },
-  );
-  if (parentEl) io.observe(parentEl);
+    { rootMargin: "120px" }
+  )
+  if (parentEl) io.observe(parentEl)
 
-  const mqReduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const mqReduce = window.matchMedia("(prefers-reduced-motion: reduce)")
   const onReduce = () => {
-    reduce = mqReduce.matches;
-  };
-  onReduce();
-  mqReduce.addEventListener("change", onReduce);
+    reduce = mqReduce.matches
+  }
+  onReduce()
+  mqReduce.addEventListener("change", onReduce)
 
-  const mqHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const mqHover = window.matchMedia("(hover: hover) and (pointer: fine)")
 
   const onPointer = (e: PointerEvent) => {
-    if (!options.interactive || !parentEl) return;
-    const rect = parentEl.getBoundingClientRect();
-    if (rect.width <= 0 || rect.height <= 0) return;
-    const x = (e.clientX - rect.left) / rect.width;
-    const y = 1 - (e.clientY - rect.top) / rect.height;
+    if (!options.interactive || !parentEl) return
+    const rect = parentEl.getBoundingClientRect()
+    if (rect.width <= 0 || rect.height <= 0) return
+    const x = (e.clientX - rect.left) / rect.width
+    const y = 1 - (e.clientY - rect.top) / rect.height
     // A margin outside the box keeps the trail alive at the silhouette edge
-    mouse.inside = x > -0.3 && x < 1.3 && y > -0.3 && y < 1.3;
-    if (mouse.inside) touched = true;
-    mouse.dx = x - mouse.x;
-    mouse.dy = y - mouse.y;
-    mouse.x = x;
-    mouse.y = y;
-    mouse.moved = true;
-  };
+    mouse.inside = x > -0.3 && x < 1.3 && y > -0.3 && y < 1.3
+    if (mouse.inside) touched = true
+    mouse.dx = x - mouse.x
+    mouse.dy = y - mouse.y
+    mouse.x = x
+    mouse.y = y
+    mouse.moved = true
+  }
   const onLeave = () => {
-    mouse.inside = false;
-  };
+    mouse.inside = false
+  }
 
-  window.addEventListener("pointermove", onPointer, { passive: true });
-  parentEl?.addEventListener("pointerleave", onLeave, { passive: true });
+  window.addEventListener("pointermove", onPointer, { passive: true })
+  parentEl?.addEventListener("pointerleave", onLeave, { passive: true })
 
   const splat = (
     px: number,
@@ -555,52 +557,52 @@ export function createGlitchPortrait(
     aspect: number,
     decay: number,
     heatDecay: number,
-    texel: readonly [number, number],
+    texel: readonly [number, number]
   ) => {
-    bindQuad(flowProg.program);
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, flow.read.tex);
-    const u = (name: string) => gl.getUniformLocation(flowProg.program, name);
-    gl.uniform1i(u("u_flow"), 0);
-    gl.uniform2f(u("u_texel"), texel[0], texel[1]);
-    gl.uniform2f(u("u_point"), px, py);
-    gl.uniform2f(u("u_vel"), vx, vy);
-    gl.uniform1f(u("u_radius"), radius);
-    gl.uniform1f(u("u_aspect"), aspect);
-    gl.uniform1f(u("u_decay"), decay);
-    gl.uniform1f(u("u_heatDecay"), heatDecay);
-    gl.uniform1f(u("u_amount"), amount);
-    blit(flow.write);
-    flow.swap();
-  };
+    bindQuad(flowProg.program)
+    gl.activeTexture(gl.TEXTURE0)
+    gl.bindTexture(gl.TEXTURE_2D, flow.read.tex)
+    const u = (name: string) => gl.getUniformLocation(flowProg.program, name)
+    gl.uniform1i(u("u_flow"), 0)
+    gl.uniform2f(u("u_texel"), texel[0], texel[1])
+    gl.uniform2f(u("u_point"), px, py)
+    gl.uniform2f(u("u_vel"), vx, vy)
+    gl.uniform1f(u("u_radius"), radius)
+    gl.uniform1f(u("u_aspect"), aspect)
+    gl.uniform1f(u("u_decay"), decay)
+    gl.uniform1f(u("u_heatDecay"), heatDecay)
+    gl.uniform1f(u("u_amount"), amount)
+    blit(flow.write)
+    flow.swap()
+  }
 
   const tick = (now: number) => {
-    if (!running) return;
-    const dt = Math.min((now - last) / 1000, 0.033);
-    last = now;
-    const time = (now - start) / 1000;
-    const p = options;
+    if (!running) return
+    const dt = Math.min((now - last) / 1000, 0.033)
+    last = now
+    const time = (now - start) / 1000
+    const p = options
 
     if (!visible) {
-      raf = requestAnimationFrame(tick);
-      return;
+      raf = requestAnimationFrame(tick)
+      return
     }
 
-    const dark = resolveDark(p.theme);
-    const line = hexToRgb(p.lineColor ?? (dark ? DARK.line : LIGHT.line));
-    const fillColor = hexToRgb(p.fillColor ?? (dark ? DARK.fill : LIGHT.fill));
-    const texel = [1 / SIM_W, 1 / SIM_H] as const;
-    const aspect = canvas.width / Math.max(canvas.height, 1);
-    const radius = 0.0012 + Math.max(0.05, Math.min(1, p.brush)) * 0.012;
+    const dark = resolveDark(p.theme)
+    const line = hexToRgb(p.lineColor ?? (dark ? DARK.line : LIGHT.line))
+    const fillColor = hexToRgb(p.fillColor ?? (dark ? DARK.fill : LIGHT.fill))
+    const texel = [1 / SIM_W, 1 / SIM_H] as const
+    const aspect = canvas.width / Math.max(canvas.height, 1)
+    const radius = 0.0012 + Math.max(0.05, Math.min(1, p.brush)) * 0.012
     // Frame-rate independent decay
-    const steps = dt * 60;
-    const decay = Math.pow(Math.min(0.999, p.decay), steps);
-    const heatDecay = Math.pow(Math.min(0.999, p.heatDecay), steps);
+    const steps = dt * 60
+    const decay = Math.pow(Math.min(0.999, p.decay), steps)
+    const heatDecay = Math.pow(Math.min(0.999, p.heatDecay), steps)
 
-    let splatted = false;
+    let splatted = false
     if (!reduce && p.interactive && mouse.moved && mouse.inside) {
-      const speed = Math.hypot(mouse.dx, mouse.dy);
-      const strength = p.force * (2.2 + speed * 26);
+      const speed = Math.hypot(mouse.dx, mouse.dy)
+      const strength = p.force * (2.2 + speed * 26)
       splat(
         mouse.x,
         mouse.y,
@@ -611,22 +613,22 @@ export function createGlitchPortrait(
         aspect,
         decay,
         heatDecay,
-        texel,
-      );
-      mouse.moved = false;
-      mouse.dx = 0;
-      mouse.dy = 0;
-      splatted = true;
+        texel
+      )
+      mouse.moved = false
+      mouse.dx = 0
+      mouse.dy = 0
+      splatted = true
     }
 
     // Ghost pointer: discoverability on desktop before the first hover,
     // and the only way the effect exists at all on touch.
-    const ghost = p.autoDemo && !reduce && (!mqHover.matches || !touched);
+    const ghost = p.autoDemo && !reduce && (!mqHover.matches || !touched)
     if (ghost && !mouse.inside) {
-      const gx = 0.5 + Math.sin(time * 0.62) * 0.2;
-      const gy = 0.56 + Math.cos(time * 0.47) * 0.2;
-      const vx = Math.cos(time * 0.62) * 0.62 * 0.2;
-      const vy = -Math.sin(time * 0.47) * 0.47 * 0.2;
+      const gx = 0.5 + Math.sin(time * 0.62) * 0.2
+      const gy = 0.56 + Math.cos(time * 0.47) * 0.2
+      const vx = Math.cos(time * 0.62) * 0.62 * 0.2
+      const vy = -Math.sin(time * 0.47) * 0.47 * 0.2
       splat(
         gx,
         gy,
@@ -637,92 +639,92 @@ export function createGlitchPortrait(
         aspect,
         decay,
         heatDecay,
-        texel,
-      );
-      splatted = true;
+        texel
+      )
+      splatted = true
     }
 
     // Always advance the field so trails keep decaying and diffusing
     if (!splatted && !reduce) {
-      splat(0, 0, 0, 0, 0, radius, aspect, decay, heatDecay, texel);
+      splat(0, 0, 0, 0, 0, radius, aspect, decay, heatDecay, texel)
     }
 
-    bindQuad(displayProg.program);
-    const u = (name: string) => gl.getUniformLocation(displayProg.program, name);
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, flow.read.tex);
-    gl.uniform1i(u("u_flow"), 0);
-    gl.activeTexture(gl.TEXTURE1);
-    gl.bindTexture(gl.TEXTURE_2D, photoTex);
-    gl.uniform1i(u("u_photo"), 1);
+    bindQuad(displayProg.program)
+    const u = (name: string) => gl.getUniformLocation(displayProg.program, name)
+    gl.activeTexture(gl.TEXTURE0)
+    gl.bindTexture(gl.TEXTURE_2D, flow.read.tex)
+    gl.uniform1i(u("u_flow"), 0)
+    gl.activeTexture(gl.TEXTURE1)
+    gl.bindTexture(gl.TEXTURE_2D, photoTex)
+    gl.uniform1i(u("u_photo"), 1)
 
     // object-contain + object-bottom, matching the previous <img>
-    const imgAspect = imgW / imgH;
-    const boxAspect = aspect;
-    const fitX = boxAspect > imgAspect ? boxAspect / imgAspect : 1;
-    const fitY = boxAspect > imgAspect ? 1 : imgAspect / boxAspect;
-    gl.uniform2f(u("u_fit"), fitX, fitY);
-    gl.uniform2f(u("u_fitOffset"), 0, (fitY - 1) * 0.5);
+    const imgAspect = imgW / imgH
+    const boxAspect = aspect
+    const fitX = boxAspect > imgAspect ? boxAspect / imgAspect : 1
+    const fitY = boxAspect > imgAspect ? 1 : imgAspect / boxAspect
+    gl.uniform2f(u("u_fit"), fitX, fitY)
+    gl.uniform2f(u("u_fitOffset"), 0, (fitY - 1) * 0.5)
 
     gl.uniform2f(
       u("u_edgeStep"),
       fitX / Math.max(canvas.width, 1),
-      fitY / Math.max(canvas.height, 1),
-    );
-    gl.uniform1f(u("u_alphaWeight"), p.alphaWeight);
-    gl.uniform1f(u("u_rows"), p.rows);
-    gl.uniform1f(u("u_tear"), reduce ? 0 : p.tear);
-    gl.uniform1f(u("u_tearDensity"), p.tearDensity);
-    gl.uniform1f(u("u_rgbSplit"), reduce ? 0 : p.rgbSplit);
-    gl.uniform1f(u("u_dither"), reduce ? 0 : p.dither);
-    gl.uniform1f(u("u_edgeWidth"), p.edgeWidth);
-    gl.uniform1f(u("u_edgeLow"), p.edgeLow);
-    gl.uniform1f(u("u_edgeHigh"), p.edgeHigh);
-    gl.uniform1f(u("u_fill"), p.fill);
-    gl.uniform1f(u("u_scanlines"), reduce ? 0 : p.scanlines);
-    gl.uniform1f(u("u_bottomFade"), p.bottomFade);
-    gl.uniform1f(u("u_time"), time);
-    gl.uniform1f(u("u_pixelHeight"), canvas.height);
-    gl.uniform3f(u("u_line"), line[0], line[1], line[2]);
-    gl.uniform3f(u("u_fillColor"), fillColor[0], fillColor[1], fillColor[2]);
-    blit(null);
+      fitY / Math.max(canvas.height, 1)
+    )
+    gl.uniform1f(u("u_alphaWeight"), p.alphaWeight)
+    gl.uniform1f(u("u_rows"), p.rows)
+    gl.uniform1f(u("u_tear"), reduce ? 0 : p.tear)
+    gl.uniform1f(u("u_tearDensity"), p.tearDensity)
+    gl.uniform1f(u("u_rgbSplit"), reduce ? 0 : p.rgbSplit)
+    gl.uniform1f(u("u_dither"), reduce ? 0 : p.dither)
+    gl.uniform1f(u("u_edgeWidth"), p.edgeWidth)
+    gl.uniform1f(u("u_edgeLow"), p.edgeLow)
+    gl.uniform1f(u("u_edgeHigh"), p.edgeHigh)
+    gl.uniform1f(u("u_fill"), p.fill)
+    gl.uniform1f(u("u_scanlines"), reduce ? 0 : p.scanlines)
+    gl.uniform1f(u("u_bottomFade"), p.bottomFade)
+    gl.uniform1f(u("u_time"), time)
+    gl.uniform1f(u("u_pixelHeight"), canvas.height)
+    gl.uniform3f(u("u_line"), line[0], line[1], line[2])
+    gl.uniform3f(u("u_fillColor"), fillColor[0], fillColor[1], fillColor[2])
+    blit(null)
 
-    raf = requestAnimationFrame(tick);
-  };
+    raf = requestAnimationFrame(tick)
+  }
 
-  raf = requestAnimationFrame(tick);
+  raf = requestAnimationFrame(tick)
 
   return {
     setOptions(next) {
-      options = { ...options, ...next };
+      options = { ...options, ...next }
     },
     destroy() {
-      running = false;
-      cancelAnimationFrame(raf);
-      ro.disconnect();
-      io.disconnect();
-      mqReduce.removeEventListener("change", onReduce);
-      window.removeEventListener("pointermove", onPointer);
-      parentEl?.removeEventListener("pointerleave", onLeave);
-      gl.deleteProgram(flowProg.program);
-      gl.deleteProgram(displayProg.program);
-      gl.deleteShader(vs);
-      gl.deleteShader(flowProg.fs);
-      gl.deleteShader(displayProg.fs);
-      gl.deleteBuffer(buf);
-      gl.deleteTexture(photoTex);
+      running = false
+      cancelAnimationFrame(raf)
+      ro.disconnect()
+      io.disconnect()
+      mqReduce.removeEventListener("change", onReduce)
+      window.removeEventListener("pointermove", onPointer)
+      parentEl?.removeEventListener("pointerleave", onLeave)
+      gl.deleteProgram(flowProg.program)
+      gl.deleteProgram(displayProg.program)
+      gl.deleteShader(vs)
+      gl.deleteShader(flowProg.fs)
+      gl.deleteShader(displayProg.fs)
+      gl.deleteBuffer(buf)
+      gl.deleteTexture(photoTex)
       for (const f of [flow.read, flow.write]) {
-        gl.deleteTexture(f.tex);
-        gl.deleteFramebuffer(f.fbo);
+        gl.deleteTexture(f.tex)
+        gl.deleteFramebuffer(f.fbo)
       }
     },
-  };
+  }
 }
 
 export type GlitchPortraitProps = GlitchPortraitOptions & {
-  alt: string;
-  className?: string;
-};
+  alt: string
+  className?: string
+}
 
 /**
  * Glitch portrait — a pointer-driven flowmap decides where a cut-out photo
@@ -755,22 +757,22 @@ export function GlitchPortrait({
   interactive = true,
   theme = "auto",
 }: GlitchPortraitProps) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const instanceRef = useRef<GlitchPortraitInstance | null>(null);
-  const [ready, setReady] = useState(false);
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const instanceRef = useRef<GlitchPortraitInstance | null>(null)
+  const [ready, setReady] = useState(false)
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    let cancelled = false;
+    const canvas = canvasRef.current
+    if (!canvas) return
+    let cancelled = false
 
-    const image = new Image();
-    image.crossOrigin = "anonymous";
-    image.decoding = "async";
-    image.src = src;
+    const image = new Image()
+    image.crossOrigin = "anonymous"
+    image.decoding = "async"
+    image.src = src
 
     const boot = () => {
-      if (cancelled || !canvasRef.current) return;
+      if (cancelled || !canvasRef.current) return
       instanceRef.current = createGlitchPortrait(canvasRef.current, image, {
         src,
         rows,
@@ -794,28 +796,28 @@ export function GlitchPortrait({
         autoDemo,
         interactive,
         theme,
-      });
-      if (instanceRef.current) setReady(true);
-    };
+      })
+      if (instanceRef.current) setReady(true)
+    }
 
     image
       .decode()
       .then(boot)
       .catch(() => {
         // Safari can reject decode() on a cached image; fall back to onload
-        if (image.complete && image.naturalWidth > 0) boot();
-        else image.onload = boot;
-      });
+        if (image.complete && image.naturalWidth > 0) boot()
+        else image.onload = boot
+      })
 
     return () => {
-      cancelled = true;
-      instanceRef.current?.destroy();
-      instanceRef.current = null;
-      setReady(false);
-    };
+      cancelled = true
+      instanceRef.current?.destroy()
+      instanceRef.current = null
+      setReady(false)
+    }
     // Engine reads live options via setOptions; mount once per src.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [src]);
+  }, [src])
 
   useEffect(() => {
     instanceRef.current?.setOptions({
@@ -840,7 +842,7 @@ export function GlitchPortrait({
       autoDemo,
       interactive,
       theme,
-    });
+    })
   }, [
     rows,
     tear,
@@ -863,7 +865,7 @@ export function GlitchPortrait({
     autoDemo,
     interactive,
     theme,
-  ]);
+  ])
 
   return (
     <div
@@ -889,7 +891,7 @@ export function GlitchPortrait({
         style={{ opacity: ready ? 1 : 0 }}
       />
     </div>
-  );
+  )
 }
 
-export default GlitchPortrait;
+export default GlitchPortrait

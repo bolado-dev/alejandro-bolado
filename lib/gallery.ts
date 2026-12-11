@@ -30,12 +30,48 @@ export type Film = {
 
 // Placeholders: sustituye por tus fotos reales en public/photography/.
 export const photos: Photo[] = [
-  { src: "/photography/01.jpg", alt: "Retrato", width: 800, height: 1000, category: "Retrato" },
-  { src: "/photography/02.jpg", alt: "Calle", width: 1000, height: 700, category: "Calle" },
-  { src: "/photography/03.jpg", alt: "Paisaje", width: 1000, height: 667, category: "Paisaje" },
-  { src: "/photography/04.jpg", alt: "Retrato", width: 800, height: 1100, category: "Retrato" },
-  { src: "/photography/05.jpg", alt: "Calle", width: 800, height: 800, category: "Calle" },
-  { src: "/photography/06.jpg", alt: "Paisaje", width: 1000, height: 1250, category: "Paisaje" },
+  {
+    src: "/photography/01.jpg",
+    alt: "Retrato",
+    width: 800,
+    height: 1000,
+    category: "Retrato",
+  },
+  {
+    src: "/photography/02.jpg",
+    alt: "Calle",
+    width: 1000,
+    height: 700,
+    category: "Calle",
+  },
+  {
+    src: "/photography/03.jpg",
+    alt: "Paisaje",
+    width: 1000,
+    height: 667,
+    category: "Paisaje",
+  },
+  {
+    src: "/photography/04.jpg",
+    alt: "Retrato",
+    width: 800,
+    height: 1100,
+    category: "Retrato",
+  },
+  {
+    src: "/photography/05.jpg",
+    alt: "Calle",
+    width: 800,
+    height: 800,
+    category: "Calle",
+  },
+  {
+    src: "/photography/06.jpg",
+    alt: "Paisaje",
+    width: 1000,
+    height: 1250,
+    category: "Paisaje",
+  },
 ]
 
 // Showreel destacado (opcional). Si lo defines, se muestra grande arriba.
@@ -49,7 +85,22 @@ export const showreel: Film | null = {
 
 // Placeholders: sustituye por tus vídeos reales en public/film/.
 export const films: Film[] = [
-  { title: "Proyecto en movimiento", category: "Cortometraje", poster: "/film/01-poster.jpg", src: "/film/01.mp4" },
-  { title: "Sesión a cámara", category: "Videoclip", poster: "/film/02-poster.jpg", src: "/film/02.mp4" },
-  { title: "Documental breve", category: "Documental", poster: "/film/03-poster.jpg", src: "/film/03.mp4" },
+  {
+    title: "Proyecto en movimiento",
+    category: "Cortometraje",
+    poster: "/film/01-poster.jpg",
+    src: "/film/01.mp4",
+  },
+  {
+    title: "Sesión a cámara",
+    category: "Videoclip",
+    poster: "/film/02-poster.jpg",
+    src: "/film/02.mp4",
+  },
+  {
+    title: "Documental breve",
+    category: "Documental",
+    poster: "/film/03-poster.jpg",
+    src: "/film/03.mp4",
+  },
 ]

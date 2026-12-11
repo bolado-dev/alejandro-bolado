@@ -16,7 +16,10 @@ export function Producto() {
 
   return (
     <CapaBanda capa={capa}>
-      <InkStagger className="grid grid-cols-1 gap-x-6 gap-y-14 md:grid-cols-6" step={80}>
+      <InkStagger
+        className="grid grid-cols-1 gap-x-6 gap-y-14 md:grid-cols-6"
+        step={80}
+      >
         {PROJECTS.map((p, i) => {
           // La primera ocupa el ancho entero; a partir de ahí, pares de 3 y
           // una suelta de 2 cuando toca, para romper la cuadrícula.

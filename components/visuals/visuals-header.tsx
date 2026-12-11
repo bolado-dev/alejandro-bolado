@@ -5,6 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu, X, ArrowUpRight } from "@/components/icons/solar"
 import { cn } from "@/lib/utils"
+import { ModeToggle } from "@/components/mode-toggle"
 import { Magnetic } from "@/components/animated/magnetic"
 
 const NAV = [
@@ -21,7 +22,6 @@ function scrollTo(id: string) {
 
 export function VisualsHeader() {
   const pathname = usePathname()
-  const [scrolled, setScrolled] = React.useState(false)
   const [open, setOpen] = React.useState(false)
 
   function handleNavClick(
@@ -34,21 +34,11 @@ export function VisualsHeader() {
     }
   }
 
-  React.useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    onScroll()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
-  }, [])
-
   return (
     <div className="fixed inset-x-0 top-4 z-50 px-4">
-      <nav
-        className={cn(
-          "mx-auto flex max-w-4xl items-center justify-between gap-4 rounded-sm border border-border bg-background py-2 pr-2 pl-5 transition-all duration-500",
-          scrolled ? "shadow-lg shadow-zinc-900/5" : "shadow-sm"
-        )}
-      >
+      {/* Sin sombra al hacer scroll: la barra ya se separa del contenido por su
+          borde y su fondo opaco, y una sombra sobre blanco puro solo ensucia. */}
+      <nav className="mx-auto flex max-w-4xl items-center justify-between gap-4 rounded-sm border border-border bg-background py-2 pr-2 pl-5">
         <Magnetic>
           <button
             onClick={() => scrollTo("top")}
@@ -56,11 +46,14 @@ export function VisualsHeader() {
             aria-label="Bolado Visuals"
             data-cursor-label="Inicio"
           >
+            {/* El logo es azul de origen: `brightness-0` lo lleva a negro y en
+                tema oscuro `invert` lo pone en blanco. Así no hace falta un
+                segundo asset. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/visuals/logo-dark.svg"
               alt="Bolado Visuals"
-              className="h-5 w-auto"
+              className="h-5 w-auto brightness-0 dark:invert"
             />
           </button>
         </Magnetic>
@@ -92,6 +85,7 @@ export function VisualsHeader() {
         </div>
 
         <div className="flex items-center gap-2">
+          <ModeToggle />
           <Magnetic className="hidden sm:inline-flex">
             <button
               onClick={() => scrollTo("contacto")}

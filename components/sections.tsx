@@ -52,7 +52,7 @@ const projects: Project[] = [
     title: "MEDION 14 S1 OLED — Linux fixes",
     category: "Kernel driver + ACPI · C / Python / Bash",
     description:
-      "Driver serio a medida para el teclado interno (scancodes corruptos + LED de Bloq Mayús nunca implementado) y parche de la tabla ACPI DSDT que arregla que la batería nunca reportase \"Charging\", cargado en caliente vía initrd sin flashear la BIOS.",
+      'Driver serio a medida para el teclado interno (scancodes corruptos + LED de Bloq Mayús nunca implementado) y parche de la tabla ACPI DSDT que arregla que la batería nunca reportase "Charging", cargado en caliente vía initrd sin flashear la BIOS.',
     href: "https://github.com/bolado-dev/medion-14-s1-oled-linux",
     repoLabel: "bolado-dev/medion-14-s1-oled-linux",
     image: "/projects/medion-linux-fixes/laptop.webp",
@@ -99,7 +99,7 @@ function ProjectCard({ project }: { project: Project }) {
         )}
         {project.comingSoon && (
           <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-sm border border-zinc-700 bg-black px-2.5 py-1 text-[10px] tracking-widest text-white uppercase">
-            <span className="bg-brand h-1.5 w-1.5 rounded-full" />
+            <span className="h-1.5 w-1.5 rounded-full bg-brand" />
             Próximamente
           </span>
         )}
@@ -111,7 +111,7 @@ function ProjectCard({ project }: { project: Project }) {
             {project.title}
           </h3>
           {project.href && (
-            <ArrowUpRight className="text-brand h-4 w-4 shrink-0 opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+            <ArrowUpRight className="h-4 w-4 shrink-0 text-brand opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
           )}
         </div>
         <p className="text-[11px] tracking-widest text-muted-foreground uppercase">
@@ -207,7 +207,7 @@ export function Contact() {
               as="h2"
               stagger={0.05}
               duration={1}
-              className="mb-4 text-[clamp(2.25rem,4.5vw,3.5rem)] font-medium leading-[0.98] tracking-tight"
+              className="mb-4 text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[0.98] font-medium tracking-tight"
             >
               ¿Hablamos de seguridad?
             </SplitText>
@@ -228,7 +228,7 @@ export function Contact() {
                   key={label}
                   data-link
                   href={href}
-                  className="group hover:text-brand inline-flex items-center gap-2.5 text-[15px] text-muted-foreground transition-colors"
+                  className="group inline-flex items-center gap-2.5 text-[15px] text-muted-foreground transition-colors hover:text-brand"
                 >
                   <Icon className="h-4 w-4" />
                   {label}
@@ -244,19 +244,19 @@ export function Contact() {
             y={18}
           >
             <div data-field className="flex flex-col gap-1.5">
-              <Label className="text-[11px] uppercase tracking-widest text-muted-foreground">
+              <Label className="text-[11px] tracking-widest text-muted-foreground uppercase">
                 Nombre
               </Label>
               <Input placeholder="Tu nombre" />
             </div>
             <div data-field className="flex flex-col gap-1.5">
-              <Label className="text-[11px] uppercase tracking-widest text-muted-foreground">
+              <Label className="text-[11px] tracking-widest text-muted-foreground uppercase">
                 Email
               </Label>
               <Input type="email" placeholder="tu@email.com" />
             </div>
             <div data-field className="flex flex-col gap-1.5">
-              <Label className="text-[11px] uppercase tracking-widest text-muted-foreground">
+              <Label className="text-[11px] tracking-widest text-muted-foreground uppercase">
                 Mensaje
               </Label>
               <Textarea placeholder="¿En qué puedo ayudarte?" rows={4} />
@@ -265,7 +265,7 @@ export function Contact() {
               <Magnetic strength={0.2} className="w-full">
                 <Button
                   data-cursor-label="Enviar"
-                  className="bg-brand text-brand-foreground hover:bg-brand/85 w-full gap-2"
+                  className="w-full gap-2 bg-brand text-brand-foreground hover:bg-brand/85"
                 >
                   Enviar mensaje
                   <Send className="h-3.5 w-3.5" />

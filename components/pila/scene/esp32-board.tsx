@@ -116,7 +116,8 @@ function Headers() {
   const positions = useMemo(() => {
     const out: [number, number][] = []
     for (const row of [ROW_A_MM, ROW_B_MM]) {
-      for (let i = 0; i < PINS_PER_ROW; i++) out.push([xOf(pinXmm(i)), zOf(row)])
+      for (let i = 0; i < PINS_PER_ROW; i++)
+        out.push([xOf(pinXmm(i)), zOf(row)])
     }
     return out
   }, [])
@@ -154,8 +155,14 @@ function Headers() {
           position={[xOf(BOARD_MM.w / 2), T + 0.125, zOf(row)]}
           castShadow
         >
-          <boxGeometry args={[(PINS_PER_ROW - 1) * 0.254 + 0.254, 0.25, 0.254]} />
-          <meshStandardMaterial color="#121214" roughness={0.65} metalness={0} />
+          <boxGeometry
+            args={[(PINS_PER_ROW - 1) * 0.254 + 0.254, 0.25, 0.254]}
+          />
+          <meshStandardMaterial
+            color="#121214"
+            roughness={0.65}
+            metalness={0}
+          />
         </mesh>
       ))}
     </>
@@ -242,7 +249,11 @@ function Hardware() {
       </mesh>
       <mesh castShadow position={[xOf(38), T + 0.2, zOf(24)]}>
         <cylinderGeometry args={[0.2, 0.2, 0.4, 24]} />
-        <meshStandardMaterial color="#1a1c22" roughness={0.42} metalness={0.3} />
+        <meshStandardMaterial
+          color="#1a1c22"
+          roughness={0.42}
+          metalness={0.3}
+        />
       </mesh>
 
       {/* Dos LED: el de alimentación encendido, el de usuario apagado. */}
@@ -268,7 +279,11 @@ function Hardware() {
  * puntero: lo justo para que las luces del entorno barran la chapa y se vea
  * que es metal, sin convertirlo en un carrusel.
  */
-export function Esp32Board({ pointer }: { pointer?: React.RefObject<THREE.Vector2> }) {
+export function Esp32Board({
+  pointer,
+}: {
+  pointer?: React.RefObject<THREE.Vector2>
+}) {
   const group = useRef<THREE.Group>(null)
   const geometry = useBoardGeometry()
   const materials = usePcbMaterial()

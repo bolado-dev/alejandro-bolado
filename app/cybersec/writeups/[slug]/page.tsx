@@ -2,9 +2,13 @@ import Link from "next/link"
 import Image from "next/image"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
-import { ArrowLeft, Clock, Calendar, ChevronRight } from "@/components/icons/solar"
+import {
+  ArrowLeft,
+  Clock,
+  Calendar,
+  ChevronRight,
+} from "@/components/icons/solar"
 import { Badge } from "@/components/ui/badge"
-import { cn } from "@/lib/utils"
 import { getWriteup, getWriteupSlugs, getAllWriteups } from "@/lib/writeups"
 import { Toc } from "@/components/cybersec/toc"
 import { TocMobile } from "@/components/cybersec/toc-mobile"
@@ -33,21 +37,6 @@ export async function generateMetadata({
 }
 
 const DIFF_ORDER = ["Easy", "Medium", "Hard", "Insane"]
-
-function diffColor(d: string | null) {
-  switch (d) {
-    case "Easy":
-      return "text-emerald-600 dark:text-emerald-400"
-    case "Medium":
-      return "text-amber-600 dark:text-amber-400"
-    case "Hard":
-      return "text-red-600 dark:text-red-400"
-    case "Insane":
-      return "text-fuchsia-600 dark:text-fuchsia-400"
-    default:
-      return "text-muted-foreground"
-  }
-}
 
 export default async function WriteupPage({
   params,
@@ -141,7 +130,7 @@ export default async function WriteupPage({
                 </span>
               )}
               {writeup.difficulty && (
-                <span className={cn("font-medium", diffColor(writeup.difficulty))}>
+                <span className="rounded-full border border-border px-2 py-px text-[11px] text-muted-foreground">
                   {writeup.difficulty}
                 </span>
               )}
@@ -157,7 +146,10 @@ export default async function WriteupPage({
 
             <div className="mt-5 flex flex-wrap gap-1.5">
               {topicTags.map((tag) => (
-                <Link key={tag} href={`/cybersec/writeups?q=${encodeURIComponent(tag)}`}>
+                <Link
+                  key={tag}
+                  href={`/cybersec/writeups?q=${encodeURIComponent(tag)}`}
+                >
                   <Badge
                     variant="secondary"
                     className="cursor-pointer rounded-sm text-[11px] font-normal transition-colors hover:bg-foreground hover:text-background"

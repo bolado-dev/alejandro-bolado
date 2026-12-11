@@ -187,7 +187,12 @@ export const TOOLS: { name: string; slug: string }[] = [
 ]
 
 /** Entradas del bloque "Archivo". */
-export const ARCHIVE: { title: string; description: string; year: string; href: string }[] = [
+export const ARCHIVE: {
+  title: string
+  description: string
+  year: string
+  href: string
+}[] = [
   {
     title: "Manual de pentesting",
     description:

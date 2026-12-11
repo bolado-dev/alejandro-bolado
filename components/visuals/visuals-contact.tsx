@@ -12,7 +12,11 @@ const EMAIL = "a.bolado.dev@gmail.com"
 
 const links = [
   { label: "Email", href: `mailto:${EMAIL}`, Icon: Mail },
-  { label: "Instagram", href: "https://instagram.com/bolado.visuals", Icon: SiInstagram },
+  {
+    label: "Instagram",
+    href: "https://instagram.com/bolado.visuals",
+    Icon: SiInstagram,
+  },
 ]
 
 const inputClass =
@@ -44,8 +48,8 @@ export function VisualsContact() {
               ¿Hablamos de tu proyecto?
             </h2>
             <p className="mx-auto mt-5 max-w-md text-muted-foreground">
-              Cuéntame qué necesitas: sesión, evento, marca o vídeo. Te
-              respondo con ideas y presupuesto. Sin compromiso.
+              Cuéntame qué necesitas: sesión, evento, marca o vídeo. Te respondo
+              con ideas y presupuesto. Sin compromiso.
             </p>
           </div>
         </Reveal>

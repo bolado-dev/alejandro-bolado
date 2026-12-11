@@ -1,7 +1,12 @@
 "use client"
 
 import * as React from "react"
-import { Check, Circle, ExternalLink, ArrowUpRight } from "@/components/icons/solar"
+import {
+  Check,
+  Circle,
+  ExternalLink,
+  ArrowUpRight,
+} from "@/components/icons/solar"
 import {
   Explorer,
   ExplorerCard,
@@ -9,23 +14,7 @@ import {
   type ExplorerFilter,
 } from "@/components/cybersec/explorer"
 import { OsIcon } from "@/components/cybersec/os-icon"
-import { cn } from "@/lib/utils"
 import type { Machine, MachineStats } from "@/lib/machines"
-
-function diffColor(d: string) {
-  switch (d) {
-    case "Fácil":
-      return "text-emerald-600 dark:text-emerald-400"
-    case "Media":
-      return "text-amber-600 dark:text-amber-400"
-    case "Difícil":
-      return "text-red-600 dark:text-red-400"
-    case "Insane":
-      return "text-fuchsia-600 dark:text-fuchsia-400"
-    default:
-      return "text-muted-foreground"
-  }
-}
 
 export function MachinesExplorer({
   machines,
@@ -104,13 +93,13 @@ export function MachinesExplorer({
                 </span>
               </p>
             </div>
-            <span className="text-[clamp(2.5rem,5vw,3.5rem)] leading-none font-semibold tabular-nums text-brand">
+            <span className="text-[clamp(2.5rem,5vw,3.5rem)] leading-none font-semibold text-foreground tabular-nums">
               {pct}%
             </span>
           </div>
           <div className="mt-6 h-2.5 overflow-hidden rounded-full bg-secondary">
             <div
-              className="h-full rounded-full bg-brand transition-[width] duration-700"
+              className="h-full rounded-full bg-foreground transition-[width] duration-700"
               style={{ width: `${pct}%` }}
             />
           </div>
@@ -137,7 +126,9 @@ function MachineCard({
       title={m.name}
       dimmed={!m.done}
       subtitle={
-        <p className="font-mono text-[11px] text-muted-foreground">{m.ip || "—"}</p>
+        <p className="font-mono text-[11px] text-muted-foreground">
+          {m.ip || "—"}
+        </p>
       }
       topRight={<StatusPill done={m.done} />}
       meta={
@@ -146,7 +137,7 @@ function MachineCard({
             <OsIcon os={m.os} className="h-3.5 w-3.5" />
             {m.os}
           </span>
-          <span className={cn("font-medium", diffColor(m.difficulty))}>
+          <span className="rounded-full border border-border px-2 py-px text-[11px] text-muted-foreground">
             {m.difficulty}
           </span>
           {m.techniques.length > 0 && (
@@ -181,7 +172,9 @@ function MachineCard({
               <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
             </span>
           ) : (
-            <span className="text-[11px] text-muted-foreground">Sin writeup aún</span>
+            <span className="text-[11px] text-muted-foreground">
+              Sin writeup aún
+            </span>
           )}
           {m.video && (
             <a
@@ -203,7 +196,7 @@ function MachineCard({
 
 function StatusPill({ done }: { done: boolean }) {
   return done ? (
-    <span className="inline-flex flex-shrink-0 items-center gap-1 rounded-sm bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
+    <span className="inline-flex flex-shrink-0 items-center gap-1 rounded-sm bg-foreground px-2 py-0.5 text-[10px] font-medium text-background">
       <Check className="h-3 w-3" />
       Hecha
     </span>

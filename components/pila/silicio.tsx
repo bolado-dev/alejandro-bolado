@@ -60,7 +60,7 @@ function Bloque({
         <span className="pila-rotulo">{titulo}</span>
         <span className="pila-medida">{pie}</span>
       </div>
-      <pre className="overflow-x-auto px-5 py-5 font-[var(--font-mono)] text-[12.5px] leading-[1.75]">
+      <pre className="overflow-x-auto px-5 py-5 text-[12.5px] leading-[1.75] font-[var(--font-mono)]">
         {lineas.map((l, i) => (
           <div
             key={i}

@@ -18,7 +18,7 @@ export default async function MachinesPage() {
         <p className="text-[13px] text-[var(--ink-fg-dim)]">
           Hack The Box · Roadmap
         </p>
-        <h1 className="font-display mt-1 text-4xl italic tracking-[0.01em] text-[var(--ink-fg-strong)]">
+        <h1 className="font-display mt-1 text-4xl tracking-[0.01em] text-[var(--ink-fg-strong)]">
           Máquinas
         </h1>
         <p className="mt-5 mb-12 max-w-[62ch] text-[18px] leading-[1.625]">

@@ -9,10 +9,7 @@ import { FilterDropdown } from "@/components/cybersec/filter-dropdown"
 import { cn } from "@/lib/utils"
 
 export function normalize(s: string) {
-  return s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
+  return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
 }
 
 export interface ExplorerFilter<T> {
@@ -60,7 +57,8 @@ export function Explorer<T>({
   gridClassName = "grid gap-3 sm:grid-cols-2 lg:grid-cols-3",
 }: ExplorerProps<T>) {
   const defaults = React.useMemo(
-    () => Object.fromEntries(filters.map((f) => [f.key, f.all ?? f.options[0]])),
+    () =>
+      Object.fromEntries(filters.map((f) => [f.key, f.all ?? f.options[0]])),
     [filters]
   )
 
@@ -167,7 +165,7 @@ export function Explorer<T>({
         <span>
           {filtered.length} {filtered.length === 1 ? noun.one : noun.many}
           {filtered.length > 0 && summary && (
-            <span className="ml-2 normal-case tracking-normal text-muted-foreground/70">
+            <span className="ml-2 tracking-normal text-muted-foreground/70 normal-case">
               {summary(filtered)}
             </span>
           )}
@@ -175,7 +173,7 @@ export function Explorer<T>({
         {hasFilters && (
           <button
             onClick={reset}
-            className="flex items-center gap-1 normal-case tracking-normal hover:text-foreground"
+            className="flex items-center gap-1 tracking-normal normal-case hover:text-foreground"
           >
             <X className="h-3 w-3" />
             Limpiar filtros
@@ -192,13 +190,18 @@ export function Explorer<T>({
       </div>
 
       {limit < filtered.length && (
-        <div ref={sentinel} className="py-10 text-center text-sm text-muted-foreground">
+        <div
+          ref={sentinel}
+          className="py-10 text-center text-sm text-muted-foreground"
+        >
           Cargando más…
         </div>
       )}
 
       {filtered.length === 0 && (
-        <p className="py-20 text-center text-sm text-muted-foreground">{emptyText}</p>
+        <p className="py-20 text-center text-sm text-muted-foreground">
+          {emptyText}
+        </p>
       )}
     </div>
   )

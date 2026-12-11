@@ -1,11 +1,11 @@
-import React from "react";
+import React from "react"
 
 interface GradientBarsProps {
-  numBars?: number;
-  gradientFrom?: string;
-  gradientTo?: string;
-  animationDuration?: number;
-  className?: string;
+  numBars?: number
+  gradientFrom?: string
+  gradientTo?: string
+  animationDuration?: number
+  className?: string
 }
 
 const GradientBars: React.FC<GradientBarsProps> = ({
@@ -16,16 +16,16 @@ const GradientBars: React.FC<GradientBarsProps> = ({
   className = "",
 }) => {
   const calculateHeight = (index: number, total: number) => {
-    const position = index / (total - 1);
-    const maxHeight = 100;
-    const minHeight = 30;
+    const position = index / (total - 1)
+    const maxHeight = 100
+    const minHeight = 30
 
-    const center = 0.5;
-    const distanceFromCenter = Math.abs(position - center);
-    const heightPercentage = Math.pow(distanceFromCenter * 2, 1.2);
+    const center = 0.5
+    const distanceFromCenter = Math.abs(position - center)
+    const heightPercentage = Math.pow(distanceFromCenter * 2, 1.2)
 
-    return minHeight + (maxHeight - minHeight) * heightPercentage;
-  };
+    return minHeight + (maxHeight - minHeight) * heightPercentage
+  }
 
   return (
     <>
@@ -47,7 +47,7 @@ const GradientBars: React.FC<GradientBarsProps> = ({
           }}
         >
           {Array.from({ length: numBars }).map((_, index) => {
-            const height = calculateHeight(index, numBars);
+            const height = calculateHeight(index, numBars)
             return (
               <div
                 key={index}
@@ -67,21 +67,21 @@ const GradientBars: React.FC<GradientBarsProps> = ({
                   "--initial-scale": height / 100,
                 }}
               />
-            );
+            )
           })}
         </div>
       </div>
     </>
-  );
-};
+  )
+}
 
 interface ComponentProps {
-  numBars?: number;
-  gradientFrom?: string;
-  gradientTo?: string;
-  animationDuration?: number;
-  backgroundColor?: string;
-  children?: React.ReactNode;
+  numBars?: number
+  gradientFrom?: string
+  gradientTo?: string
+  animationDuration?: number
+  backgroundColor?: string
+  children?: React.ReactNode
 }
 
 export default function Component({
@@ -94,7 +94,7 @@ export default function Component({
 }: ComponentProps) {
   return (
     <section
-      className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden"
+      className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden"
       style={{ backgroundColor }}
     >
       <GradientBars
@@ -105,12 +105,12 @@ export default function Component({
       />
 
       {children && (
-        <div className="relative z-10 w-full h-full flex items-center justify-center px-4">
+        <div className="relative z-10 flex h-full w-full items-center justify-center px-4">
           {children}
         </div>
       )}
     </section>
-  );
+  )
 }
 
-export { Component, GradientBars };
+export { Component, GradientBars }

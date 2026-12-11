@@ -4,17 +4,17 @@ import { ArrowRight } from "lucide-react"
 import { GithubIcon } from "@/components/icons/github-icon"
 import { LinkedinIcon } from "@/components/icons/linkedin-icon"
 import { Mail } from "@/components/icons/solar"
+import { LogoMark } from "@/components/logo"
 import { Button } from "@/components/ui/button"
 import { PROFILE } from "@/lib/home-data"
 import { getMachines, getMachineStats } from "@/lib/machines"
 import { getAllWriteups } from "@/lib/writeups"
 import { cn } from "@/lib/utils"
 
-/* Indicador en vivo con halo pulsante. */
+/* Indicador en vivo con halo pulsante. Un solo tono: el semáforo
+   verde/ámbar/rojo no cabe en una paleta sin color, y aquí el punto solo dice
+   "esto está vivo", no en qué estado. */
 const tones = {
-  success: { dot: "bg-emerald-500", halo: "bg-emerald-500/60" },
-  warning: { dot: "bg-amber-500", halo: "bg-amber-500/60" },
-  danger: { dot: "bg-red-500", halo: "bg-red-500/60" },
   neutral: { dot: "bg-foreground", halo: "bg-foreground/30" },
 }
 
@@ -24,7 +24,7 @@ interface StatusDotProps extends React.ComponentProps<"span"> {
 }
 
 function StatusDot({
-  tone = "success",
+  tone = "neutral",
   pulse = true,
   className,
   ...props
@@ -39,14 +39,14 @@ function StatusDot({
         <span
           className={cn(
             "absolute inline-flex size-full animate-ping rounded-full motion-reduce:animate-none",
-            tones[tone].halo,
+            tones[tone].halo
           )}
         />
       )}
       <span
         className={cn(
           "relative inline-flex size-full rounded-full",
-          tones[tone].dot,
+          tones[tone].dot
         )}
       />
     </span>
@@ -101,7 +101,11 @@ const SOCIALS = [
  * La cifra del indicador se lee de las mismas fuentes que el resto del sitio,
  * así que no se desincroniza.
  */
-export async function SiteFooter({ wordmark = "bolado" }: { wordmark?: string }) {
+export async function SiteFooter({
+  wordmark = "bolado",
+}: {
+  wordmark?: string
+}) {
   const [writeups, machineList] = await Promise.all([
     getAllWriteups(),
     getMachines(),
@@ -114,20 +118,14 @@ export async function SiteFooter({ wordmark = "bolado" }: { wordmark?: string })
     // además enturbiaba el degradado del wordmark. El filete superior hace de
     // corte, así que la transición se lee como intencionada.
     <footer className="relative overflow-hidden border-t border-[var(--ink-line)] bg-[var(--ink-bg)]">
-      <div className="mx-auto w-full max-w-[1200px] px-6 sm:px-10 pt-16 sm:pt-20">
+      <div className="mx-auto w-full max-w-[1200px] px-6 pt-16 sm:px-10 sm:pt-20">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.2fr_2fr]">
           <div className="flex max-w-sm flex-col gap-6">
             <Link
               href="/"
               className="flex items-center gap-2.5 font-semibold tracking-tight text-[var(--ink-fg-strong)]"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={PROFILE.logo}
-                alt=""
-                aria-hidden
-                className="h-5 w-auto object-contain"
-              />
+              <LogoMark className="h-5 w-auto" />
               {PROFILE.name}
             </Link>
             <p className="text-sm leading-6 text-muted-foreground">
@@ -207,7 +205,7 @@ export async function SiteFooter({ wordmark = "bolado" }: { wordmark?: string })
 
       <div
         aria-hidden
-        className="pointer-events-none mx-auto w-full max-w-[1200px] px-6 sm:px-10 select-none"
+        className="pointer-events-none mx-auto w-full max-w-[1200px] px-6 select-none sm:px-10"
       >
         <p className="-mb-[0.22em] bg-gradient-to-b from-foreground/15 to-transparent bg-clip-text text-center text-[clamp(5rem,22vw,16rem)] leading-none font-semibold tracking-tighter text-transparent">
           {wordmark}

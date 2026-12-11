@@ -26,7 +26,7 @@ const MateriaStage = dynamic(
     loading: () => (
       <div className="h-full w-full animate-pulse bg-[var(--ink-surface)]/40" />
     ),
-  },
+  }
 )
 
 export function Materia() {

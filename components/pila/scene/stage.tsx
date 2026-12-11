@@ -8,7 +8,12 @@ import {
   Lightformer,
   MeshReflectorMaterial,
 } from "@react-three/drei"
-import { Bloom, EffectComposer, SMAA, Vignette } from "@react-three/postprocessing"
+import {
+  Bloom,
+  EffectComposer,
+  SMAA,
+  Vignette,
+} from "@react-three/postprocessing"
 import * as THREE from "three"
 
 import { Esp32Board } from "./esp32-board"
@@ -30,7 +35,11 @@ import { Esp32Board } from "./esp32-board"
  */
 
 /** Guarda el puntero normalizado para que la placa se incline hacia él. */
-function PointerTracker({ target }: { target: React.RefObject<THREE.Vector2> }) {
+function PointerTracker({
+  target,
+}: {
+  target: React.RefObject<THREE.Vector2>
+}) {
   const { pointer } = useThree()
   useFrame(() => {
     target.current.set(pointer.x, pointer.y)
@@ -108,14 +117,14 @@ function Studio() {
         color="#cfe0ff"
       />
 
-      {/* Contra en el azul de marca: perfila el canto largo del fondo. */}
+      {/* Contraluz blanca: perfila el canto largo del fondo. */}
       <Lightformer
         form="rect"
         intensity={6}
         position={[-5, 2.4, -6.5]}
         rotation={[0.35, -Math.PI / 3.4, 0]}
         scale={[11, 5, 1]}
-        color="#1354f4"
+        color="#ffffff"
       />
       {/* Relleno frío por la derecha, para que el canto no se funda en negro. */}
       <Lightformer
@@ -175,7 +184,7 @@ export function MateriaStage({
     if (!("IntersectionObserver" in window)) return setReady(true)
     const io = new IntersectionObserver(
       ([e]) => e.isIntersecting && (setReady(true), io.disconnect()),
-      { rootMargin: "400px" },
+      { rootMargin: "400px" }
     )
     io.observe(el)
     return () => io.disconnect()

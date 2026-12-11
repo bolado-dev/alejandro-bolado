@@ -2,7 +2,12 @@ import "server-only"
 import { promises as fs } from "node:fs"
 import path from "node:path"
 import matter from "gray-matter"
-import { renderMarkdown, extractHeadings, readingTime, type Heading } from "@/lib/markdown"
+import {
+  renderMarkdown,
+  extractHeadings,
+  readingTime,
+  type Heading,
+} from "@/lib/markdown"
 
 const MANUAL_DIR = path.join(process.cwd(), "content", "manual")
 
@@ -38,7 +43,9 @@ function humanize(slug: string): string {
     .join(" ")
 }
 
-async function readSectionMeta(dir: string): Promise<{ title?: string; order?: number }> {
+async function readSectionMeta(
+  dir: string
+): Promise<{ title?: string; order?: number }> {
   try {
     const raw = await fs.readFile(path.join(dir, "_meta.json"), "utf8")
     return JSON.parse(raw)
@@ -62,7 +69,9 @@ export async function getManualNav(): Promise<ManualSection[]> {
     const sectionDir = path.join(MANUAL_DIR, sectionSlug)
     const meta = await readSectionMeta(sectionDir)
 
-    const files = (await fs.readdir(sectionDir)).filter((f) => f.endsWith(".md"))
+    const files = (await fs.readdir(sectionDir)).filter((f) =>
+      f.endsWith(".md")
+    )
     const pages: ManualPageMeta[] = []
     for (const file of files) {
       const raw = await fs.readFile(path.join(sectionDir, file), "utf8")
@@ -93,7 +102,10 @@ export async function getManualNav(): Promise<ManualSection[]> {
   return sections
 }
 
-async function flatten(): Promise<{ nav: ManualSection[]; pages: ManualPageMeta[] }> {
+async function flatten(): Promise<{
+  nav: ManualSection[]
+  pages: ManualPageMeta[]
+}> {
   const nav = await getManualNav()
   const pages = nav.flatMap((s) => s.pages)
   return { nav, pages }
@@ -109,7 +121,9 @@ export async function getAllManualParams(): Promise<{ slug: string[] }[]> {
   return pages.map((p) => ({ slug: p.slug }))
 }
 
-export async function getManualPage(slug: string[]): Promise<ManualPage | null> {
+export async function getManualPage(
+  slug: string[]
+): Promise<ManualPage | null> {
   const [sectionSlug, pageSlug] = slug
   if (!sectionSlug || !pageSlug) return null
   const file = path.join(MANUAL_DIR, sectionSlug, `${pageSlug}.md`)

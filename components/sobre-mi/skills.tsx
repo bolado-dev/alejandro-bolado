@@ -139,7 +139,7 @@ export function Skills() {
             <div key={area.label} data-area>
               <div className="mb-5 flex items-center gap-2.5">
                 <area.Icon className="h-5 w-5 text-muted-foreground" />
-                <p className="text-xs uppercase tracking-widest text-muted-foreground">
+                <p className="text-xs tracking-widest text-muted-foreground uppercase">
                   {area.label}
                 </p>
               </div>
@@ -149,7 +149,7 @@ export function Skills() {
                     key={it}
                     className="flex items-start gap-2.5 text-base leading-snug text-muted-foreground"
                   >
-                    <span className="bg-brand/60 mt-[7px] h-1 w-1 flex-shrink-0 rounded-full" />
+                    <span className="mt-[7px] h-1 w-1 flex-shrink-0 rounded-full bg-brand/60" />
                     {it}
                   </li>
                 ))}
@@ -160,7 +160,7 @@ export function Skills() {
       </div>
 
       <div className="mt-16 border-t pt-10">
-        <p className="mb-5 px-4 text-[11px] uppercase tracking-widest text-muted-foreground md:container md:mx-auto md:max-w-6xl">
+        <p className="mb-5 px-4 text-[11px] tracking-widest text-muted-foreground uppercase md:container md:mx-auto md:max-w-6xl">
           Herramientas
         </p>
         <Marquee>

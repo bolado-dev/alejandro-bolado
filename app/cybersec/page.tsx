@@ -33,7 +33,10 @@ export default async function CybersecLanding() {
       />
 
       <InkSection title="Secciones" revealContent={false}>
-        <InkStagger className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" step={90}>
+        <InkStagger
+          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          step={90}
+        >
           <LandingCard
             href="/cybersec/maquinas"
             icon={<Server className="size-5" />}
@@ -70,7 +73,7 @@ export default async function CybersecLanding() {
           className="group flex flex-col gap-6 rounded-3xl border border-[var(--ink-line)] bg-[var(--ink-surface)] p-8 transition-colors hover:border-[var(--ink-accent)] hover:bg-[var(--ink-surface-hi)] sm:flex-row sm:items-center sm:justify-between sm:p-10"
         >
           <div className="flex items-start gap-4">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--ink-line-strong)] text-[var(--ink-accent)]">
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--ink-line-strong)] text-foreground">
               <Terminal className="size-5" />
             </span>
             <div>
@@ -120,15 +123,15 @@ function LandingCard({
     >
       <div>
         <div className="flex items-center justify-between">
-          <span className="flex size-12 items-center justify-center rounded-2xl border border-[var(--ink-line-strong)] text-[var(--ink-accent)]">
+          <span className="flex size-12 items-center justify-center rounded-2xl border border-[var(--ink-line-strong)] text-foreground">
             {icon}
           </span>
-          <ArrowUpRight className="size-5 text-[var(--ink-fg-dim)] transition-colors group-hover:text-[var(--ink-accent)]" />
+          <ArrowUpRight className="size-5 text-[var(--ink-fg-dim)] transition-colors group-hover:text-foreground" />
         </div>
-        <p className="mt-8 text-[12px] font-medium tracking-[0.18em] text-[var(--ink-accent)] uppercase">
+        <p className="mt-8 text-[12px] font-medium tracking-[0.18em] text-muted-foreground uppercase">
           {eyebrow}
         </p>
-        <h2 className="font-display mt-2 text-[2rem] leading-tight italic text-[var(--ink-fg-strong)]">
+        <h2 className="font-display mt-2 text-[2rem] leading-tight text-[var(--ink-fg-strong)]">
           {title}
         </h2>
         <p className="mt-3 text-[15px] leading-[1.65]">{desc}</p>

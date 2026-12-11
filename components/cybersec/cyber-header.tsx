@@ -47,7 +47,7 @@ export function CyberHeader() {
             aria-hidden
             className="h-5 w-auto object-contain"
           />
-          <span className="font-display text-lg italic text-[var(--ink-fg-strong)]">
+          <span className="font-display text-lg text-[var(--ink-fg-strong)] italic">
             Cybersec
           </span>
         </Link>
@@ -63,7 +63,7 @@ export function CyberHeader() {
                   "flex items-center gap-2 rounded-sm px-3.5 py-1.5 text-[13px] transition-colors",
                   active
                     ? "bg-[var(--ink-surface-hi)] text-[var(--ink-fg-strong)]"
-                    : "text-[var(--ink-fg-dim)] hover:bg-[var(--ink-surface)] hover:text-[var(--ink-fg-strong)]",
+                    : "text-[var(--ink-fg-dim)] hover:bg-[var(--ink-surface)] hover:text-[var(--ink-fg-strong)]"
                 )}
               >
                 <item.icon className="size-3.5" />

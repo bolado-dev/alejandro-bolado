@@ -53,7 +53,7 @@ export function Counter({
             ? "play none none none"
             : "play reverse play reverse",
         },
-      },
+      }
     )
   }, [to, duration, once])
 

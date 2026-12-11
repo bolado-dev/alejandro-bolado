@@ -64,7 +64,10 @@ export async function getMachines(): Promise<Machine[]> {
 
 export function getMachineStats(machines: Machine[]): MachineStats {
   const byOs: Record<string, number> = {}
-  const diffMap = new Map<string, { label: string; rank: number; total: number; done: number }>()
+  const diffMap = new Map<
+    string,
+    { label: string; rank: number; total: number; done: number }
+  >()
   const certSet = new Set<string>()
   let done = 0
   let techniqueCount = 0

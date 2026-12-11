@@ -66,7 +66,7 @@ export function Story() {
         if (!counterRef.current) return
         const i = Math.min(
           beats.length - 1,
-          Math.round(self.progress * (beats.length - 1)),
+          Math.round(self.progress * (beats.length - 1))
         )
         counterRef.current.textContent = String(i + 1).padStart(2, "0")
       },
@@ -115,7 +115,7 @@ export function Story() {
 
                 <div className="relative">
                   {beat.Icon && (
-                    <span className="text-brand mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-sm bg-secondary">
+                    <span className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-sm bg-secondary text-brand">
                       <beat.Icon className="h-6 w-6" />
                     </span>
                   )}

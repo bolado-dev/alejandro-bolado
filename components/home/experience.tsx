@@ -55,7 +55,7 @@ export function Experience() {
                   aria-hidden
                   className={cn(
                     "size-4 shrink-0 text-[var(--ink-fg-dim)] transition-transform duration-200",
-                    isOpen && "rotate-180",
+                    isOpen && "rotate-180"
                   )}
                 />
               ) : (
@@ -85,7 +85,7 @@ export function Experience() {
                     "grid transition-all duration-300 ease-out",
                     isOpen
                       ? "grid-rows-[1fr] opacity-100"
-                      : "grid-rows-[0fr] opacity-0",
+                      : "grid-rows-[0fr] opacity-0"
                   )}
                 >
                   <div className="overflow-hidden">
@@ -94,7 +94,7 @@ export function Experience() {
                         <li key={b} className="relative pl-4">
                           <span
                             aria-hidden
-                            className="absolute left-0 top-[9px] size-1 rounded-full bg-[var(--ink-fg-dim)]"
+                            className="absolute top-[9px] left-0 size-1 rounded-full bg-[var(--ink-fg-dim)]"
                           />
                           {b}
                         </li>

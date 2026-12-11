@@ -14,7 +14,7 @@ import { useEffect, useState } from "react"
 
 const MateriaStage = dynamic(
   () => import("@/components/pila/scene/stage").then((m) => m.MateriaStage),
-  { ssr: false },
+  { ssr: false }
 )
 
 function useErrorSink() {
@@ -22,10 +22,13 @@ function useErrorSink() {
   useEffect(() => {
     const push = (s: string) => setLog((l) => (l.includes(s) ? l : [...l, s]))
     const onErr = (e: ErrorEvent) => push(`error: ${e.message}`)
-    const onRej = (e: PromiseRejectionEvent) => push(`rejection: ${String(e.reason)}`)
+    const onRej = (e: PromiseRejectionEvent) =>
+      push(`rejection: ${String(e.reason)}`)
     const original = console.error
     console.error = (...args: unknown[]) => {
-      push(args.map((a) => (a instanceof Error ? a.message : String(a))).join(" "))
+      push(
+        args.map((a) => (a instanceof Error ? a.message : String(a))).join(" ")
+      )
       original(...args)
     }
     window.addEventListener("error", onErr)

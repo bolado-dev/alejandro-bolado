@@ -1,7 +1,12 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
-import { Clock, ChevronRight, ArrowLeft, ArrowRight } from "@/components/icons/solar"
+import {
+  Clock,
+  ChevronRight,
+  ArrowLeft,
+  ArrowRight,
+} from "@/components/icons/solar"
 import { getManualPage, getAllManualParams } from "@/lib/manual"
 import { Toc } from "@/components/cybersec/toc"
 import { TocMobile } from "@/components/cybersec/toc-mobile"
@@ -79,7 +84,9 @@ export default async function ManualPage({
                 <span className="inline-flex items-center gap-1 text-[10px] tracking-widest text-muted-foreground uppercase">
                   <ArrowLeft className="h-3 w-3" /> Anterior
                 </span>
-                <span className="mt-1 text-sm font-medium">{page.prev.title}</span>
+                <span className="mt-1 text-sm font-medium">
+                  {page.prev.title}
+                </span>
               </Link>
             ) : (
               <span />
@@ -92,7 +99,9 @@ export default async function ManualPage({
                 <span className="inline-flex items-center justify-end gap-1 text-[10px] tracking-widest text-muted-foreground uppercase">
                   Siguiente <ArrowRight className="h-3 w-3" />
                 </span>
-                <span className="mt-1 text-sm font-medium">{page.next.title}</span>
+                <span className="mt-1 text-sm font-medium">
+                  {page.next.title}
+                </span>
               </Link>
             )}
           </nav>

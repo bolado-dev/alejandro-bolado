@@ -19,7 +19,7 @@ export function Apertura() {
         </InkReveal>
 
         <InkReveal delay={80}>
-          <h1 className="pila-registro mt-8 max-w-[16ch] font-[var(--font-serif)] text-[clamp(2.6rem,8.2vw,6.5rem)] leading-[0.98] tracking-[-0.025em] text-[var(--ink-fg-strong)]">
+          <h1 className="pila-registro mt-8 max-w-[16ch] text-[clamp(2.6rem,8.2vw,6.5rem)] leading-[0.98] font-[var(--font-serif)] tracking-[-0.025em] text-[var(--ink-fg-strong)]">
             {TESIS.linea1}
             <br />
             <span className="text-[var(--ink-fg-dim)]">{TESIS.linea2}</span>
