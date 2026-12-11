@@ -15,7 +15,7 @@ export function Areas({
   machines: MachineStats
 }) {
   return (
-    <Seccion titulo="Secciones">
+    <Seccion titulo="Secciones" ordinal="02" dato="Dos mitades">
       <ul className="divide-y divide-border">
         <li>
           <Fila

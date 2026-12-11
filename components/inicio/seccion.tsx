@@ -11,11 +11,17 @@ import Link from "next/link"
  */
 export function Seccion({
   titulo,
+  ordinal,
+  dato,
   id,
   enlace,
   children,
 }: {
   titulo: string
+  /** Número de sección, como en un plano: 01, 02, 03. */
+  ordinal: string
+  /** Dato de cabecera a la derecha: cuántas entradas, qué cubre. */
+  dato?: string
   id?: string
   enlace?: { href: string; label: string }
   children: React.ReactNode
@@ -23,16 +29,24 @@ export function Seccion({
   return (
     <section id={id} className="mt-16 scroll-mt-8">
       <div className="flex items-baseline justify-between gap-4">
-        <h2 className="font-medium">{titulo}</h2>
-        {enlace && (
+        <h2 className="flex items-baseline gap-3">
+          <span className="cifra text-[12px] text-muted-foreground">
+            {ordinal}
+          </span>
+          <span className="font-medium">{titulo}</span>
+        </h2>
+        {enlace ? (
           <Link
             href={enlace.href}
-            className="text-[0.9em] text-muted-foreground transition-colors hover:text-foreground"
+            className="rotulo transition-colors hover:text-foreground"
           >
             {enlace.label} →
           </Link>
+        ) : (
+          dato && <span className="rotulo">{dato}</span>
         )}
       </div>
+      <div aria-hidden className="cota mt-3" />
       <div className="mt-5">{children}</div>
     </section>
   )

@@ -1,10 +1,12 @@
 import { Areas } from "@/components/inicio/areas"
+import { Ficha } from "@/components/inicio/ficha"
 import { Identidad } from "@/components/inicio/identidad"
 import { PieMinimo } from "@/components/inicio/pie"
 import { Presentacion } from "@/components/inicio/presentacion"
 import { Proyectos } from "@/components/inicio/proyectos"
 import { ModeToggle } from "@/components/mode-toggle"
 import { getMachines, getMachineStats } from "@/lib/machines"
+import { getManualNav } from "@/lib/manual"
 import { getAllWriteups } from "@/lib/writeups"
 
 /**
@@ -21,11 +23,13 @@ import { getAllWriteups } from "@/lib/writeups"
  * puede desincronizarse de /cybersec.
  */
 export default async function Page() {
-  const [writeups, machineList] = await Promise.all([
+  const [writeups, machineList, manual] = await Promise.all([
     getAllWriteups(),
     getMachines(),
+    getManualNav(),
   ])
   const machines = getMachineStats(machineList)
+  const manualPaginas = manual.reduce((total, s) => total + s.pages.length, 0)
 
   return (
     <>
@@ -38,6 +42,11 @@ export default async function Page() {
           style={{ "--d": "120ms" } as React.CSSProperties}
         >
           <Presentacion writeups={writeups.length} maquinas={machines.done} />
+          <Ficha
+            writeups={writeups.length}
+            machines={machines}
+            manual={manualPaginas}
+          />
         </div>
         <div
           className="entra"
