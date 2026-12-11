@@ -85,11 +85,53 @@ export type Project = {
    * un icono genérico; si no hay, la tarjeta simplemente no muestra badge.
    */
   icon?: string
+  /**
+   * Para logos de dos tintas (una clara y otra oscura), que sobre la tesela
+   * negra perderían la mitad oscura. Invierte el icono en tema oscuro, después
+   * de pasarlo a gris.
+   */
+  iconDosTintas?: boolean
   live?: string
   repo?: string
 }
 
 export const PROJECTS: Project[] = [
+  {
+    title: "Instep",
+    status: "Activo",
+    year: "2026",
+    description:
+      "Panel para peluquerías y barberías: cuánta gente espera, qué butacas están libres, cuánto dura cada servicio y a qué horas se llena el local, en vivo y desde el móvil. Después vendrán retail, restauración, gimnasios, clínicas y oficinas.",
+    // REVISAR: Next.js y Tailwind se ven en el propio sitio; el resto de la
+    // pila (base de datos, auth, cobros) no se deduce desde fuera. Complétalo.
+    stack: ["Next.js", "Tailwind CSS"],
+    icon: "/projects/instep/icon.svg",
+    live: "https://instep.es",
+  },
+  {
+    title: "tiale",
+    status: "Activo",
+    year: "2026",
+    description:
+      "Estudio de software a medida: webs, apps y sistemas, y el trabajo de que te encuentren igual en Google que en las IA — SEO, GEO y growth.",
+    stack: ["Astro"],
+    icon: "/projects/tiale/icon.svg",
+    iconDosTintas: true,
+    // REVISAR: sin enlace a propósito. tiale.es todavía no resuelve, y la
+    // vista previa que me pasaste es un enlace de claude.ai que no quiero
+    // publicar sin que lo decidas tú. Pon aquí `live: "https://tiale.es"`
+    // cuando el dominio esté en pie.
+  },
+  {
+    title: "GS3 Training Club",
+    status: "Activo",
+    year: "2026",
+    description:
+      "Web del club, en sustitución de su landing de Harbiz. Astro estático: la portada no carga ni una línea de framework. El contenido no está inventado — titular, servicios, FAQ y cifras salen del WebSocket DDP con el que la landing original se servía a sí misma, y las tarifas buenas están transcritas de los dos tablones de recepción, que iban por delante de lo digital. Encima, una demo de panel de socio con reserva de clases y gráficas propias; es lo único que monta React, como isla.",
+    stack: ["Astro", "TypeScript", "React", "Tailwind CSS", "D3"],
+    image: "/projects/gs3trainingclub/screenshot.webp",
+    icon: "/projects/gs3trainingclub/icon.svg",
+  },
   {
     title: "Spotted",
     status: "Activo", // REVISAR
@@ -111,27 +153,6 @@ export const PROJECTS: Project[] = [
     image: "/projects/island/screenshot.webp",
     icon: "/projects/island/icon.svg",
     repo: "https://github.com/bolado-dev/island",
-  },
-  {
-    title: "GS3 Training Club",
-    status: "Activo",
-    year: "2026",
-    description:
-      "Web del club, en sustitución de su landing de Harbiz. Astro estático: la portada no carga ni una línea de framework. El contenido no está inventado — titular, servicios, FAQ y cifras salen del WebSocket DDP con el que la landing original se servía a sí misma, y las tarifas buenas están transcritas de los dos tablones de recepción, que iban por delante de lo digital. Encima, una demo de panel de socio con reserva de clases y gráficas propias; es lo único que monta React, como isla.",
-    stack: ["Astro", "TypeScript", "React", "Tailwind CSS", "D3"],
-    image: "/projects/gs3trainingclub/screenshot.webp",
-    icon: "/projects/gs3trainingclub/icon.svg",
-  },
-  {
-    title: "Mandy Port",
-    status: "Activo",
-    year: "2026",
-    description:
-      "Fork de VIctory para correr un título de Xbox Series nativo en Windows: el x86-64 del juego se ejecuta dentro del proceso y la capa le pone los servicios de la consola, su Direct3D 12.X y su memoria unificada; los shaders RDNA 2 se recompilan a DXIL. El upstream se mide en tarjetas de 12 GB+, así que aquí el objetivo es el otro extremo — una 4060 de 8 GB con perfil Series S: memoria de texturas dimensionada al presupuesto real de la tarjeta, luz ambiental donde no corren rayos y trabajo del hilo de envío detrás de interruptores, para poder medirlo encendido y apagado. Van ~7 fps en mundo con 15 como meta. Sin archivos del juego, ni los habrá.",
-    stack: ["Rust", "Direct3D 12", "DXIL", "Windows"],
-    image: "/projects/mandy-port/artwork.webp",
-    icon: "/projects/mandy-port/icon.webp",
-    repo: "https://github.com/bolado-dev/mandy-port",
   },
   {
     title: "MEDION 14 S1 OLED — Linux fixes",

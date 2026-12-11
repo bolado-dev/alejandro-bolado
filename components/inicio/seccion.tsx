@@ -43,10 +43,12 @@ export function Tesela({
   src,
   alt,
   inicial,
+  dosTintas = false,
 }: {
   src?: string
   alt?: string
   inicial?: string
+  dosTintas?: boolean
 }) {
   return (
     <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-[9px] border border-border bg-secondary">
@@ -56,7 +58,11 @@ export function Tesela({
           src={src}
           alt={alt ?? ""}
           aria-hidden={alt ? undefined : true}
-          className="size-5 object-contain grayscale"
+          className={
+            dosTintas
+              ? "size-5 object-contain grayscale dark:invert"
+              : "size-5 object-contain grayscale"
+          }
         />
       ) : (
         <span className="text-[13px] font-medium text-muted-foreground">

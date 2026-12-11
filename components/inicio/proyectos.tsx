@@ -19,7 +19,13 @@ export function Proyectos() {
                 href={enlace}
                 nombre={p.title}
                 dato={p.year}
-                tesela={<Tesela src={p.icon} inicial={p.title[0]} />}
+                tesela={
+                  <Tesela
+                    src={p.icon}
+                    inicial={p.title[0]}
+                    dosTintas={p.iconDosTintas}
+                  />
+                }
               >
                 <p>{p.description}</p>
                 <p className="mt-1.5 text-muted-foreground/80">
