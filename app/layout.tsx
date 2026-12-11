@@ -58,9 +58,6 @@ export default function RootLayout({
         {/* Sin JS no hay IntersectionObserver que conmute data-shown, y el
             estado inicial de las entradas vive en CSS: sin esto el contenido
             se quedaría invisible para siempre. */}
-        <noscript>
-          <style>{`.ink-reveal,.ink-stagger > *{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
       </head>
       <body
         className={cn("bg-background font-sans text-foreground antialiased")}

@@ -1,4 +1,4 @@
-import { Fila, Seccion, Tesela } from "@/components/inicio/seccion"
+import { Fila, Seccion, Tesela } from "@/components/seccion"
 import { PROJECTS } from "@/lib/home-data"
 
 /**

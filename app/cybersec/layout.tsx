@@ -1,12 +1,12 @@
 import type { Metadata } from "next"
-import { CyberFooter } from "@/components/cybersec/cyber-footer"
+import { Pie } from "@/components/pie"
 import {
   CommandPalette,
   type PaletteItem,
 } from "@/components/cybersec/command-palette"
 import { getAllWriteups } from "@/lib/writeups"
 import { getManualNav } from "@/lib/manual"
-import { getMachines, getMachineStats } from "@/lib/machines"
+import { getMachines } from "@/lib/machines"
 import { SiteHeader } from "@/components/site-header"
 
 export const metadata: Metadata = {
@@ -17,6 +17,15 @@ export const metadata: Metadata = {
   description:
     "Writeups de Hack The Box y un manual técnico de ciberseguridad.",
 }
+
+/** El pie de la sección enlaza hacia dentro y de vuelta al portfolio. */
+const PIE = [
+  { href: "/", label: "Portfolio" },
+  { href: "/cybersec/maquinas", label: "Máquinas" },
+  { href: "/cybersec/writeups", label: "Writeups" },
+  { href: "/cybersec/manual", label: "Manual" },
+  { href: "mailto:a.bolado.dev@gmail.com", label: "Correo" },
+]
 
 export default async function CybersecLayout({
   children,
@@ -62,22 +71,12 @@ export default async function CybersecLayout({
     ),
   ]
 
-  const machineStats = getMachineStats(machines)
-  const manualPages = manual.reduce((acc, s) => acc + s.pages.length, 0)
-
   return (
-    // `data-surface="ink"` ya no trae paleta: la de /cybersec es la global.
-    // Se conserva porque de él penden los raíles de sección (.ink-rail) y la
-    // hairline que los separa (.ink-hr).
-    <div data-surface="ink" className="relative min-h-screen">
+    <div className="relative min-h-screen">
       <SiteHeader />
       <div>
         {children}
-        <CyberFooter
-          writeupsCount={writeups.length}
-          machineStats={machineStats}
-          manualPages={manualPages}
-        />
+        <Pie enlaces={PIE} />
       </div>
       <CommandPalette items={items} />
     </div>

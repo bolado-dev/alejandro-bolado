@@ -17,17 +17,17 @@ export default async function WriteupsPage({
 
   return (
     <main className="pt-14 pb-24">
-      <div className="ink-rail mx-auto w-full max-w-[1200px] px-6 sm:px-10">
-        <p className="text-[13px] text-[var(--ink-fg-dim)]">
-          Hack The Box · Apuntes
-        </p>
-        <h1 className="font-display mt-1 text-4xl tracking-[0.01em] text-[var(--ink-fg-strong)]">
+      <div className="mx-auto w-full max-w-[1200px] px-6 sm:px-10">
+        <p className="rotulo">Hack The Box · Apuntes</p>
+        <h1 className="mt-3 text-[clamp(1.6rem,3.4vw,2.1rem)] leading-[1.15] font-medium tracking-[-0.02em]">
           Writeups
         </h1>
-        <p className="mt-5 mb-12 max-w-[62ch] text-[18px] leading-[1.625]">
+        <p className="mt-5 max-w-[62ch] text-[17px] leading-[1.65] text-muted-foreground">
           Resoluciones documentadas paso a paso. Enumeración, explotación,
           post-explotación y escalada de privilegios.
         </p>
+
+        <div aria-hidden className="cota mt-8 mb-10" />
 
         <WriteupsExplorer writeups={writeups} initialQuery={q ?? ""} />
       </div>

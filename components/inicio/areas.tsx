@@ -1,4 +1,4 @@
-import { Fila, Seccion } from "@/components/inicio/seccion"
+import { Fila, Seccion, TeselaIcono } from "@/components/seccion"
 import { Camera, Terminal } from "@/components/icons/solar"
 import type { MachineStats } from "@/lib/machines"
 
@@ -23,9 +23,9 @@ export function Areas({
             nombre="Cybersec"
             dato={`${writeups} writeups · ${machines.done}/${machines.total} máquinas`}
             tesela={
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-[9px] border border-border bg-secondary">
+              <TeselaIcono>
                 <Terminal className="size-4" />
-              </span>
+              </TeselaIcono>
             }
           >
             <p>
@@ -39,9 +39,9 @@ export function Areas({
             nombre="Bolado Visuals"
             dato="Fotografía · Filmmaking"
             tesela={
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-[9px] border border-border bg-secondary">
+              <TeselaIcono>
                 <Camera className="size-4" />
-              </span>
+              </TeselaIcono>
             }
           >
             <p>La otra mitad: fotografía, filmmaking y wallpapers.</p>

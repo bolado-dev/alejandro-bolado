@@ -14,19 +14,19 @@ export default async function MachinesPage() {
 
   return (
     <main className="pt-14 pb-24">
-      <div className="ink-rail mx-auto w-full max-w-[1200px] px-6 sm:px-10">
-        <p className="text-[13px] text-[var(--ink-fg-dim)]">
-          Hack The Box · Roadmap
-        </p>
-        <h1 className="font-display mt-1 text-4xl tracking-[0.01em] text-[var(--ink-fg-strong)]">
+      <div className="mx-auto w-full max-w-[1200px] px-6 sm:px-10">
+        <p className="rotulo">Hack The Box · Roadmap</p>
+        <h1 className="mt-3 text-[clamp(1.6rem,3.4vw,2.1rem)] leading-[1.15] font-medium tracking-[-0.02em]">
           Máquinas
         </h1>
-        <p className="mt-5 mb-12 max-w-[62ch] text-[18px] leading-[1.625]">
+        <p className="mt-5 max-w-[62ch] text-[17px] leading-[1.65] text-muted-foreground">
           El listado completo que estoy trabajando: las que ya he resuelto
           enlazan a mi writeup, las pendientes marcan el camino. Filtra por
           estado, sistema operativo, dificultad, certificación o busca por
           cualquier técnica.
         </p>
+
+        <div aria-hidden className="cota mt-8 mb-10" />
 
         <MachinesExplorer machines={machines} stats={stats} />
       </div>

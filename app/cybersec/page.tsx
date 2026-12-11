@@ -1,20 +1,17 @@
-import Link from "next/link"
-
 import { CyberHero } from "@/components/cybersec/cyber-hero"
 import { GithubIcon } from "@/components/icons/github-icon"
-import {
-  ArrowUpRight,
-  BookOpen,
-  FileText,
-  Server,
-  Terminal,
-} from "@/components/icons/solar"
-import { InkSection } from "@/components/ink"
-import { InkStagger } from "@/components/ink-reveal"
+import { BookOpen, FileText, Server, Terminal } from "@/components/icons/solar"
+import { Fila, Seccion, TeselaIcono } from "@/components/seccion"
 import { getMachines, getMachineStats } from "@/lib/machines"
 import { getManualNav } from "@/lib/manual"
 import { getAllWriteups } from "@/lib/writeups"
 
+/**
+ * Portada de /cybersec, construida con las mismas piezas que la del sitio:
+ * columna de 640px, ficha de cifras, secciones numeradas con su cota y filas
+ * de listado. Antes eran tres tarjetas grandes en rejilla; el listado dice lo
+ * mismo en un tercio de alto y, sobre todo, suena a la misma persona.
+ */
 export default async function CybersecLanding() {
   const [writeups, manual, machineList] = await Promise.all([
     getAllWriteups(),
@@ -25,116 +22,94 @@ export default async function CybersecLanding() {
   const manualPages = manual.reduce((acc, s) => acc + s.pages.length, 0)
 
   return (
-    <main>
+    <main className="mx-auto w-full max-w-[640px] px-6 pt-16 pb-24 text-[17px] leading-[1.65]">
       <CyberHero
         writeups={writeups.length}
         machines={machineStats}
         manualPages={manualPages}
       />
 
-      <InkSection title="Secciones" revealContent={false}>
-        <InkStagger
-          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
-          step={90}
-        >
-          <LandingCard
-            href="/cybersec/maquinas"
-            icon={<Server className="size-5" />}
-            eyebrow="Roadmap"
-            title="Máquinas"
-            desc="El listado completo: resueltas y pendientes, con buscador por técnica, OS, dificultad y certificación."
-            meta={`${machineStats.done}/${machineStats.total} resueltas`}
-          />
-          <LandingCard
-            href="/cybersec/writeups"
-            icon={<FileText className="size-5" />}
-            eyebrow="Resoluciones"
-            title="Writeups"
-            desc="Máquinas de Hack The Box resueltas paso a paso, filtrables por dificultad y técnica."
-            meta={`${writeups.length} entradas`}
-          />
-          <LandingCard
-            href="/cybersec/manual"
-            icon={<BookOpen className="size-5" />}
-            eyebrow="Referencia"
-            title="Manual"
-            desc="Apuntes técnicos de referencia. Conceptos, protecciones y técnicas de explotación."
-            meta={`${manual.length} ${manual.length === 1 ? "sección" : "secciones"}`}
-          />
-        </InkStagger>
-      </InkSection>
+      <Seccion titulo="Secciones" ordinal="01" dato="Tres entradas">
+        <ul className="divide-y divide-border">
+          <li>
+            <Fila
+              href="/cybersec/maquinas"
+              nombre="Máquinas"
+              dato={`${machineStats.done}/${machineStats.total} resueltas`}
+              tesela={
+                <TeselaIcono>
+                  <Server className="size-4" />
+                </TeselaIcono>
+              }
+            >
+              <p>
+                El listado completo: resueltas y pendientes, con buscador por
+                técnica, sistema operativo, dificultad y certificación.
+              </p>
+            </Fila>
+          </li>
+          <li>
+            <Fila
+              href="/cybersec/writeups"
+              nombre="Writeups"
+              dato={`${writeups.length} entradas`}
+              tesela={
+                <TeselaIcono>
+                  <FileText className="size-4" />
+                </TeselaIcono>
+              }
+            >
+              <p>
+                Máquinas de Hack The Box resueltas paso a paso, filtrables por
+                dificultad y técnica.
+              </p>
+            </Fila>
+          </li>
+          <li>
+            <Fila
+              href="/cybersec/manual"
+              nombre="Manual"
+              dato={`${manual.length} ${manual.length === 1 ? "sección" : "secciones"}`}
+              tesela={
+                <TeselaIcono>
+                  <BookOpen className="size-4" />
+                </TeselaIcono>
+              }
+            >
+              <p>
+                Apuntes técnicos de referencia. Conceptos, protecciones y
+                técnicas de explotación.
+              </p>
+            </Fila>
+          </li>
+        </ul>
+      </Seccion>
 
-      <InkSection title="Entorno">
-        <Link
-          href="https://github.com/bolado-dev/BoladoBSPWM"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group flex flex-col gap-6 rounded-3xl border border-[var(--ink-line)] bg-[var(--ink-surface)] p-8 transition-colors hover:border-[var(--ink-accent)] hover:bg-[var(--ink-surface-hi)] sm:flex-row sm:items-center sm:justify-between sm:p-10"
-        >
-          <div className="flex items-start gap-4">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--ink-line-strong)] text-foreground">
-              <Terminal className="size-5" />
-            </span>
-            <div>
-              <p className="text-[13px] text-[var(--ink-fg-dim)]">
-                Mi entorno de hacking
+      <Seccion titulo="Entorno" ordinal="02" dato="Escritorio">
+        <ul className="divide-y divide-border">
+          <li>
+            <Fila
+              href="https://github.com/bolado-dev/BoladoBSPWM"
+              nombre="BoladoBSPWM"
+              dato="bolado-dev"
+              tesela={
+                <TeselaIcono>
+                  <Terminal className="size-4" />
+                </TeselaIcono>
+              }
+            >
+              <p>
+                Mi entorno de hacking: escritorio sobre BSPWM con Polybar, Rofi,
+                Kitty y scripts propios.
               </p>
-              <p className="mt-1 text-[1.25rem] font-medium text-[var(--ink-fg-strong)]">
-                BoladoBSPWM
+              <p className="mt-1.5 flex items-center gap-1.5 text-muted-foreground/80">
+                <GithubIcon className="size-3.5" />
+                bolado-dev/BoladoBSPWM
               </p>
-              <p className="mt-3 max-w-[62ch] text-[16px] leading-[1.7]">
-                Setup de escritorio sobre BSPWM: Polybar, Rofi, Kitty y scripts
-                propios para un entorno orientado a ciberseguridad.
-              </p>
-            </div>
-          </div>
-          <span className="flex shrink-0 items-center gap-2 rounded-full border border-[var(--ink-line-strong)] px-4 py-2 text-[13px] text-[var(--ink-fg-dim)]">
-            <GithubIcon className="size-3.5" />
-            bolado-dev/BoladoBSPWM
-            <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-          </span>
-        </Link>
-      </InkSection>
+            </Fila>
+          </li>
+        </ul>
+      </Seccion>
     </main>
-  )
-}
-
-function LandingCard({
-  href,
-  icon,
-  eyebrow,
-  title,
-  desc,
-  meta,
-}: {
-  href: string
-  icon: React.ReactNode
-  eyebrow: string
-  title: string
-  desc: string
-  meta: string
-}) {
-  return (
-    <Link
-      href={href}
-      className="group flex flex-col justify-between rounded-3xl border border-[var(--ink-line)] bg-[var(--ink-surface)] p-8 transition-colors hover:border-[var(--ink-accent)] hover:bg-[var(--ink-surface-hi)]"
-    >
-      <div>
-        <div className="flex items-center justify-between">
-          <span className="flex size-12 items-center justify-center rounded-2xl border border-[var(--ink-line-strong)] text-foreground">
-            {icon}
-          </span>
-          <ArrowUpRight className="size-5 text-[var(--ink-fg-dim)] transition-colors group-hover:text-foreground" />
-        </div>
-        <p className="mt-8 text-[12px] font-medium tracking-[0.18em] text-muted-foreground uppercase">
-          {eyebrow}
-        </p>
-        <h2 className="font-display mt-2 text-[2rem] leading-tight text-[var(--ink-fg-strong)]">
-          {title}
-        </h2>
-        <p className="mt-3 text-[15px] leading-[1.65]">{desc}</p>
-      </div>
-      <p className="mt-10 text-[14px] text-[var(--ink-fg-dim)]">{meta}</p>
-    </Link>
   )
 }

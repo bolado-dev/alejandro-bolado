@@ -102,6 +102,15 @@ export function Tesela({
   )
 }
 
+/** Tesela con un icono de interfaz en vez de un logo de marca. */
+export function TeselaIcono({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="flex size-8 shrink-0 items-center justify-center rounded-[9px] border border-border bg-secondary">
+      {children}
+    </span>
+  )
+}
+
 /** Fila de listado: tesela, nombre, dato a la derecha y pie opcional. */
 export function Fila({
   href,

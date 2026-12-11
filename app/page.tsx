@@ -1,7 +1,7 @@
 import { Areas } from "@/components/inicio/areas"
-import { Ficha } from "@/components/inicio/ficha"
+import { Ficha } from "@/components/ficha"
 import { Identidad } from "@/components/inicio/identidad"
-import { PieMinimo } from "@/components/inicio/pie"
+import { Pie } from "@/components/pie"
 import { Presentacion } from "@/components/inicio/presentacion"
 import { Proyectos } from "@/components/inicio/proyectos"
 import { ModeToggle } from "@/components/mode-toggle"
@@ -57,7 +57,7 @@ export default async function Page() {
         </div>
       </div>
 
-      <PieMinimo />
+      <Pie />
 
       <div className="fixed right-5 bottom-5 z-50">
         <ModeToggle className="border border-border bg-background shadow-none" />

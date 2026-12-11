@@ -117,10 +117,7 @@ export const PROJECTS: Project[] = [
     stack: ["Astro"],
     icon: "/projects/tiale/icon.svg",
     iconDark: "/projects/tiale/icon-dark.svg",
-    // REVISAR: sin enlace a propósito. tiale.es todavía no resuelve, y la
-    // vista previa que me pasaste es un enlace de claude.ai que no quiero
-    // publicar sin que lo decidas tú. Pon aquí `live: "https://tiale.es"`
-    // cuando el dominio esté en pie.
+    live: "https://tiale.es",
   },
   {
     title: "GS3 Training Club",
