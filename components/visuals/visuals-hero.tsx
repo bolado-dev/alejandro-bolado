@@ -39,7 +39,6 @@ export function VisualsHero() {
             <Magnetic>
               <button
                 onClick={() => scrollTo("#disciplinas")}
-                data-cursor-label="Ver trabajos"
                 className="group inline-flex items-center gap-2 rounded-sm bg-brand px-6 py-3.5 text-sm font-medium text-brand-foreground transition-colors hover:opacity-90"
               >
                 Ver portfolio
@@ -49,7 +48,6 @@ export function VisualsHero() {
             <Magnetic>
               <button
                 onClick={() => scrollTo("#contacto")}
-                data-cursor-label="Contacto"
                 className="rounded-sm border border-border px-6 py-3.5 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
               >
                 Trabajemos juntos

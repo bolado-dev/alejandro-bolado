@@ -69,7 +69,6 @@ export default async function CybersecLanding() {
           href="https://github.com/bolado-dev/BoladoBSPWM"
           target="_blank"
           rel="noopener noreferrer"
-          data-cursor-label="Ver repo"
           className="group flex flex-col gap-6 rounded-3xl border border-[var(--ink-line)] bg-[var(--ink-surface)] p-8 transition-colors hover:border-[var(--ink-accent)] hover:bg-[var(--ink-surface-hi)] sm:flex-row sm:items-center sm:justify-between sm:p-10"
         >
           <div className="flex items-start gap-4">
@@ -118,7 +117,6 @@ function LandingCard({
   return (
     <Link
       href={href}
-      data-cursor-label="Entrar"
       className="group flex flex-col justify-between rounded-3xl border border-[var(--ink-line)] bg-[var(--ink-surface)] p-8 transition-colors hover:border-[var(--ink-accent)] hover:bg-[var(--ink-surface-hi)]"
     >
       <div>

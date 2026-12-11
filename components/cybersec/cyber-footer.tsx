@@ -15,8 +15,8 @@ const CONNECT = [
 ]
 
 /**
- * Pie de la sección: franja de cifras, bloque de contacto y el mismo footer
- * halftone del portfolio, aquí con el wordmark "cybersec".
+ * Pie de la sección: franja de cifras, bloque de contacto y el mismo pie del
+ * portfolio, aquí con el wordmark "cybersec".
  */
 export function CyberFooter({
   writeupsCount,

@@ -122,7 +122,6 @@ export function WallpaperGallery() {
               <button
                 type="button"
                 onClick={() => setIndex(i)}
-                data-cursor-label="Ver"
                 aria-label={`Abrir ${wallpaper.title}`}
                 className="absolute inset-0 z-10"
               />

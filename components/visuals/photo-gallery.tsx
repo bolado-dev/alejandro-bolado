@@ -34,7 +34,6 @@ export function PhotoGallery() {
             <button
               key={p.src}
               onClick={() => setIndex(i)}
-              data-cursor-label="Ver"
               className="group relative block w-full overflow-hidden rounded-3xl border border-border bg-secondary"
               style={{ aspectRatio: `${p.width} / ${p.height}` }}
             >

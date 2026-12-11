@@ -67,8 +67,8 @@ export default async function CybersecLayout({
 
   return (
     // `data-surface="ink"` ya no trae paleta: la de /cybersec es la global.
-    // Se conserva porque de él penden los raíles de sección (.ink-rail), la
-    // hairline (.ink-hr) y el inset del footer halftone.
+    // Se conserva porque de él penden los raíles de sección (.ink-rail) y la
+    // hairline que los separa (.ink-hr).
     <div data-surface="ink" className="relative min-h-screen">
       <SiteHeader />
       <div>

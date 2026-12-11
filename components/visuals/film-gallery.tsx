@@ -41,7 +41,6 @@ export function FilmGallery() {
             <Reveal y={24}>
               <button
                 onClick={() => setIndex(0)}
-                data-cursor-label="Reproducir"
                 className="group relative block aspect-video w-full overflow-hidden rounded-3xl border border-border bg-secondary"
               >
                 <span className="absolute inset-0 flex items-center justify-center text-[11px] tracking-widest text-muted-foreground/40 uppercase">
@@ -81,7 +80,6 @@ export function FilmGallery() {
               <Magnetic key={f.title} className="block" strength={0.12}>
                 <button
                   data-film
-                  data-cursor-label="Reproducir"
                   onClick={() => setIndex((showreel ? 1 : 0) + i)}
                   className="group relative block aspect-video w-full overflow-hidden rounded-3xl border border-border bg-secondary text-left"
                 >

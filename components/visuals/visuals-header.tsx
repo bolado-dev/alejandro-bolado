@@ -44,7 +44,6 @@ export function VisualsHeader() {
             onClick={() => scrollTo("top")}
             className="flex items-center"
             aria-label="Bolado Visuals"
-            data-cursor-label="Inicio"
           >
             {/* El logo es azul de origen: `brightness-0` lo lleva a negro y en
                 tema oscuro `invert` lo pone en blanco. Así no hace falta un
@@ -89,7 +88,6 @@ export function VisualsHeader() {
           <Magnetic className="hidden sm:inline-flex">
             <button
               onClick={() => scrollTo("contacto")}
-              data-cursor-label="Hablemos"
               className="rounded-sm bg-brand px-5 py-2 text-sm font-medium text-brand-foreground transition-colors hover:opacity-90"
             >
               Hablemos

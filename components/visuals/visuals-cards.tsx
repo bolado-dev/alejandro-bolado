@@ -30,7 +30,6 @@ export function VisualsCards() {
               <Link
                 href={card.href}
                 data-visuals-card
-                data-cursor-label={`Ver ${card.title}`}
                 className="group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-3xl border border-border p-8"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
