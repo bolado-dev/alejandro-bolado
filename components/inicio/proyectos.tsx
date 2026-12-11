@@ -22,8 +22,8 @@ export function Proyectos() {
                 tesela={
                   <Tesela
                     src={p.icon}
+                    srcDark={p.iconDark}
                     inicial={p.title[0]}
-                    dosTintas={p.iconDosTintas}
                   />
                 }
               >

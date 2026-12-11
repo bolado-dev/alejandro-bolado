@@ -38,32 +38,47 @@ export function Seccion({
   )
 }
 
-/** Tesela cuadrada del listado: el logo real cuando lo hay, y si no una inicial. */
+/**
+ * Tesela cuadrada del listado: el logo del proyecto, en su color.
+ *
+ * La interfaz es blanco y negro, pero las marcas ajenas no: un logo en escala
+ * de grises deja de ser el logo. El icono va a sangre dentro de la tesela
+ * porque casi todos son fichas de app que ya traen su propio plano de color;
+ * el borde solo se nota en los que son transparentes.
+ */
 export function Tesela({
   src,
+  srcDark,
   alt,
   inicial,
-  dosTintas = false,
 }: {
   src?: string
+  srcDark?: string
   alt?: string
   inicial?: string
-  dosTintas?: boolean
 }) {
+  const clase = "size-full object-contain"
   return (
     <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-[9px] border border-border bg-secondary">
       {src ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={src}
-          alt={alt ?? ""}
-          aria-hidden={alt ? undefined : true}
-          className={
-            dosTintas
-              ? "size-5 object-contain grayscale dark:invert"
-              : "size-5 object-contain grayscale"
-          }
-        />
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={src}
+            alt={alt ?? ""}
+            aria-hidden={alt ? undefined : true}
+            className={srcDark ? `${clase} dark:hidden` : clase}
+          />
+          {srcDark && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={srcDark}
+              alt=""
+              aria-hidden
+              className={`${clase} hidden dark:block`}
+            />
+          )}
+        </>
       ) : (
         <span className="text-[13px] font-medium text-muted-foreground">
           {inicial}

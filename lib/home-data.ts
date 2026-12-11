@@ -86,11 +86,11 @@ export type Project = {
    */
   icon?: string
   /**
-   * Para logos de dos tintas (una clara y otra oscura), que sobre la tesela
-   * negra perderían la mitad oscura. Invierte el icono en tema oscuro, después
-   * de pasarlo a gris.
+   * Variante del logo para tema oscuro. Solo hace falta cuando la marca lleva
+   * una tinta casi negra que se perdería sobre el fondo; los iconos de app, que
+   * traen su propio plano de color, no la necesitan.
    */
-  iconDosTintas?: boolean
+  iconDark?: string
   live?: string
   repo?: string
 }
@@ -116,7 +116,7 @@ export const PROJECTS: Project[] = [
       "Estudio de software a medida: webs, apps y sistemas, y el trabajo de que te encuentren igual en Google que en las IA — SEO, GEO y growth.",
     stack: ["Astro"],
     icon: "/projects/tiale/icon.svg",
-    iconDosTintas: true,
+    iconDark: "/projects/tiale/icon-dark.svg",
     // REVISAR: sin enlace a propósito. tiale.es todavía no resuelve, y la
     // vista previa que me pasaste es un enlace de claude.ai que no quiero
     // publicar sin que lo decidas tú. Pon aquí `live: "https://tiale.es"`

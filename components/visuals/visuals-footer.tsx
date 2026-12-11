@@ -10,7 +10,14 @@ export function VisualsFooter() {
         <img
           src="/visuals/logo-dark.svg"
           alt="Bolado Visuals"
-          className="h-6 w-auto brightness-0 dark:invert"
+          className="h-6 w-auto dark:hidden"
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/visuals/logo-light.svg"
+          alt=""
+          aria-hidden
+          className="hidden h-6 w-auto dark:block"
         />
         <p className="text-xs text-muted-foreground">
           © {year} Bolado Visuals · Fotografía &amp; Filmmaking · Cantabria
