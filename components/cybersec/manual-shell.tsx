@@ -4,6 +4,7 @@ import * as React from "react"
 import { usePathname } from "next/navigation"
 import { PanelLeft, X } from "@/components/icons/solar"
 import { ManualSidebar } from "@/components/cybersec/manual-sidebar"
+import { Rastro } from "@/components/rastro"
 import type { ManualSection } from "@/lib/manual"
 
 export function ManualShell({
@@ -22,11 +23,13 @@ export function ManualShell({
   }, [pathname])
 
   return (
-    <div className="mx-auto max-w-6xl px-4">
-      <div className="lg:grid lg:grid-cols-[240px_1fr] lg:gap-10">
+    <div className="mx-auto w-full max-w-[1100px] px-6 pt-16 sm:px-10">
+      <Rastro className="mb-14" />
+
+      <div className="lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-14">
         {/* Sidebar desktop */}
         <aside className="hidden lg:block">
-          <div className="sticky top-8 max-h-[calc(100vh-4rem)] overflow-y-auto py-8 pr-2">
+          <div className="sin-barra sticky top-10 max-h-[calc(100vh-5rem)] overflow-y-auto pr-2">
             <ManualSidebar nav={nav} />
           </div>
         </aside>
@@ -34,7 +37,7 @@ export function ManualShell({
         {/* Toggle móvil */}
         <button
           onClick={() => setOpen(true)}
-          className="mt-6 mb-2 flex items-center gap-2 rounded-sm border px-4 py-1.5 text-[13px] text-muted-foreground transition-colors hover:text-foreground lg:hidden"
+          className="mb-2 flex items-center gap-2 rounded-lg border px-4 py-1.5 text-[13px] text-muted-foreground transition-colors hover:text-foreground lg:hidden"
         >
           <PanelLeft className="h-3.5 w-3.5" />
           Índice del manual

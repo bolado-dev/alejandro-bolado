@@ -51,13 +51,16 @@ export function Tesela({
   srcDark,
   alt,
   inicial,
+  recorta,
 }: {
   src?: string
   srcDark?: string
   alt?: string
   inicial?: string
+  /** Para fotografías, que sí deben llenar la tesela en vez de encajar dentro. */
+  recorta?: boolean
 }) {
-  const clase = "size-full object-contain"
+  const clase = recorta ? "size-full object-cover" : "size-full object-contain"
   return (
     <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-[9px] border border-border bg-secondary">
       {src ? (

@@ -79,25 +79,23 @@ export function MachinesExplorer({
         return `· ${done} hechas · ${items.length - done} pendientes`
       }}
       header={
-        <div className="mb-10 rounded-3xl border bg-card p-8">
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <p className="text-[11px] tracking-widest text-muted-foreground uppercase">
-                Progreso
-              </p>
-              <p className="mt-2 text-[2rem] font-medium">
-                {stats.done}
-                <span className="text-muted-foreground"> / {stats.total}</span>
-                <span className="ml-2 text-sm text-muted-foreground">
-                  máquinas resueltas
-                </span>
-              </p>
+        // El progreso en el mismo registro que la ficha de cifras de la
+        // portada: dos cifras en mono y un filete. Antes era una tarjeta con el
+        // porcentaje a 3.5rem, el único cartel que quedaba en la sección.
+        <div className="mb-10 max-w-[640px] text-[17px] leading-[1.65]">
+          <dl className="flex flex-wrap items-baseline gap-x-8 gap-y-3">
+            <div className="flex items-baseline gap-2">
+              <dd className="cifra font-medium">
+                {stats.done}/{stats.total}
+              </dd>
+              <dt className="text-muted-foreground">máquinas resueltas</dt>
             </div>
-            <span className="text-[clamp(2.5rem,5vw,3.5rem)] leading-none font-semibold text-foreground tabular-nums">
-              {pct}%
-            </span>
-          </div>
-          <div className="mt-6 h-2.5 overflow-hidden rounded-full bg-secondary">
+            <div className="flex items-baseline gap-2">
+              <dd className="cifra font-medium">{pct}%</dd>
+              <dt className="text-muted-foreground">del recorrido</dt>
+            </div>
+          </dl>
+          <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-secondary">
             <div
               className="h-full rounded-full bg-foreground transition-[width] duration-700"
               style={{ width: `${pct}%` }}
@@ -196,12 +194,12 @@ function MachineCard({
 
 function StatusPill({ done }: { done: boolean }) {
   return done ? (
-    <span className="inline-flex flex-shrink-0 items-center gap-1 rounded-sm bg-foreground px-2 py-0.5 text-[10px] font-medium text-background">
+    <span className="inline-flex flex-shrink-0 items-center gap-1 rounded-md bg-foreground px-2 py-0.5 text-[11px] font-medium text-background">
       <Check className="h-3 w-3" />
       Hecha
     </span>
   ) : (
-    <span className="inline-flex flex-shrink-0 items-center gap-1 rounded-sm border px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+    <span className="inline-flex flex-shrink-0 items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
       <Circle className="h-2.5 w-2.5" />
       Pendiente
     </span>

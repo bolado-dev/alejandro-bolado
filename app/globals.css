@@ -169,6 +169,16 @@
   }
 }
 
+/* Franja que se desliza sin enseñar la barra: la navegación de la cabecera en
+   móvil. Con la barra global de 8px puesta, un scroll horizontal de una línea
+   se lee como un filete sucio bajo los enlaces. */
+.sin-barra {
+  scrollbar-width: none;
+}
+.sin-barra::-webkit-scrollbar {
+  display: none;
+}
+
 /* ─── Titulares ──────────────────────────────────────────────────────────────
    Una sola familia en todo el sitio (Instrument Sans). Lo que separa un titular
    del cuerpo es el peso medio y el tracking cerrado, no otra fuente. */
@@ -246,7 +256,9 @@ html.lenis { height: auto; }
 
 /* ─── Writeup prose ─────────────────────────────────────────────────────── */
 .writeup-prose {
-  font-size: 15px;
+  /* Un punto por debajo del cuerpo de la portada (17px): el writeup lleva
+     código y tablas, y a 17 la línea se hacía larga. */
+  font-size: 16px;
   line-height: 1.75;
   color: var(--foreground);
   word-wrap: break-word;
@@ -259,7 +271,8 @@ html.lenis { height: auto; }
   font-family: var(--font-sans);
   font-weight: 600;
   letter-spacing: -0.01em;
-  scroll-margin-top: 6rem;
+  /* Sin barra pegajosa arriba, un ancla no necesita dejar sitio para ella. */
+  scroll-margin-top: 2rem;
 }
 .writeup-prose h2 {
   margin-top: 2.75rem;
@@ -290,13 +303,13 @@ html.lenis { height: auto; }
   border-radius: var(--radius-lg);
   background: var(--card);
 }
+/* Rótulo de la tarjeta, al peso del cuerpo: era el último resto de
+   versalitas espaciadas que quedaba dentro del writeup. */
 .writeup-prose .infobox-title {
   display: block;
   margin: 0 0 1.1rem;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 0.9rem;
+  font-weight: 500;
   color: var(--muted-foreground);
 }
 .infobox-grid {
@@ -579,12 +592,4 @@ button:focus-visible {
   border-radius: var(--radius-sm);
 }
 
-/* ─── Bolado Visuals: identidad de la submarca ──────────────────────────── */
-/* Ya no define paleta: /visuals usa los mismos tokens B/N que el resto del    */
-/* sitio y pasa a seguir el toggle de tema. Lo único propio que queda es el    */
-/* ajuste de sus titulares, algo más apretados que los del portfolio.         */
-.visuals-scope .visuals-display {
-  font-weight: 500;
-  letter-spacing: -0.03em;
-}
 

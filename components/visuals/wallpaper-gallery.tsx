@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Reveal, StaggerReveal } from "@/components/animated/reveal"
 import { Lightbox, type LightboxItem } from "@/components/lightbox"
 import { wallpapers, wallpaperCategories } from "@/lib/wallpapers"
 import { cn } from "@/lib/utils"
@@ -24,8 +23,13 @@ function DownloadIcon({ className }: { className?: string }) {
   )
 }
 
-const FILTERS = ["Todos", ...wallpaperCategories]
+const FILTROS = ["Todos", ...wallpaperCategories]
 
+/**
+ * Los fondos, con su filtro por categoría. Los filtros son los mismos chips que
+ * usa el buscador de /cybersec, no botones de marca; el rótulo y el titular los
+ * pone la página.
+ */
 export function WallpaperGallery() {
   const [active, setActive] = useState("Todos")
   const [index, setIndex] = useState<number | null>(null)
@@ -53,105 +57,78 @@ export function WallpaperGallery() {
   if (wallpapers.length === 0) return null
 
   return (
-    <section id="wallpapers" className="px-6 pt-36 pb-24 md:pt-44 md:pb-32">
-      <div className="mx-auto max-w-6xl">
-        <Reveal y={20}>
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center rounded-sm bg-secondary px-3 py-1 text-xs font-medium text-muted-foreground">
-              Wallpapers · {wallpapers.length} fondos
-            </span>
-            <h1 className="visuals-display mt-6 text-[clamp(2.75rem,7vw,5.5rem)] leading-[1.02] text-balance">
-              Wallpapers para tu escritorio
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              Una colección de fondos propios en alta resolución: coches, macOS,
-              piezas abstractas y arte digital. Abre cualquiera para verla a
-              pantalla completa o descargarla.
-            </p>
-          </div>
-        </Reveal>
+    <>
+      <div className="mt-10 flex flex-wrap gap-2">
+        {FILTROS.map((filtro) => (
+          <button
+            key={filtro}
+            type="button"
+            aria-pressed={active === filtro}
+            onClick={() => {
+              setActive(filtro)
+              setIndex(null)
+            }}
+            className={cn(
+              "rounded-xl border px-3.5 py-1.5 text-[14px] transition-colors",
+              active === filtro
+                ? "border-foreground bg-foreground text-background"
+                : "border-border text-muted-foreground hover:bg-secondary hover:text-foreground"
+            )}
+          >
+            {filtro}
+          </button>
+        ))}
+      </div>
 
-        <Reveal y={16} delay={0.08}>
-          <div className="mt-10 flex flex-wrap gap-2">
-            {FILTERS.map((filter) => (
-              <button
-                key={filter}
-                type="button"
-                aria-pressed={active === filter}
-                onClick={() => {
-                  setActive(filter)
-                  setIndex(null)
-                }}
-                className={cn(
-                  "rounded-sm border px-4 py-2 text-sm transition-colors",
-                  active === filter
-                    ? "border-foreground bg-foreground text-background"
-                    : "border-border text-muted-foreground hover:bg-secondary hover:text-foreground"
-                )}
-              >
-                {filter}
-              </button>
-            ))}
-          </div>
-        </Reveal>
+      <p className="mt-6 text-[13px] text-muted-foreground">
+        <span className="cifra">{filtered.length}</span>{" "}
+        {filtered.length === 1 ? "fondo" : "fondos"}
+      </p>
 
-        <StaggerReveal
-          key={active}
-          selector="[data-wallpaper]"
-          className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
-          stagger={0.06}
-          y={20}
-          once
-        >
-          {filtered.map((wallpaper, i) => (
-            <article
-              key={wallpaper.src}
-              data-wallpaper
-              className="group relative aspect-[16/9] overflow-hidden rounded-3xl border border-border bg-secondary"
+      <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {filtered.map((wallpaper, i) => (
+          <article
+            key={wallpaper.src}
+            className="group relative aspect-[16/9] overflow-hidden rounded-3xl border border-border bg-secondary"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={wallpaper.src}
+              alt={wallpaper.title}
+              loading={i < 6 ? "eager" : "lazy"}
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            />
+
+            {/* El degradado es lo único que hay sobre la imagen: sin él, el pie
+                no se lee en los fondos claros. */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/70 to-transparent" />
+
+            <button
+              type="button"
+              onClick={() => setIndex(i)}
+              aria-label={`Abrir ${wallpaper.title}`}
+              className="absolute inset-0 z-10"
+            />
+
+            <a
+              href={wallpaper.src}
+              download
+              aria-label={`Descargar ${wallpaper.title}`}
+              title={`Descargar ${wallpaper.title}`}
+              onClick={(event) => event.stopPropagation()}
+              className="absolute top-3 right-3 z-30 flex size-9 items-center justify-center rounded-xl border border-white/25 bg-black/35 text-white opacity-0 backdrop-blur-sm transition group-hover:opacity-100 hover:bg-black/55 focus-visible:opacity-100"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={wallpaper.src}
-                alt={wallpaper.title}
-                loading={i < 6 ? "eager" : "lazy"}
-                className="absolute inset-0 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.03]"
-              />
+              <DownloadIcon className="size-4" />
+            </a>
 
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-100" />
-
-              <button
-                type="button"
-                onClick={() => setIndex(i)}
-                aria-label={`Abrir ${wallpaper.title}`}
-                className="absolute inset-0 z-10"
-              />
-
-              <span className="pointer-events-none absolute top-4 left-4 z-20 rounded-sm bg-black/35 px-2.5 py-1 text-[10px] font-medium tracking-[0.18em] text-white/90 uppercase backdrop-blur-sm">
-                {wallpaper.category}
-              </span>
-
-              <a
-                href={wallpaper.src}
-                download
-                aria-label={`Descargar ${wallpaper.title}`}
-                title={`Descargar ${wallpaper.title}`}
-                onClick={(event) => event.stopPropagation()}
-                className="absolute top-3 right-3 z-30 flex h-9 w-9 items-center justify-center rounded-sm border border-white/25 bg-black/35 text-white opacity-0 backdrop-blur-sm transition group-hover:opacity-100 hover:bg-black/55 focus-visible:opacity-100"
-              >
-                <DownloadIcon className="h-4 w-4" />
-              </a>
-
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-5 text-white">
-                <p className="text-base font-medium tracking-tight">
-                  {wallpaper.title}
-                </p>
-                <p className="mt-1 text-[11px] tracking-[0.16em] text-white/60 uppercase">
-                  {wallpaper.width} × {wallpaper.height}
-                </p>
-              </div>
-            </article>
-          ))}
-        </StaggerReveal>
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-baseline justify-between gap-3 p-5 text-white">
+              <p className="font-medium">{wallpaper.title}</p>
+              <p className="cifra shrink-0 text-[12px] text-white/70">
+                {wallpaper.width} × {wallpaper.height}
+              </p>
+            </div>
+          </article>
+        ))}
       </div>
 
       <Lightbox
@@ -160,6 +137,6 @@ export function WallpaperGallery() {
         onClose={() => setIndex(null)}
         onIndexChange={setIndex}
       />
-    </section>
+    </>
   )
 }

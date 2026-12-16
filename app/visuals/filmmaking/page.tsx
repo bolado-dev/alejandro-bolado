@@ -1,8 +1,10 @@
 import type { Metadata } from "next"
+import { Ancho, Cabecera, Medida } from "@/components/pagina"
+import { Rastro } from "@/components/rastro"
 import { FilmGallery } from "@/components/visuals/film-gallery"
-import { VisualsServices } from "@/components/visuals/visuals-services"
-import { VisualsContact } from "@/components/visuals/visuals-contact"
-import { VisualsFooter } from "@/components/visuals/visuals-footer"
+import { Servicios } from "@/components/visuals/servicios"
+import { Contacto } from "@/components/visuals/contacto"
+import { films, showreel } from "@/lib/gallery"
 
 export const metadata: Metadata = {
   title: "Filmmaking",
@@ -18,12 +20,29 @@ export const metadata: Metadata = {
 }
 
 export default function FilmmakingPage() {
+  const piezas = films.length + (showreel ? 1 : 0)
+
   return (
-    <>
-      <FilmGallery />
-      <VisualsServices variant="video" />
-      <VisualsContact />
-      <VisualsFooter />
-    </>
+    <main className="pt-16 pb-24">
+      <Ancho className="entra">
+        <Rastro className="mb-14" />
+        <Cabecera
+          rotulo={`Bolado Visuals · ${piezas} ${piezas === 1 ? "pieza" : "piezas"}`}
+          titulo="Filmmaking"
+        >
+          <p>
+            Del concepto al montaje final: rodaje, color y ritmo para contar
+            historias en movimiento.
+          </p>
+        </Cabecera>
+
+        <FilmGallery />
+
+        <Medida className="mt-20">
+          <Servicios area="video" />
+          <Contacto />
+        </Medida>
+      </Ancho>
+    </main>
   )
 }

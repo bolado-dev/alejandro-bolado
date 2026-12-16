@@ -2,18 +2,14 @@ import Link from "next/link"
 import Image from "next/image"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
-import {
-  ArrowLeft,
-  Clock,
-  Calendar,
-  ChevronRight,
-} from "@/components/icons/solar"
+import { ArrowLeft, Clock, Calendar } from "@/components/icons/solar"
 import { Badge } from "@/components/ui/badge"
 import { getWriteup, getWriteupSlugs, getAllWriteups } from "@/lib/writeups"
 import { Toc } from "@/components/cybersec/toc"
 import { TocMobile } from "@/components/cybersec/toc-mobile"
 import { OsIcon } from "@/components/cybersec/os-icon"
 import { Prose } from "@/components/cybersec/prose"
+import { Rastro } from "@/components/rastro"
 
 const SITE = "https://alejandrobolado.es"
 
@@ -84,25 +80,19 @@ export default async function WriteupPage({
   })
 
   return (
-    <main className="mx-auto max-w-6xl px-4 pt-10 pb-28">
+    <main className="mx-auto w-full max-w-[1000px] px-6 pt-14 pb-28 sm:px-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <nav className="mb-8 flex items-center gap-1.5 text-[13px] text-muted-foreground">
-        <Link href="/cybersec/writeups" className="hover:text-foreground">
-          Writeups
-        </Link>
-        <ChevronRight className="h-3.5 w-3.5" />
-        <span className="text-foreground">{writeup.title}</span>
-      </nav>
+      <Rastro className="mb-14" />
 
-      <div className="lg:grid lg:grid-cols-[1fr_220px] lg:gap-12">
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_200px] lg:gap-14">
         <article className="min-w-0">
           <header className="mb-10 border-b pb-8">
             <div className="mb-5 flex items-center gap-4">
               {writeup.image && (
-                <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center overflow-hidden rounded-sm border bg-muted">
+                <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center overflow-hidden rounded-2xl border bg-secondary">
                   <Image
                     src={writeup.image}
                     alt={writeup.title}
@@ -113,10 +103,10 @@ export default async function WriteupPage({
                 </div>
               )}
               <div>
-                <p className="text-[11px] tracking-widest text-muted-foreground uppercase">
+                <p className="text-[15px] text-muted-foreground">
                   {writeup.category}
                 </p>
-                <h1 className="mt-1 text-2xl font-bold tracking-tight md:text-3xl">
+                <h1 className="mt-1.5 text-[clamp(1.6rem,3.4vw,2.1rem)] leading-[1.15] font-medium tracking-[-0.02em]">
                   {writeup.title}
                 </h1>
               </div>
@@ -152,7 +142,7 @@ export default async function WriteupPage({
                 >
                   <Badge
                     variant="secondary"
-                    className="cursor-pointer rounded-sm text-[11px] font-normal transition-colors hover:bg-foreground hover:text-background"
+                    className="cursor-pointer rounded-md text-[11px] font-normal transition-colors hover:bg-foreground hover:text-background"
                   >
                     {tag}
                   </Badge>
@@ -167,15 +157,13 @@ export default async function WriteupPage({
 
           {related.length > 0 && (
             <section className="mt-16 border-t pt-8">
-              <p className="mb-5 text-[11px] tracking-widest text-muted-foreground uppercase">
-                Relacionados
-              </p>
+              <p className="mb-5 font-medium">Relacionados</p>
               <div className="grid gap-3 sm:grid-cols-3">
                 {related.map((r) => (
                   <Link
                     key={r.slug}
                     href={`/cybersec/writeups/${r.slug}`}
-                    className="group rounded-xl border p-3 transition-colors hover:bg-secondary"
+                    className="group rounded-2xl border p-3 transition-colors hover:bg-secondary"
                   >
                     <div className="flex items-center gap-2">
                       {r.image && (
@@ -184,7 +172,7 @@ export default async function WriteupPage({
                           alt={r.title}
                           width={28}
                           height={28}
-                          className="h-7 w-7 flex-shrink-0 rounded-sm border object-cover"
+                          className="h-7 w-7 flex-shrink-0 rounded-[9px] border object-cover"
                         />
                       )}
                       <span className="truncate text-[13px] font-medium">
@@ -202,12 +190,12 @@ export default async function WriteupPage({
               {prev ? (
                 <Link
                   href={`/cybersec/writeups/${prev.slug}`}
-                  className="group rounded-xl border p-4 transition-colors hover:bg-secondary"
+                  className="group rounded-2xl border p-4 transition-colors hover:bg-secondary"
                 >
-                  <span className="text-[10px] tracking-widest text-muted-foreground uppercase">
+                  <span className="text-[13px] text-muted-foreground">
                     ← Anterior
                   </span>
-                  <p className="mt-1 text-sm font-medium">{prev.title}</p>
+                  <p className="mt-1 font-medium">{prev.title}</p>
                 </Link>
               ) : (
                 <span />
@@ -215,12 +203,12 @@ export default async function WriteupPage({
               {next && (
                 <Link
                   href={`/cybersec/writeups/${next.slug}`}
-                  className="group rounded-xl border p-4 text-right transition-colors hover:bg-secondary"
+                  className="group rounded-2xl border p-4 text-right transition-colors hover:bg-secondary"
                 >
-                  <span className="text-[10px] tracking-widest text-muted-foreground uppercase">
+                  <span className="text-[13px] text-muted-foreground">
                     Siguiente →
                   </span>
-                  <p className="mt-1 text-sm font-medium">{next.title}</p>
+                  <p className="mt-1 font-medium">{next.title}</p>
                 </Link>
               )}
             </nav>
@@ -228,7 +216,7 @@ export default async function WriteupPage({
         </article>
 
         <aside className="hidden lg:block">
-          <div className="sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto pb-8">
+          <div className="sin-barra sticky top-10 max-h-[calc(100vh-5rem)] overflow-y-auto pb-8">
             <Toc headings={writeup.headings} />
             <Link
               href="/cybersec/writeups"

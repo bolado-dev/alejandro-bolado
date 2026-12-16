@@ -7,7 +7,7 @@ import {
 import { getAllWriteups } from "@/lib/writeups"
 import { getManualNav } from "@/lib/manual"
 import { getMachines } from "@/lib/machines"
-import { SiteHeader } from "@/components/site-header"
+import { ModeToggle } from "@/components/mode-toggle"
 
 export const metadata: Metadata = {
   title: {
@@ -18,12 +18,13 @@ export const metadata: Metadata = {
     "Writeups de Hack The Box y un manual técnico de ciberseguridad.",
 }
 
-/** El pie de la sección enlaza hacia dentro y de vuelta al portfolio. */
+/** El pie de la sección enlaza hacia dentro, a la otra mitad y a la portada. */
 const PIE = [
   { href: "/", label: "Portfolio" },
   { href: "/cybersec/maquinas", label: "Máquinas" },
   { href: "/cybersec/writeups", label: "Writeups" },
   { href: "/cybersec/manual", label: "Manual" },
+  { href: "/visuals", label: "Visuals" },
   { href: "mailto:a.bolado.dev@gmail.com", label: "Correo" },
 ]
 
@@ -73,12 +74,15 @@ export default async function CybersecLayout({
 
   return (
     <div className="relative min-h-screen">
-      <SiteHeader />
-      <div>
-        {children}
-        <Pie enlaces={PIE} />
-      </div>
+      {children}
+      <Pie enlaces={PIE} />
       <CommandPalette items={items} />
+
+      {/* Igual que en la portada: el conmutador flota en una esquina en vez de
+          ocupar una barra. */}
+      <div className="fixed right-5 bottom-5 z-50">
+        <ModeToggle className="border border-border bg-background shadow-none" />
+      </div>
     </div>
   )
 }

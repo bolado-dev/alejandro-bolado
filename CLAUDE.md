@@ -66,3 +66,56 @@ OS, IP, técnicas, certs). A partir de ahí:
 - Estructura habitual: Información Básica (Técnicas vistas / Preparación) →
   Reconocimiento (Nmap) → explotación → escalada de privilegios. En español,
   tuteando, con los comandos en bloques `bash` y su salida en bloques sueltos.
+
+## Estructura y estética
+
+Las tres partes del sitio —portada, `/cybersec` y `/visuals`— se construyen con
+las mismas piezas. Si una página nueva no las usa, desentona.
+
+- **Medida.** Columna de 640px, cuerpo de 17px, interlínea 1.65 (`Columna` en
+  `components/pagina.tsx`). Las páginas con rejilla (máquinas, writeups,
+  galerías) usan `Ancho` (1200px) pero su cabecera y su texto siguen midiendo
+  640 con `Cabecera` y `Medida`: se ensancha la rejilla, nunca el texto.
+- **Cabecera de página.** Rótulo al 0.9em, titular `clamp(1.6rem, 3.4vw, 2.1rem)`
+  en peso medio y entradilla. No hay titulares de cartel en ningún sitio: lo que
+  distingue a un titular es el peso y el tracking, no el tamaño.
+- **Listados.** `Seccion` + `Fila` + `Tesela`/`TeselaIcono` (`components/seccion.tsx`),
+  separados por `divide-y divide-border`. Sin borde ni fondo por fila; lo que las
+  separa es el aire.
+- **Cifras.** `Cifras`/`Ficha` (`components/ficha.tsx`): el número en mono
+  (`.cifra`) y la etiqueta al lado, siempre al cuerpo del texto.
+- **Sin tics de plantilla.** Nada de versalitas espaciadas
+  (`text-[10px] tracking-widest uppercase`), ordinales ni cotas: un rótulo es
+  texto normal, muted o en peso medio.
+- **Blanco y negro.** No hay color de marca (`--brand` apunta al foreground). El
+  color lo ponen solo los contenidos ajenos: logos de proyecto, avatares de HTB,
+  fotos y wallpapers, que van a color y no en escala de grises.
+- **Esquinas blandas.** Escala progresiva sobre `--radius`: teselas `rounded-[9px]`,
+  tarjetas de rejilla `rounded-2xl`, piezas grandes `rounded-3xl`.
+- **Movimiento.** Solo `.entra` (CSS, escalonado con `--d`). No hay animaciones
+  de scroll ni efectos magnéticos; se retiraron a propósito.
+
+### Navegación
+
+**No hay barra de navegación en ninguna página**, ni fija ni al principio. La
+portada nunca la tuvo —su bloque de identidad hace de cabecera y se va con el
+scroll— y las secciones hacen lo mismo con `Rastro` (`components/rastro.tsx`):
+
+```
+▲ Alejandro Bolado / Cybersec
+Máquinas  Writeups  Manual │ Visuals
+```
+
+- Dos líneas de texto corrido, sin fondo, sin filete y sin `sticky`. Va dentro
+  del contenedor de cada página (no en el layout) para medir lo mismo que el
+  texto que viene detrás.
+- La primera línea es el **rastro**: nombre (→ portada) y sección (→ raíz de la
+  sección). Como ya dice dónde estás, las páginas de dentro no llevan miga de
+  pan: ni el writeup ni la página de manual la tienen.
+- La segunda son las páginas de la sección y, tras un filete, la otra mitad del
+  sitio: el único salto lateral, siempre en el mismo sitio.
+- El conmutador de tema flota abajo a la derecha, como en la portada.
+- Las secciones y sus páginas se declaran en `lib/navegacion.ts`, que alimenta
+  también los pies.
+
+Si vuelve a aparecer un `<header sticky>` en cualquier parte del sitio, está mal.

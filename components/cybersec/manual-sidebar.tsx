@@ -10,9 +10,7 @@ import type { ManualSection } from "@/lib/manual"
 export function ManualSidebar({ nav }: { nav: ManualSection[] }) {
   return (
     <nav>
-      <p className="mb-4 px-2 text-[10px] tracking-widest text-muted-foreground uppercase">
-        Manual
-      </p>
+      <p className="mb-4 px-2 font-medium">Manual</p>
       <div className="space-y-5">
         {nav.map((section) => (
           <Section key={section.slug} section={section} />
@@ -30,7 +28,7 @@ function Section({ section }: { section: ManualSection }) {
     <div>
       <button
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center gap-1.5 px-2 text-[11px] font-medium tracking-wide text-muted-foreground uppercase transition-colors hover:text-foreground"
+        className="flex w-full items-center gap-1.5 px-2 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground"
       >
         <ChevronRight
           className={cn("h-3 w-3 transition-transform", open && "rotate-90")}

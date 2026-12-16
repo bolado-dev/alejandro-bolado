@@ -1,11 +1,18 @@
 "use client"
 
 import { useState } from "react"
-import { Reveal } from "@/components/animated/reveal"
-import { SectionHeading } from "@/components/visuals/section-heading"
 import { Lightbox, type LightboxItem } from "@/components/lightbox"
 import { photos } from "@/lib/gallery"
 
+/**
+ * Las fotos, en mosaico. La interfaz es blanco y negro; las fotos no. Antes
+ * entraban en escala de grises y solo recuperaban el color al pasar el ratón, lo
+ * mismo que hacíamos con los logos de marca y por lo mismo dejamos de hacerlo:
+ * una foto en gris deja de ser la foto.
+ *
+ * El componente es solo la rejilla; el rótulo y el titular los pone la página,
+ * con la misma `Cabecera` que el resto del sitio.
+ */
 export function PhotoGallery() {
   const [index, setIndex] = useState<number | null>(null)
 
@@ -19,44 +26,29 @@ export function PhotoGallery() {
   if (photos.length === 0) return null
 
   return (
-    <section id="portfolio" className="px-6 py-24 md:py-32">
-      <div className="mx-auto max-w-6xl">
-        <Reveal y={24}>
-          <SectionHeading
-            eyebrow="Portfolio"
-            title="Fotografía"
-            description="Retrato, calle y paisaje. Una selección de trabajos, composición y luz."
-          />
-        </Reveal>
-
-        <div className="mt-12 columns-1 gap-6 sm:columns-2 lg:columns-3 [&>*]:mb-6">
-          {photos.map((p, i) => (
-            <button
-              key={p.src}
-              onClick={() => setIndex(i)}
-              className="group relative block w-full overflow-hidden rounded-3xl border border-border bg-secondary"
-              style={{ aspectRatio: `${p.width} / ${p.height}` }}
-            >
-              <span className="absolute inset-0 flex items-center justify-center text-[11px] tracking-widest text-muted-foreground/40 uppercase">
+    <>
+      <div className="mt-12 columns-1 gap-5 sm:columns-2 lg:columns-3 [&>*]:mb-5">
+        {photos.map((p, i) => (
+          <button
+            key={p.src}
+            onClick={() => setIndex(i)}
+            className="group relative block w-full overflow-hidden rounded-3xl border border-border bg-secondary"
+            style={{ aspectRatio: `${p.width} / ${p.height}` }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={p.src}
+              alt={p.alt}
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+            />
+            {p.category && (
+              <span className="absolute bottom-4 left-4 rounded-lg bg-background px-2.5 py-1 text-[13px] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                 {p.category}
               </span>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={p.src}
-                alt={p.alt}
-                loading="lazy"
-                className="relative h-full w-full object-cover grayscale transition duration-700 ease-out group-hover:scale-[1.03] group-hover:grayscale-0"
-              />
-              <span className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                {p.category && (
-                  <span className="rounded-sm bg-background px-3 py-1 text-[11px] font-medium tracking-widest uppercase">
-                    {p.category}
-                  </span>
-                )}
-              </span>
-            </button>
-          ))}
-        </div>
+            )}
+          </button>
+        ))}
       </div>
 
       <Lightbox
@@ -65,6 +57,6 @@ export function PhotoGallery() {
         onClose={() => setIndex(null)}
         onIndexChange={setIndex}
       />
-    </section>
+    </>
   )
 }

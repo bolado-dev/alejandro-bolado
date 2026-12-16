@@ -120,7 +120,7 @@ export function Explorer<T>({
   const visible = filtered.slice(0, limit)
 
   return (
-    <div>
+    <div className="mt-10">
       {header}
 
       <div className="mb-6 flex flex-col gap-4">
@@ -130,7 +130,10 @@ export function Explorer<T>({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={searchPlaceholder}
-            className="h-11 pl-9"
+            // El relleno por defecto del primitivo es el token de borde a toda
+            // superficie: un pastillón gris en claro y casi blanco en oscuro.
+            // Aquí el buscador va como los campos del formulario de /visuals.
+            className="h-11 rounded-xl border-input bg-background pl-9"
             autoComplete="off"
             spellCheck={false}
           />
@@ -161,11 +164,12 @@ export function Explorer<T>({
         )}
       </div>
 
-      <div className="mb-6 flex items-center justify-between text-[11px] tracking-widest text-muted-foreground uppercase">
+      <div className="mb-6 flex items-center justify-between text-[13px] text-muted-foreground">
         <span>
-          {filtered.length} {filtered.length === 1 ? noun.one : noun.many}
+          <span className="cifra">{filtered.length}</span>{" "}
+          {filtered.length === 1 ? noun.one : noun.many}
           {filtered.length > 0 && summary && (
-            <span className="ml-2 tracking-normal text-muted-foreground/70 normal-case">
+            <span className="ml-1 text-muted-foreground/70">
               {summary(filtered)}
             </span>
           )}
@@ -173,7 +177,7 @@ export function Explorer<T>({
         {hasFilters && (
           <button
             onClick={reset}
-            className="flex items-center gap-1 tracking-normal normal-case hover:text-foreground"
+            className="flex items-center gap-1 transition-colors hover:text-foreground"
           >
             <X className="h-3 w-3" />
             Limpiar filtros
@@ -223,7 +227,7 @@ export function TagButton({
         e.stopPropagation()
         onClick()
       }}
-      className="relative z-10 rounded-sm border px-2 py-0.5 text-[10px] font-normal text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
+      className="relative z-10 rounded-md border px-2 py-0.5 text-[11px] font-normal text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
     >
       {children}
     </button>
@@ -264,21 +268,21 @@ export function ExplorerCard({
   return (
     <div
       className={cn(
-        "group relative flex h-full flex-col rounded-xl border bg-card p-4 transition-colors",
+        "group relative flex h-full flex-col rounded-2xl border bg-card p-4 transition-colors",
         href ? "hover:bg-secondary" : dimmed && "opacity-90"
       )}
     >
       {href && (
         <Link
           href={href}
-          className="absolute inset-0 z-0 rounded-xl"
+          className="absolute inset-0 z-0 rounded-2xl"
           aria-label={linkLabel ?? title}
         />
       )}
 
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center overflow-hidden rounded-sm border bg-muted">
+          <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center overflow-hidden rounded-[11px] border bg-secondary">
             {image ? (
               <Image
                 src={image}
@@ -295,7 +299,7 @@ export function ExplorerCard({
           </span>
           <div className="min-w-0">
             {eyebrow && (
-              <div className="mb-0.5 text-[10px] tracking-widest text-muted-foreground uppercase">
+              <div className="mb-0.5 text-[11px] text-muted-foreground">
                 {eyebrow}
               </div>
             )}

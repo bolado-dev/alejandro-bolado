@@ -1,7 +1,9 @@
 import type { Metadata } from "next"
+import { Ancho, Cabecera, Medida } from "@/components/pagina"
+import { Rastro } from "@/components/rastro"
 import { WallpaperGallery } from "@/components/visuals/wallpaper-gallery"
-import { VisualsContact } from "@/components/visuals/visuals-contact"
-import { VisualsFooter } from "@/components/visuals/visuals-footer"
+import { Contacto } from "@/components/visuals/contacto"
+import { wallpapers } from "@/lib/wallpapers"
 
 export const metadata: Metadata = {
   title: "Wallpapers",
@@ -19,10 +21,25 @@ export const metadata: Metadata = {
 
 export default function WallpapersPage() {
   return (
-    <>
-      <WallpaperGallery />
-      <VisualsContact />
-      <VisualsFooter />
-    </>
+    <main className="pt-16 pb-24">
+      <Ancho className="entra">
+        <Rastro className="mb-14" />
+        <Cabecera
+          rotulo={`Bolado Visuals · ${wallpapers.length} fondos`}
+          titulo="Wallpapers"
+        >
+          <p>
+            Fondos propios en alta resolución: coches, macOS, piezas abstractas
+            y arte digital. Ábrelos a pantalla completa o descárgalos.
+          </p>
+        </Cabecera>
+
+        <WallpaperGallery />
+
+        <Medida className="mt-20">
+          <Contacto />
+        </Medida>
+      </Ancho>
+    </main>
   )
 }

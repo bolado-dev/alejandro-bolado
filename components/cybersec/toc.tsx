@@ -28,9 +28,7 @@ export function Toc({ headings }: { headings: Heading[] }) {
 
   return (
     <nav>
-      <p className="mb-3 text-[10px] tracking-widest text-muted-foreground uppercase">
-        En esta página
-      </p>
+      <p className="mb-3 text-[13px] text-muted-foreground">En esta página</p>
       <ul className="space-y-1 border-l">
         {headings.map((h) => (
           <li key={h.id}>

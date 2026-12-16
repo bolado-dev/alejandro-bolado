@@ -1,12 +1,7 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
-import {
-  Clock,
-  ChevronRight,
-  ArrowLeft,
-  ArrowRight,
-} from "@/components/icons/solar"
+import { Clock, ArrowLeft, ArrowRight } from "@/components/icons/solar"
 import { getManualPage, getAllManualParams } from "@/lib/manual"
 import { Toc } from "@/components/cybersec/toc"
 import { TocMobile } from "@/components/cybersec/toc-mobile"
@@ -40,23 +35,15 @@ export default async function ManualPage({
   if (!page) notFound()
 
   return (
-    <div className="py-8 xl:grid xl:grid-cols-[1fr_200px] xl:gap-10">
+    <div className="py-10 xl:grid xl:grid-cols-[minmax(0,1fr)_200px] xl:gap-12">
       <article className="min-w-0">
-        <nav className="mb-6 flex items-center gap-1.5 text-[13px] text-muted-foreground">
-          <Link href="/cybersec/manual" className="hover:text-foreground">
-            Manual
-          </Link>
-          <ChevronRight className="h-3.5 w-3.5" />
-          <span>{page.sectionTitle}</span>
-          <ChevronRight className="h-3.5 w-3.5" />
-          <span className="text-foreground">{page.title}</span>
-        </nav>
-
+        {/* Sin miga de pan: el rastro de la cabecera y el índice lateral ya
+            dicen dónde estás, y el rótulo repite la sección. */}
         <header className="mb-8 border-b pb-6">
-          <p className="text-[11px] tracking-widest text-muted-foreground uppercase">
+          <p className="text-[15px] text-muted-foreground">
             {page.sectionTitle}
           </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">
+          <h1 className="mt-1.5 text-[clamp(1.6rem,3.4vw,2.1rem)] leading-[1.15] font-medium tracking-[-0.02em]">
             {page.title}
           </h1>
           {page.description && (
@@ -79,14 +66,12 @@ export default async function ManualPage({
             {page.prev ? (
               <Link
                 href={page.prev.href}
-                className="group flex flex-col rounded-xl border p-4 transition-colors hover:bg-secondary"
+                className="group flex flex-col rounded-2xl border p-4 transition-colors hover:bg-secondary"
               >
-                <span className="inline-flex items-center gap-1 text-[10px] tracking-widest text-muted-foreground uppercase">
+                <span className="inline-flex items-center gap-1 text-[13px] text-muted-foreground">
                   <ArrowLeft className="h-3 w-3" /> Anterior
                 </span>
-                <span className="mt-1 text-sm font-medium">
-                  {page.prev.title}
-                </span>
+                <span className="mt-1 font-medium">{page.prev.title}</span>
               </Link>
             ) : (
               <span />
@@ -94,14 +79,12 @@ export default async function ManualPage({
             {page.next && (
               <Link
                 href={page.next.href}
-                className="group flex flex-col rounded-xl border p-4 text-right transition-colors hover:bg-secondary"
+                className="group flex flex-col rounded-2xl border p-4 text-right transition-colors hover:bg-secondary"
               >
-                <span className="inline-flex items-center justify-end gap-1 text-[10px] tracking-widest text-muted-foreground uppercase">
+                <span className="inline-flex items-center justify-end gap-1 text-[13px] text-muted-foreground">
                   Siguiente <ArrowRight className="h-3 w-3" />
                 </span>
-                <span className="mt-1 text-sm font-medium">
-                  {page.next.title}
-                </span>
+                <span className="mt-1 font-medium">{page.next.title}</span>
               </Link>
             )}
           </nav>
@@ -109,7 +92,7 @@ export default async function ManualPage({
       </article>
 
       <aside className="hidden xl:block">
-        <div className="sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto py-8">
+        <div className="sin-barra sticky top-10 max-h-[calc(100vh-5rem)] overflow-y-auto py-10">
           <Toc headings={page.headings} />
         </div>
       </aside>
