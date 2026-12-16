@@ -1,6 +1,7 @@
 // Genera content/machines.json a partir del Google Sheet de máquinas.
 //
 //   node scripts/sync-machines.mjs
+//   node scripts/sync-machines.mjs --csv ~/Descargas/export.csv   (sin red)
 //
 // El sheet es público (export CSV). Si cambias la lista en el sheet, vuelve a
 // ejecutar este script y commitea el JSON resultante. El estado "hecha/pendiente"
@@ -59,10 +60,19 @@ function splitLines(cell) {
 const DIFF_RANK = { Fácil: 0, Media: 1, Difícil: 2, Insane: 3 }
 
 async function main() {
-  console.log("→ Descargando sheet…")
-  const res = await fetch(CSV_URL)
-  if (!res.ok) throw new Error(`Sheet no accesible: HTTP ${res.status}`)
-  const csv = await res.text()
+  const csvArg = process.argv.indexOf("--csv")
+  let csv
+  if (csvArg !== -1) {
+    const file = process.argv[csvArg + 1]
+    if (!file) throw new Error("--csv necesita la ruta de un export del sheet")
+    console.log(`→ Leyendo ${file}…`)
+    csv = await fs.readFile(file, "utf8")
+  } else {
+    console.log("→ Descargando sheet…")
+    const res = await fetch(CSV_URL)
+    if (!res.ok) throw new Error(`Sheet no accesible: HTTP ${res.status}`)
+    csv = await res.text()
+  }
 
   const rows = parseCSV(csv)
   const headerIdx = rows.findIndex((r) => r[0] === "Máquina")
@@ -72,7 +82,7 @@ async function main() {
 
   const seen = new Set()
   const machines = []
-  for (const r of dataRows) {
+  for (const [i, r] of dataRows.entries()) {
     const name = r[0].trim()
     let slug = slugify(name)
     // Evita colisiones de slug por nombres repetidos.
@@ -82,6 +92,9 @@ async function main() {
     const difficulty = (r[3] || "").trim()
     machines.push({
       slug,
+      // Posición en el sheet (0 = arriba del todo). Es el orden en el que
+      // S4vitar publicó los vídeos, y el orden en el que voy haciendo máquinas.
+      sheetIndex: i,
       name,
       ip: (r[1] || "").trim(),
       os: (r[2] || "").trim(),

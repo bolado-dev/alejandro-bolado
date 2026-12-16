@@ -21,6 +21,8 @@ async function getImageSlugs(): Promise<Set<string>> {
 
 export interface Machine {
   slug: string
+  /** Posición en el sheet de S4vitar: el orden en el que voy haciendo máquinas. */
+  sheetIndex: number
   name: string
   ip: string
   os: string

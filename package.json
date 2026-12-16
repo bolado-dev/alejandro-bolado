@@ -7,6 +7,8 @@
     "dev": "next dev --turbopack",
     "build": "node scripts/sync-writeup-images.mjs && next build",
     "start": "next start",
+    "maquina": "node scripts/next-machine.mjs",
+    "writeup": "node scripts/new-writeup.mjs",
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
