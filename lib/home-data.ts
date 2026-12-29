@@ -120,6 +120,16 @@ export const PROJECTS: Project[] = [
     live: "https://tiale.es",
   },
   {
+    title: "ReSim",
+    status: "Activo",
+    year: "2026",
+    description:
+      "Launcher para Assetto Corsa en Windows y Linux. Lee tu biblioteca real de coches y circuitos, monta la carrera con sus rivales y te enseña los resultados al terminar. Convive con Content Manager: puedes tener los dos instalados y usar el que quieras.",
+    stack: ["Rust", "Tauri", "TypeScript"],
+    icon: "/projects/resim/icon.svg",
+    live: "https://github.com/bolado-dev/resim-releases/releases/latest",
+  },
+  {
     title: "GS3 Training Club",
     status: "Activo",
     year: "2026",
@@ -139,6 +149,26 @@ export const PROJECTS: Project[] = [
     image: "/projects/spotted/screenshot.webp",
     icon: "/projects/spotted/icon.svg",
     live: "https://spotted.es",
+  },
+  {
+    title: "dock",
+    status: "Activo",
+    year: "2026",
+    description:
+      "Un dock para bspwm que se esconde solo: tus aplicaciones, el estado del equipo, los avisos y los paneles, en una barra que sale al llevar el ratón al borde. Es la continuación de island, con el mismo motor de cairo y muelles.",
+    stack: ["Python", "GTK 3", "cairo", "X11"],
+    icon: "/projects/dock/icon.svg",
+    repo: "https://github.com/bolado-dev/dock",
+  },
+  {
+    title: "Cajón",
+    status: "Activo",
+    year: "2026",
+    description:
+      "Explorador de archivos para Linux, rápido y ligero, que también es el selector que abren los demás programas. Buscar es escribir, la barra espaciadora enseña una vista previa y hay una carpeta privada cifrada.",
+    stack: ["Rust", "GTK 4"],
+    icon: "/projects/cajon/icon.svg",
+    repo: "https://github.com/bolado-dev/cajon",
   },
   {
     title: "island",
