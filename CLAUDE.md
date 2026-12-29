@@ -67,6 +67,83 @@ OS, IP, técnicas, certs). A partir de ahí:
   Reconocimiento (Nmap) → explotación → escalada de privilegios. En español,
   tuteando, con los comandos en bloques `bash` y su salida en bloques sueltos.
 
+## Clientes: la entrega privada, vinculada a Drive
+
+Cada cliente tiene un apartado privado en `/clientes/<slug>` que enseña una
+carpeta de Drive como galería de entrega: fotos, vídeos y documentos, con su
+descarga. Es la tercera pata del sitio, pero no sale en ningún menú.
+
+**Drive es el registro.** No hay nada de esto en el repo:
+
+- **Alta de un cliente**: crear su carpeta dentro de `Clientes/`. El slug se
+  deriva de su id (`lib/enlaces.ts`), así que el enlace existe al instante, sin
+  commit y sin desplegar.
+- **Alta de una sesión**: crear una subcarpeta. Anidan sin límite.
+- **La entradilla**: la descripción de la carpeta en Drive ("Detalles →
+  Descripción").
+- **Baja**: sacar la carpeta de `Clientes/`. El enlace deja de abrir.
+
+```bash
+pnpm enlaces            # todos los clientes con su URL, sacados de Drive
+pnpm enlaces ejemplo    # solo los que coincidan
+```
+
+La CLI importa `lib/drive.ts` y `lib/enlaces.ts` tal cual (Node 24 ejecuta
+TypeScript) para calcular el slug con el mismo código que la web. Si lo
+duplicara, un carácter de diferencia imprimiría enlaces muertos.
+
+Reglas que conviene no romper:
+
+- **El enlace es la única llave**, y sale de `CLIENTES_SECRETO`. Cambiar ese
+  secreto cambia todos los enlaces repartidos. `robots.ts` mantiene `/clientes`
+  fuera de los buscadores y el layout manda `noindex`.
+- **Drive no se expone nunca.** El cliente no tiene cuenta de Google: los
+  archivos salen de `/clientes/<slug>/archivo/<id>?t=<firma>`, que los baja con
+  la cuenta de servicio. Lo que autoriza es la **firma**, emitida al listar la
+  carpeta de ese cliente; sustituye a recorrer los padres en cada petición y es
+  lo que permite cachear. Sin firma válida, 404.
+- **Las miniaturas se sirven `public, immutable`** para que las guarde el CDN:
+  si no, cada foto de cada visita era una invocación de servidor y una descarga
+  desde Google. La URL va firmada, así que el trato es el mismo que el del
+  enlace: quien tiene la dirección, ve el archivo. Los originales siguen
+  `private`, que son los pesados.
+- **Un listado por pantalla, no uno por carpeta.** `listarVarias` pide los
+  hijos de todas las carpetas en una sola consulta (`'a' in parents or ...`).
+  Antes, una raíz con cinco entregas eran seis viajes a Drive y hasta veintiséis
+  si había que bajar un nivel a por las portadas.
+- **La frescura la da el cron**, no el `revalidate`. `/api/drive/cambios` corre
+  cada minuto (`vercel.json`), pregunta a Drive si se ha tocado algo —una
+  petición, un resultado— y hace `revalidateTag("drive")`. Se descartaron los
+  webhooks de Drive porque obligan a verificar el dominio en Google Cloud y a
+  renovar el canal cada pocas horas. El `revalidate` de 300 s sigue ahí de red
+  de seguridad. **El cron por minuto requiere plan Pro de Vercel**; en Hobby
+  solo corre una vez al día y la frescura la acaba dando el `revalidate`.
+- **Sin credenciales, o con Drive caído, el cliente ve un aviso, no un 500.**
+  Desde que Drive es también el registro, eso incluye el paso de averiguar de
+  quién es el enlace: por eso `PaginaEntrega` recibe el slug y resuelve ella.
+- **Va a toda pantalla, y es la única excepción a la medida del sitio.** En el
+  resto manda el texto y por eso la columna no pasa de 640 ni el contenedor de
+  1200; aquí el contenido es la entrega, así que las imágenes llegan al borde
+  (`Pantalla`) y solo el texto conserva su medida (`Lectura`, 680), las dos en
+  `components/clientes/entrega.tsx`. Si alguien vuelve a meter esto en `Ancho`,
+  está deshaciendo una decisión, no arreglando una incoherencia.
+- **Las fotos no se recortan.** Mampostería por columnas con el hueco reservado
+  a partir de las medidas que da Drive, y el número de columnas nunca pasa del
+  número de piezas. Un reel vertical metido en una tesela 4:3 se queda sin
+  cabeza ni pies, y tres columnas para dos fotos las dejan enanas.
+- **Las carpetas son tarjetas con portada**, no filas: una entrega se reconoce
+  por su foto. La portada es el primer archivo que encuentra `conPortada`
+  bajando hasta dos niveles, que es lo que hace falta con `Cliente / Sesión / Fotos`.
+- **El nombre del archivo aparece al pasar por encima**, no siempre: en una
+  galería de entrega, lo que tiene que verse es la foto.
+- La otra licencia respecto al resto del sitio es que la segunda línea de la
+  cabecera sí es miga de pan: las carpetas de Drive anidan y el camino es el
+  contenido.
+
+Las variables de entorno están explicadas una a una en `.env.example`. Con
+`CLIENTES_DEMO=1` aparece `/clientes/demo-bolado-visuals`, un cliente de ejemplo
+que tira de `public/` y no toca Drive (`lib/clientes-demo.ts`).
+
 ## Estructura y estética
 
 Las tres partes del sitio —portada, `/cybersec` y `/visuals`— se construyen con
@@ -75,7 +152,9 @@ las mismas piezas. Si una página nueva no las usa, desentona.
 - **Medida.** Columna de 640px, cuerpo de 17px, interlínea 1.65 (`Columna` en
   `components/pagina.tsx`). Las páginas con rejilla (máquinas, writeups,
   galerías) usan `Ancho` (1200px) pero su cabecera y su texto siguen midiendo
-  640 con `Cabecera` y `Medida`: se ensancha la rejilla, nunca el texto.
+  640 con `Cabecera` y `Medida`: se ensancha la rejilla, nunca el texto. La
+  única excepción es `/clientes`, que va a pantalla completa por lo que se
+  explica arriba.
 - **Cabecera de página.** Rótulo al 0.9em, titular `clamp(1.6rem, 3.4vw, 2.1rem)`
   en peso medio y entradilla. No hay titulares de cartel en ningún sitio: lo que
   distingue a un titular es el peso y el tracking, no el tamaño.
@@ -116,6 +195,8 @@ Máquinas  Writeups  Manual │ Visuals
   sitio: el único salto lateral, siempre en el mismo sitio.
 - El conmutador de tema flota abajo a la derecha, como en la portada.
 - Las secciones y sus páginas se declaran en `lib/navegacion.ts`, que alimenta
-  también los pies.
+  también los pies. `/clientes` no está ahí a propósito: es privado y no debe
+  aparecer en ninguna cabecera ni en ningún pie; su navegación es
+  `components/clientes/cabecera.tsx`.
 
 Si vuelve a aparecer un `<header sticky>` en cualquier parte del sitio, está mal.

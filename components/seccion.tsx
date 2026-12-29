@@ -106,12 +106,19 @@ export function Fila({
   tesela,
   nombre,
   dato,
+  descarga,
   children,
 }: {
   href?: string
   tesela: React.ReactNode
   nombre: string
   dato?: React.ReactNode
+  /**
+   * La fila baja un archivo en vez de navegar. Sale del enlace de `next/link`
+   * a propósito: su prefetch se traería el archivo entero antes de que nadie
+   * haga clic.
+   */
+  descarga?: boolean
   children?: React.ReactNode
 }) {
   const externo = href?.startsWith("http")
@@ -137,6 +144,12 @@ export function Fila({
   const clase = "group block py-3 transition-opacity hover:opacity-70"
 
   if (!href) return <div className="py-3">{cuerpo}</div>
+  if (descarga)
+    return (
+      <a href={href} download className={clase}>
+        {cuerpo}
+      </a>
+    )
   return externo ? (
     <a href={href} target="_blank" rel="noreferrer" className={clase}>
       {cuerpo}

@@ -9,6 +9,7 @@
     "start": "next start",
     "maquina": "node scripts/next-machine.mjs",
     "writeup": "node scripts/new-writeup.mjs",
+    "enlaces": "node scripts/enlaces.mjs",
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
